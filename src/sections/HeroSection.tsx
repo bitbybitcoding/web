@@ -20,6 +20,7 @@ export function HeroSection() {
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-bit-lavender via-bit-red to-bit-lavender bg-[length:200%_auto] animate-gradient">
             Every Youth
           </span>
+          , #BitbyBit
         </h1>
 
         {/* Subheadline */}
