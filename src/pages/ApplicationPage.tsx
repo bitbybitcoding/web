@@ -66,14 +66,14 @@ export function ApplicationPage() {
             {/* Tally Form Embed - Add wrapper for better visibility */}
             <div className="flex-grow bg-white rounded-xl p-4">
               <iframe 
-                data-tally-src="https://tally.so/embed/pbQgXP?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" 
+                data-tally-src="https://tally.so/embed/YjOE8B?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1" 
                 loading="lazy" 
                 width="100%" 
                 height="1950" 
                 frameBorder="0" 
                 marginHeight={0} 
                 marginWidth={0} 
-                title="Bit by Bit Coding Term 3 — Register"
+                title="Bit by Bit Coding Term 4 — Register"
                 className="w-full"
                 ></iframe>
             </div>
@@ -126,7 +126,7 @@ export function ApplicationPage() {
                 </h4>
                 <p className="text-sm text-white/90 leading-relaxed">
                   Our next Python cohort starts{' '}
-                  <span className="text-white font-bold border-b border-white/50">November 21st</span>. 
+                  <span className="text-white font-bold border-b border-white/50">April 2027</span>. 
                   Slots are limited to ensure quality mentorship ratios.
                 </p>
               </div>
