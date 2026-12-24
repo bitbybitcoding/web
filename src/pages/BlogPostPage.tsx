@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
+import { ButtonLink, Container, Photo } from '../components/ui';
+import { cn } from '../lib/utils';
 
 const assetBase = '/assets';
 
@@ -13,6 +14,8 @@ interface BlogPost {
   readTime: string;
   category: string;
   image: string;
+  imageAlt: string;
+  imageSize?: [number, number];
   /** Where the post was first published, if not here */
   original?: { url: string; label: string };
   content: ReactNode;
@@ -28,6 +31,7 @@ const blogPosts: Record<string, BlogPost> = {
     readTime: '8 min read',
     category: 'Opinion',
     image: `${assetBase}/bootcamp_photo.webp`,
+    imageAlt: 'A large group of students and tutors standing together at the back of a classroom',
     original: {
       url: 'https://resonanceblog.net/post/why-we-founded-bit-by-bit-coding',
       label: 'Read the post on Resonance Blog',
@@ -40,9 +44,9 @@ const blogPosts: Record<string, BlogPost> = {
         <p>
           What we built is a free, multi-year coding education programme for Singaporean youth aged 13 to 18. What we are building toward is something bigger: a Singapore where every young person who wants to learn to code can learn to code, regardless of what their parents earn, regardless of what school they attend, regardless of whether they&apos;re able to bring a shiny new MacBook to class to code, regardless of anything except their own curiosity and drive.
         </p>
-        <p className="font-display text-[18px] md:text-[20px] text-primary italic border-l-4 border-bit-green pl-4 mt-2 md:mt-4">
+        <blockquote>
           Learning to code is not a privilege. It is a right. And for too long, we have treated it like the former.
-        </p>
+        </blockquote>
 
         <h2>Fighting Privilege, Head-on</h2>
         <p>
@@ -139,7 +143,7 @@ const blogPosts: Record<string, BlogPost> = {
         <p>
           We will work together, tenaciously, to make coding education democratic to all Singaporean youth. Bit by bit.
         </p>
-        <p className="mb-12">
+        <p>
           See you at our first session.
         </p>
       </>
@@ -153,7 +157,8 @@ const blogPosts: Record<string, BlogPost> = {
     date: 'March 2026',
     readTime: '5 min read',
     category: 'Events',
-    image: `${assetBase}/wework_class_term1.webp`,
+    image: `${assetBase}/term1_mar28_csm_class_from_back.webp`,
+    imageAlt: 'The March 2026 bootcamp class at CSM Academy, seen from the back of the room',
     content: (
       <>
         <p>
@@ -171,7 +176,7 @@ const blogPosts: Record<string, BlogPost> = {
           So we built a bootcamp. One day, three hours, free. No prerequisites, no experience required. Just an introduction to Python, a few micro-challenges, and a chance for students to see whether coding was something they wanted to pursue.
         </p>
         <p>
-          We posted it on Reddit and Instagram. That was it. No paid ads, no school partnerships, no mailing list. We had twenty-six registrations within ten days. On the day, twenty showed up.
+          We posted it on Reddit and Instagram. That was it. No paid ads, no school partnerships, no mailing list. We had twenty-nine registrations. On the day, twenty showed up.
         </p>
 
         <h2>What We Saw</h2>
@@ -182,53 +187,34 @@ const blogPosts: Record<string, BlogPost> = {
           Hongpeng and Pratik led the teaching. The rest of us — Yixiang, Nicholas, Kevin, Ashton — circulated through the room, sitting with students who were stuck, debugging their code, answering questions that ranged from &ldquo;What does this error message mean?&rdquo; to &ldquo;Can I build an app with this?&rdquo;
         </p>
         <p>
-          The pick-up was fast. Faster than we expected, honestly. Within the first hour, students were writing their first Python programs — <code className="bg-surface-container-low px-1.5 py-0.5 rounded text-primary text-[13px]">print()</code> statements, variables, simple arithmetic. By the second hour, they were into control flow: <code className="bg-surface-container-low px-1.5 py-0.5 rounded text-primary text-[13px]">if</code> statements, <code className="bg-surface-container-low px-1.5 py-0.5 rounded text-primary text-[13px]">for</code> loops. By the end, we ran a set of micro-challenges — small problems students solved in pairs — and the room got loud in the best way. Kids were leaning over each other&apos;s screens, debating approaches, celebrating when the output finally printed what they wanted.
+          The pick-up was fast. Faster than we expected, honestly. Within the first hour, students were writing their first Python programs — <code>print()</code> statements, variables, simple arithmetic. By the second hour, they were into control flow: <code>if</code> statements, <code>for</code> loops. By the end, we ran a set of micro-challenges — small problems students solved in pairs — and the room got loud in the best way. Kids were leaning over each other&apos;s screens, debating approaches, celebrating when the output finally printed what they wanted.
         </p>
 
         <h2>What the Numbers Say</h2>
         <p>
           We surveyed students after the session. Here&apos;s what they told us:
         </p>
-        <div className="bg-surface-container-low wiggly-border hard-shadow p-5 md:p-6 my-6 flex flex-col gap-3">
-          <div className="flex items-center justify-between border-b-2 border-dashed border-ink-black/10 pb-3">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">Showed up</span>
-            <span className="font-display text-primary text-[18px] md:text-[20px] font-bold">20 students</span>
-          </div>
-          <div className="flex items-center justify-between border-b-2 border-dashed border-ink-black/10 pb-3">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">First-time coders</span>
-            <span className="font-display text-primary text-[18px] md:text-[20px] font-bold">75%</span>
-          </div>
-          <div className="flex items-center justify-between border-b-2 border-dashed border-ink-black/10 pb-3">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">Teaching rated clear or very clear</span>
-            <span className="font-display text-primary text-[18px] md:text-[20px] font-bold">90%</span>
-          </div>
-          <div className="flex items-center justify-between border-b-2 border-dashed border-ink-black/10 pb-3">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">Found micro-challenges valuable</span>
-            <span className="font-display text-primary text-[18px] md:text-[20px] font-bold">95%</span>
-          </div>
-          <div className="flex items-center justify-between border-b-2 border-dashed border-ink-black/10 pb-3">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">Increased confidence in coding</span>
-            <span className="font-display text-primary text-[18px] md:text-[20px] font-bold">100%</span>
-          </div>
-          <div className="flex items-center justify-between border-b-2 border-dashed border-ink-black/10 pb-3">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">Want to continue with BbB</span>
-            <span className="font-display text-primary text-[18px] md:text-[20px] font-bold">85%</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">More likely to pursue coding</span>
-            <span className="font-display text-ink-black text-[18px] md:text-[20px] font-bold bg-bit-green px-3 py-1 wiggly-border-thin">100%</span>
-          </div>
-        </div>
+        <Results
+          rows={[
+            ['Showed up', '20 students'],
+            ['First-time coders', '75%'],
+            ['Teaching rated clear or very clear', '90%'],
+            ['Found micro-challenges valuable', '95%'],
+            ['Increased confidence in coding', '100%'],
+            ['Want to continue with BbB', '85%'],
+            ['More likely to pursue coding', '100%'],
+          ]}
+        />
         <p>
           Those numbers are heartening. But one stuck with me more than any other: fifty-five percent of students said the lesson was fast or too fast. We took that seriously. It confirmed what we knew going in — bottlenecks are inevitable in a one-shot three-hour session, and we needed to commit to a slower, deeper pace for the full term.
         </p>
 
         <h2>Who Found Us</h2>
         <p>
-          We asked students where they heard about us. The answer was a bit of a surprise: Reddit drove seventy-seven percent of our registrations. Instagram was nine percent. Word of mouth — friends, family, teachers — made up the rest.
+          We asked students where they heard about us. The answer was a bit of a surprise: Reddit drove seventy-seven percent of our referrals. Instagram was nine percent. Word of mouth — friends, family, teachers — made up the rest.
         </p>
         <p>
-          We also asked whether anyone in their household received community assistance schemes like CHAS or the Higher Education Bursary. Twenty-eight percent said yes. We never means-test our students, and we never ask at the door — but the fact that nearly a third of our bootcamp attendees come from families receiving financial support tells us we&apos;re reaching the people we set out to reach. Without a single paid advertisement.
+          We also asked whether anyone in their household received community assistance schemes like CHAS or the Higher Education Bursary. Of the eighteen students who answered our survey before the bootcamp, twenty-eight percent said yes. We never means-test our students, and we never ask at the door — but the fact that more than a quarter of those who answered come from families receiving financial support tells us we&apos;re reaching the people we set out to reach. Without a single paid advertisement.
         </p>
 
         <h2>What Comes Next</h2>
@@ -239,9 +225,9 @@ const blogPosts: Record<string, BlogPost> = {
           But a bootcamp is a spark, not a fire. The real test starts on 11 April, when Term 1 begins: twelve Saturdays at *SCAPE Orchard, three hours a session, Python from the ground up. We&apos;ve taken the pacing feedback seriously — the term curriculum is designed for depth, not speed, with each week building on the last.
         </p>
         <p>
-          To the twenty students who showed up at CSM Academy on a Saturday morning, and to the six who couldn&apos;t make it but registered anyway: thank you. You are the reason Bit by Bit Coding exists. We will be ready for you in April.
+          To the twenty students who showed up at CSM Academy on a Saturday morning, and to the nine who couldn&apos;t make it but registered anyway: thank you. You are the reason Bit by Bit Coding exists. We will be ready for you in April.
         </p>
-        <p className="mb-12">
+        <p>
           And to everyone else reading this — we&apos;re still taking applications. It&apos;s free. It always will be.
         </p>
       </>
@@ -255,7 +241,8 @@ const blogPosts: Record<string, BlogPost> = {
     date: 'April 2026',
     readTime: '6 min read',
     category: 'Curriculum',
-    image: `${assetBase}/kevin_teaching.webp`,
+    image: `${assetBase}/wework_class_term1.webp`,
+    imageAlt: 'A Term 1 class at WeWork, with code on two wall screens',
     content: (
       <>
         <p>
@@ -273,49 +260,25 @@ const blogPosts: Record<string, BlogPost> = {
           We drew on three frameworks. The first is <strong>constructionist learning</strong>, the idea pioneered by Seymour Papert: students learn by building things that are meaningful to them, not by working through abstract exercises. The second is what Mark Guzdial calls <strong>learner-centred design</strong> — the curriculum should adapt to the learner, not the other way around. The third is a methodology from Sultan Idris Education University that combines project-based learning with performance-based competition: students build something real, and then they present it.
         </p>
         <p>
-          What this looks like in practice: we don&apos;t start with <code className="bg-surface-container-low px-1.5 py-0.5 rounded text-primary text-[13px]">print(&quot;Hello World&quot;)</code> as an end in itself. We start with a question: <em>what would you want a computer to do for you?</em> The code comes later. The motivation comes first.
+          What this looks like in practice: we don&apos;t start with <code>print(&quot;Hello World&quot;)</code> as an end in itself. We start with a question: <em>what would you want a computer to do for you?</em> The code comes later. The motivation comes first.
         </p>
 
         <h2>The Twelve-Week Arc</h2>
         <p>
           Our Python: Language &amp; Application programme is twelve weeks long. Three hours every Saturday. Here&apos;s what the progression looks like:
         </p>
-        <div className="bg-surface-container-low wiggly-border hard-shadow p-5 md:p-6 my-6">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 1</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">Lists, dicts, tuples — organising data</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 2</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">Functions and scope — writing reusable blocks</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 3</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">File I/O — reading and writing real data</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 4</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">Recursion — thinking in self-references</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 5–6</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">Searching and sorting algorithms</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 7–8</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">OOP and data structures — linked lists, binary trees</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-bit-green text-ink-black font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 9–11</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">Hackathon — three weeks to build and pitch a real project</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-primary text-on-primary font-label font-bold text-[11px] px-2.5 py-1 wiggly-border-thin shrink-0 mt-0.5">Wk 12</span>
-              <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">Data representation &amp; APIs — connecting to the real world</span>
-            </div>
-          </div>
-        </div>
+        <Weeks
+          rows={[
+            ['Wk 1', 'Lists, dicts, tuples — organising data'],
+            ['Wk 2', 'Functions and scope — writing reusable blocks'],
+            ['Wk 3', 'File I/O — reading and writing real data'],
+            ['Wk 4', 'Recursion — thinking in self-references'],
+            ['Wk 5–6', 'Searching and sorting algorithms'],
+            ['Wk 7–8', 'OOP and data structures — linked lists, binary trees'],
+            ['Wk 9–11', 'Hackathon — three weeks to build and pitch a real project'],
+            ['Wk 12', 'Data representation & APIs — connecting to the real world'],
+          ]}
+        />
         <p>
           The arc matters. We start with the mechanics — how to store things, how to reuse code, how to read a file. Then we move into the ideas: recursion, algorithms, data structures. Then we ask students to apply everything: a three-week hackathon where they build a project, with judges from Singapore&apos;s tech community, and pitch it.
         </p>
@@ -339,7 +302,7 @@ const blogPosts: Record<string, BlogPost> = {
           The most important thing we teach isn&apos;t a Python keyword. It&apos;s that <strong>getting stuck is normal.</strong>
         </p>
         <p>
-          In our bootcamp, we watched students hit their first error message — a <code className="bg-surface-container-low px-1.5 py-0.5 rounded text-primary text-[13px]">SyntaxError</code> or an <code className="bg-surface-container-low px-1.5 py-0.5 rounded text-primary text-[13px]">IndentationError</code> — and freeze. Some apologised. Some put their hands down and went quiet. One student turned to a tutor and said, &ldquo;I think I broke it.&rdquo;
+          In our bootcamp, we watched students hit their first error message — a <code>SyntaxError</code> or an <code>IndentationError</code> — and freeze. Some apologised. Some put their hands down and went quiet. One student turned to a tutor and said, &ldquo;I think I broke it.&rdquo;
         </p>
         <p>
           You didn&apos;t break it. That&apos;s just Python talking to you.
@@ -366,7 +329,7 @@ const blogPosts: Record<string, BlogPost> = {
         <p>
           Term 1 starts on 11 April at *SCAPE Orchard. If you are a student who wants to learn, or a parent who has a child who might, or a programmer who wants to teach — the door is open.
         </p>
-        <p className="mb-12">
+        <p>
           We&apos;ll be there every Saturday. Bit by bit.
         </p>
       </>
@@ -384,130 +347,122 @@ export function BlogPostPage() {
 
   if (!post) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] py-20 px-4 text-center">
-        <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black mb-4">
-          Post Not Found
-        </h1>
-        <p className="text-on-surface-variant text-[16px] md:text-[18px] max-w-md leading-relaxed mb-8">
+      <Container className="min-h-[60vh] py-20">
+        <h1 className="type-page">Post Not Found</h1>
+        <p className="type-lead mt-5 mb-8 max-w-[46ch] muted">
           We couldn&apos;t find that blog post. It may have moved, or the link might be broken.
         </p>
-        <Link
-          to="/blog"
-          className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Blog
-        </Link>
-      </div>
+        <ButtonLink to="/blog">Back to Blog</ButtonLink>
+      </Container>
     );
   }
 
+  const [width, height] = post.imageSize ?? [1600, 1200];
+  const external = { target: '_blank', rel: 'noopener noreferrer' };
+
   return (
-    <div className="flex flex-col">
-      <div className="py-12 md:py-16 px-4 sm:px-6 max-w-3xl mx-auto w-full">
-        {/* Back Button */}
-        <Link
-          to="/blog"
-          className="inline-flex items-center gap-2 text-primary hover:text-tertiary transition-colors mb-8 font-label font-bold text-[14px]"
-        >
-          <ArrowLeft className="w-4 h-4" />
+    <article className="px-5 sm:px-8 pt-6 md:pt-10 pb-20">
+      <header className="mx-auto max-w-[42rem]">
+        <Link to="/blog" className="link inline-flex min-h-11 items-center">
           Back to Blog
         </Link>
+        <h1 className="type-page mt-8 md:mt-12">{post.title}</h1>
+        <p className="type-lead mt-5 muted">{post.subtitle}</p>
+        <p className="type-small mt-6 muted">
+          Written by {post.author} in {post.date}. {post.readTime.replace(' min read', ' minutes to read')}.
+        </p>
+      </header>
 
-        {/* Header */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 wiggly-border-thin font-label font-bold text-[12px] text-primary uppercase tracking-wider mb-6 bg-surface">
-            <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse" />
-            {post.category}
-          </div>
-          <h1 className="font-display text-[26px] sm:text-[32px] md:text-[40px] lg:text-[44px] text-ink-black mb-4 leading-tight">
-            {post.title}
-          </h1>
-          <p className="text-on-surface-variant text-[16px] md:text-[18px] mb-6 leading-relaxed">
-            {post.subtitle}
-          </p>
-          {/* Meta */}
-          <div className="flex items-center gap-4 text-[13px] md:text-[14px] text-on-surface-variant font-label mb-8">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              <span>{post.date}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4" />
-              <span>{post.readTime}</span>
-            </div>
-          </div>
-        </div>
+      <Photo
+        src={post.image}
+        alt={post.imageAlt}
+        width={width}
+        height={height}
+        eager
+        className="mx-auto mt-8 md:mt-12 max-w-[56rem]"
+        imgClassName="aspect-[4/3] md:aspect-[16/10]"
+      />
 
-        {/* Featured Image */}
-        <div className="wiggly-border hard-shadow mb-10 overflow-hidden">
-          <img
-            src={post.image}
-            alt={post.title}
-            className="w-full h-auto object-cover"
-          />
-        </div>
+      <div
+        className={cn(
+          'prose-styles mx-auto mt-10 md:mt-14 max-w-[42rem]',
+          '[&_code]:bg-tint [&_code]:px-1 [&_code]:text-[0.9em] [&_code]:break-words',
+          '[&_blockquote]:type-quote [&_blockquote]:text-primary [&_blockquote]:border-l-4 [&_blockquote]:border-bit-green [&_blockquote]:pl-5 [&_blockquote]:my-9',
+        )}
+      >
+        {post.content}
 
-        {/* Article Content */}
-        <article className="prose-styles">
-          <div className="bg-surface wiggly-border hard-shadow p-6 md:p-10 lg:p-12 border-2 border-ink-black/10">
-            {post.content}
-
-            {/* Byline */}
-            <div className="border-t-2 border-dashed border-ink-black/10 pt-6 mt-8">
-              <p className="text-ink-black font-label font-bold text-[15px] md:text-[16px] mb-1">
-                — {post.author}
-              </p>
-              <p className="text-on-surface-variant text-[13px] md:text-[14px] mb-6">
-                {post.role}
-              </p>
-
-              <div className="flex flex-wrap gap-4 text-[13px] md:text-[14px]">
-                <a
-                  href="https://www.instagram.com/bbbcoding"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-primary hover:text-tertiary transition-colors font-label font-bold"
-                >
-                  @bbbcoding
-                  <ExternalLink className="w-3 h-3" />
+        <footer className="mt-12 border-t border-ink-black/15 pt-6">
+          <p className="!mb-0 font-bold">{post.author}</p>
+          <p className="!mb-3 !text-base muted">{post.role}</p>
+          <ul className="flex flex-wrap gap-x-6">
+            <li>
+              <a href="https://www.instagram.com/bbbcoding" {...external} className="link inline-flex min-h-11 items-center">
+                @bbbcoding
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bbbcoding.org" {...external} className="link inline-flex min-h-11 items-center">
+                www.bbbcoding.org
+              </a>
+            </li>
+            {post.original && (
+              <li>
+                <a href={post.original.url} {...external} className="link inline-flex min-h-11 items-center">
+                  {post.original.label}
                 </a>
-                <a
-                  href="https://www.bbbcoding.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-primary hover:text-tertiary transition-colors font-label font-bold"
-                >
-                  www.bbbcoding.org
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-                {post.original && (
-                  <a
-                    href={post.original.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary hover:text-tertiary transition-colors font-label font-bold"
-                  >
-                    {post.original.label}
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {/* Back to Blog CTA */}
-        <div className="mt-10 text-center">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 bg-surface text-ink-black font-label font-bold text-[14px] px-6 py-3 wiggly-border hard-shadow hover-wiggle transition-transform"
-          >
-            <ArrowLeft className="w-4 h-4 text-primary" />
+              </li>
+            )}
+          </ul>
+          <ButtonLink to="/blog" variant="outline" className="mt-8">
             All Blog Posts
-          </Link>
-        </div>
+          </ButtonLink>
+        </footer>
       </div>
-    </div>
+    </article>
+  );
+}
+
+function Results({ rows }: { rows: [label: string, value: string][] }) {
+  return (
+    <dl className="my-8 border-b-2 border-ink-black">
+      {rows.map(([label, value], i) => (
+        <div
+          key={label}
+          className={cn('flex items-baseline justify-between gap-4 py-3', i ? 'border-t border-ink-black/15' : 'border-t-2 border-ink-black')}
+        >
+          <dt>{label}</dt>
+          <dd className="font-display font-semibold lining-nums text-2xl text-primary text-right whitespace-nowrap">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** The twelve weeks, with one square for each week a topic takes. */
+function Weeks({ rows }: { rows: [weeks: string, topic: string][] }) {
+  return (
+    <ol className="my-8 border-b-2 border-ink-black">
+      {rows.map(([weeks, topic], i) => {
+        const [from, to] = weeks.replace('Wk ', '').split('–').map(Number);
+        const hackathon = topic.startsWith('Hackathon');
+        return (
+          <li
+            key={weeks}
+            className={cn('grid grid-cols-[5rem_1fr] gap-x-4 py-3', i ? 'border-t border-ink-black/15' : 'border-t-2 border-ink-black')}
+          >
+            <div>
+              <p className="!m-0 !text-base !leading-7 font-bold whitespace-nowrap">{weeks}</p>
+              <span aria-hidden="true" className="flex gap-1">
+                {Array.from({ length: (to ?? from) - from + 1 }, (_, n) => (
+                  <span key={n} className={cn('cut-square w-3 h-3', hackathon ? 'bg-bit-green' : 'bg-primary')} />
+                ))}
+              </span>
+            </div>
+            <span className="text-[1.0625rem] leading-7">{topic}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

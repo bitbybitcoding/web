@@ -5,7 +5,10 @@ export interface TeamMember {
   skills: string[];
   /** Path under /public, e.g. /assets/brian_profile.webp */
   image: string;
-  /** Optional Tailwind object-position class to keep the face in frame */
+  /** Pixel size of the image file */
+  width: number;
+  height: number;
+  /** Optional Tailwind classes (object position, zoom) to frame the face in a 4:5 crop */
   focus?: string;
   /** Optional quote in the member's own words. Don't edit without asking them. */
   quote?: string;
@@ -20,7 +23,9 @@ export const leadership: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['Python', 'AI'],
     image: `${assetBase}/hongpeng_profile.webp`,
-    focus: 'object-top',
+    width: 800,
+    height: 1000,
+    focus: 'object-[50%_50%] origin-[100%_3%] scale-[1.79]',
     quote: "I love seeing students' eyes light up when their code finally runs. I want to help every youth find their superpower in coding.",
   },
   {
@@ -29,6 +34,9 @@ export const leadership: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['Python', 'ML'],
     image: `${assetBase}/brian_profile.webp`,
+    width: 750,
+    height: 1000,
+    focus: 'object-[50%_0%] origin-[64%_25%] scale-[2.66]',
     quote: "I've always believed that the best way to master a craft is to share it. BbB is my creative space where technical expertise meets my love for inspiring others.",
   },
   {
@@ -37,6 +45,9 @@ export const leadership: TeamMember[] = [
     background: 'Ex-CS @ SP',
     skills: ['Python', 'AI'],
     image: `${assetBase}/pratik_profile.webp`,
+    width: 568,
+    height: 1000,
+    focus: 'object-[50%_23%] origin-[45%_40%] scale-[1.61]',
     quote: "Knowledge is like power — it grows the more you share it.",
   },
   {
@@ -45,6 +56,9 @@ export const leadership: TeamMember[] = [
     background: 'Ex-Computing @ HCI',
     skills: ['Python', 'SQL'],
     image: `${assetBase}/yixiang_profile.webp`,
+    width: 749,
+    height: 1000,
+    focus: 'object-[50%_0%] origin-[30%_38%] scale-[2.8]',
     quote: "I enjoy the moment when I get the desired output, when the countless hours spent working and remedying the code proved to be worth it.",
   },
   {
@@ -53,6 +67,9 @@ export const leadership: TeamMember[] = [
     background: 'CS @ NUS',
     skills: ['Python', 'AI'],
     image: `${assetBase}/pann_profile.webp`,
+    width: 750,
+    height: 1000,
+    focus: 'object-[50%_100%] origin-[90%_42%] scale-[2.8]',
     quote: "Just a guy who enjoys algorithmic problem solving.",
   },
   {
@@ -61,6 +78,9 @@ export const leadership: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['Python', 'AI'],
     image: `${assetBase}/nicholas_profile.webp`,
+    width: 750,
+    height: 1000,
+    focus: 'object-[50%_88%] origin-[30%_40%] scale-[1.18]',
     quote: "never played tag because I knew I was it",
   },
 ];
@@ -72,6 +92,9 @@ export const tutors: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['C++', 'Cybersecurity'],
     image: `${assetBase}/raghav_profile.webp`,
+    width: 750,
+    height: 1000,
+    focus: 'object-[50%_72%] origin-[18%_40%] scale-[1.28]',
     quote: "Quantum Computing Researcher & Hardware Security Engineer who loves Monster Energy, motorbikes and lockpicking.",
   },
   {
@@ -80,6 +103,9 @@ export const tutors: TeamMember[] = [
     background: 'Maths & CS @ NUS',
     skills: ['Python', 'Algorithms'],
     image: `${assetBase}/suki_profile.webp`,
+    width: 750,
+    height: 1000,
+    focus: 'object-[50%_100%] origin-[57%_50%] scale-[2.8]',
     quote: "The most elegant solutions in computer science and life are often the simplest. I want to help every student grasp how technology truly works, so they can find the simple path to solving any challenge.",
   },
   {
@@ -88,6 +114,9 @@ export const tutors: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['Python', 'ML'],
     image: `${assetBase}/neil_profile.webp`,
+    width: 599,
+    height: 1000,
+    focus: 'object-[50%_0%] origin-[71%_28%] scale-[1.5]',
     quote: "Building great tech isn't just about code; it's about solving real user problems. I help students see the big picture.",
   },
   {
@@ -96,6 +125,9 @@ export const tutors: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['Python', 'C#'],
     image: `${assetBase}/ashton_profile.webp`,
+    width: 657,
+    height: 1000,
+    focus: 'object-[50%_0%] origin-[31%_15%] scale-[2.15]',
     quote: "Building games is my cup of tea. I look forward to sharing my knowledge in it.",
   },
   {
@@ -104,6 +136,9 @@ export const tutors: TeamMember[] = [
     background: 'Ex-Computing @ VJC',
     skills: ['Python', 'SQL'],
     image: `${assetBase}/kevin_profile.webp`,
+    width: 1000,
+    height: 1000,
+    focus: 'object-contain bg-ink-black',
     quote: "Computing doesn't have to always be a boring 6-7 hour long lecture to sit through, with me it'll be fun!",
   },
   {
@@ -112,6 +147,9 @@ export const tutors: TeamMember[] = [
     background: 'Ex-Computing @ HCI',
     skills: ['Python', 'AI'],
     image: `${assetBase}/cheeheng_profile.webp`,
+    width: 750,
+    height: 1000,
+    focus: 'object-[50%_56%] origin-[37%_40%] scale-[1.59]',
     quote: "I want to share my love for coding, and inspire the next batch to make their communities a better place.",
   },
   {
@@ -120,6 +158,9 @@ export const tutors: TeamMember[] = [
     background: 'Ex-Cybersecurity @ NYP',
     skills: ['Python', 'Security'],
     image: `${assetBase}/joel_profile.webp`,
+    width: 382,
+    height: 1000,
+    focus: 'object-[50%_53%]',
     quote: "Programming is the closest thing we have to real-world magic; I tutor because I want to help more people learn how to cast the spells.",
   },
   {
@@ -128,6 +169,9 @@ export const tutors: TeamMember[] = [
     background: 'Engineering @ NP',
     skills: ['C#', 'SQL'],
     image: `${assetBase}/renae_profile.webp`,
+    width: 616,
+    height: 768,
+    focus: 'object-[50%_50%] origin-[50%_51%] scale-[2.72]',
     quote: "Through teaching others how to code, I hope that I can provide the opportunity for students to derive satisfaction from seeing their code work wonders for them!",
   },
   {
@@ -136,6 +180,9 @@ export const tutors: TeamMember[] = [
     background: 'AI For Science @ NTU',
     skills: ['AI', 'ML'],
     image: `${assetBase}/boonhow_profile.webp`,
+    width: 1000,
+    height: 667,
+    focus: 'object-[50%_50%] origin-[50%_0%] scale-[1.13]',
     quote: "Just tinkering through life, and enjoying the process of creating the most random things possible.",
   },
   {
@@ -144,6 +191,9 @@ export const tutors: TeamMember[] = [
     background: 'Computing @ VJC',
     skills: ['Python', 'C++'],
     image: `${assetBase}/katherine_profile.webp`,
+    width: 1000,
+    height: 750,
+    focus: 'object-[58%_50%]',
     quote: "I enjoy seeing how motivated people are when programming, and I want to show others how fun coding can be.",
   },
   {
@@ -152,6 +202,9 @@ export const tutors: TeamMember[] = [
     background: 'Computing @ VJC',
     skills: ['Python', 'Robotics'],
     image: `${assetBase}/junin_profile.webp`,
+    width: 1000,
+    height: 562,
+    focus: 'object-[56%_50%] origin-[51%_18%] scale-[1.48]',
     quote: "I wish to inspire students who were once like me as a beginner in coding, and give them the same encouragement that helped me grow into someone passionate about technology.",
   },
   {
@@ -160,6 +213,9 @@ export const tutors: TeamMember[] = [
     background: 'Data Scientist @ NHG',
     skills: ['AI', 'ML'],
     image: `${assetBase}/jace_profile.webp`,
+    width: 562,
+    height: 1000,
+    focus: 'object-[50%_30%] origin-[50%_40%] scale-[1.59]',
     quote: "Every curious mind deserves a shot. I can't wait to see students go from 'I can't...' to 'I built this!'.",
   },
   {
@@ -168,6 +224,9 @@ export const tutors: TeamMember[] = [
     background: 'Computing @ VJC',
     skills: ['C++', 'Algorithms'],
     image: `${assetBase}/jerry_profile.webp`,
+    width: 1000,
+    height: 887,
+    focus: 'object-[50%_50%] origin-[50%_100%] scale-[1.55]',
     quote: "It’s okay not to know the answer. What matters is having the courage to find it.",
   },
   {
@@ -176,6 +235,9 @@ export const tutors: TeamMember[] = [
     background: 'Computing @ VJC',
     skills: ['Python', 'ML'],
     image: `${assetBase}/maaya_profile.webp`,
+    width: 800,
+    height: 1000,
+    focus: 'object-[50%_50%] origin-[38%_47%] scale-[1.7]',
     quote: "I hope to share my passion for coding, and show students how they can turn their ideas into something meaningful through technology.",
   },
 ];

@@ -26,12 +26,13 @@ pnpm run lint            # ESLint
 pnpm run typecheck       # TypeScript
 pnpm run check:routes    # routes, page titles, blog posts and sitemap.xml agree
 pnpm run build           # typecheck + production build into dist/ (gitignored)
+pnpm run test            # browser tests against dist/ (build first)
 pnpm run preview         # serve dist/ locally
 pnpm run images          # convert .github/assets into public/assets/*.webp (accepts file names)
 ```
 
-Use the dev server while iterating. Before you finish, run `pnpm run lint`, `pnpm run check:routes`
-and `pnpm run build`: CI (`.github/workflows/ci.yml`) runs the same checks on every pull request.
+Use the dev server while iterating. Before you finish, run `pnpm run lint`, `pnpm run check:routes`,
+`pnpm run build` and `pnpm run test`: CI (`.github/workflows/ci.yml`) runs the same checks on every pull request.
 
 ### Adding a dependency
 
@@ -67,7 +68,9 @@ web/
     │   ├── CookieConsent.tsx   # Cookie consent banner
     │   ├── RouteMeta.tsx       # Per-route title, canonical URL and noindex
     │   ├── TallyForm.tsx       # Embedded Tally form
-    │   ├── CountUp.tsx         # Animated number
+    │   ├── LegalPage.tsx       # Layout shared by the legal pages
+    │   ├── ClassField.tsx      # Home page picture: one square per visit to class
+    │   ├── ui.tsx              # Shared building blocks (see DESIGN.md)
     │   ├── Lightbox.tsx        # Full-screen photo viewer
     │   └── ScrollToTop.tsx     # Scroll-to-top (or to #hash) on route change
     ├── pages/                  # One file per route (lazy-loaded in App.tsx)
@@ -88,6 +91,7 @@ web/
     ├── data/
     │   ├── currentTerm.ts      # Current and next term, registration status, Tally form IDs
     │   ├── team.ts             # Leadership, tutors and advisors
+    │   ├── attendance.ts       # Students in each class, for the home page picture
     │   ├── impactStats.ts      # Impact numbers
     │   ├── stories.ts          # Student and community stories
     │   └── partners.ts         # Partner logos and metadata

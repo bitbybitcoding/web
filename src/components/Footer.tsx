@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import { OPEN_COOKIE_SETTINGS } from '../lib/cookieSettings';
-import { Instagram, Github, Linkedin } from 'lucide-react';
 
 const footerLinks = [
   {
-    title: 'Programs',
+    title: 'Programmes',
     links: [
       { label: 'Pathways', path: '/pathways' },
       { label: 'Apply', path: '/apply' },
@@ -41,97 +40,84 @@ const legalLinks = [
   { label: 'Code of Conduct', path: '/conduct' },
 ];
 
+const socialLinks = [
+  { label: 'Instagram', href: 'https://instagram.com/bbbcoding' },
+  { label: 'GitHub', href: 'https://github.com/bitbybitcoding' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/bbbcoding' },
+];
+
+const columnLink = 'link font-normal no-underline hover:underline inline-flex min-h-11 md:min-h-9 items-center';
+const smallLink = 'link font-normal no-underline hover:underline inline-flex min-h-11 items-center';
+
 export function Footer() {
   return (
-    <footer className="bg-surface-container border-t-2 border-ink-black mt-auto">
-      <div className="max-w-container mx-auto px-4 sm:px-6 py-10 md:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
-          {/* Brand */}
-          <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
-            <Link to="/" className="flex items-center gap-2 font-display text-headline-md font-bold text-ink-black">
-              <img src="/assets/logo.webp" alt="" width={40} height={40} className="w-10 h-10 -my-1 -ml-1.5" />
+    <footer className="bg-ink-black text-white on-dark mt-auto">
+      <div className="max-w-container mx-auto px-5 sm:px-8 pt-16 pb-8 md:pt-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <Link to="/" className="inline-flex min-h-11 items-center gap-3 font-display font-semibold text-[1.375rem]">
+              <img src="/assets/logo.webp" alt="" width={500} height={500} className="w-14 h-14 -ml-3 -mr-2" />
               Bit by Bit Coding
             </Link>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">
+            <p className="type-lead muted mt-4 max-w-[28ch]">
               Opening the doors to coding education for every youth, bit by bit.
             </p>
-            <div className="flex gap-3 mt-2">
-              <a
-                href="https://instagram.com/bbbcoding"
-                aria-label="Bit by Bit Coding on Instagram"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
-              >
-                <Instagram className="w-3.5 h-3.5 md:w-4 md:h-4" />
-              </a>
-              <a
-                href="https://github.com/bitbybitcoding"
-                aria-label="Bit by Bit Coding on GitHub"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
-              >
-                <Github className="w-3.5 h-3.5 md:w-4 md:h-4" />
-              </a>
-              <a
-                href="https://linkedin.com/company/bbbcoding"
-                aria-label="Bit by Bit Coding on LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
-              >
-                <Linkedin className="w-3.5 h-3.5 md:w-4 md:h-4" />
-              </a>
-            </div>
           </div>
 
-          {/* Link columns */}
-          {footerLinks.map((col) => (
-            <div key={col.title}>
-              <h4 className="font-display font-bold text-ink-black mb-4 text-[16px] md:text-[18px]">{col.title}</h4>
-              <ul className="flex flex-col gap-2">
-                {col.links.map((link) => (
-                  <li key={link.path}>
-                    <Link
-                      to={link.path}
-                      className="text-on-surface-variant text-[13px] md:text-[14px] hover:text-primary transition-colors"
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-10">
+            {footerLinks.map((col) => (
+              <div key={col.title}>
+                <h2 className="font-bold mb-2">{col.title}</h2>
+                <ul className="muted">
+                  {col.links.map((link) => (
+                    <li key={link.path}>
+                      <Link to={link.path} className={columnLink}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <h2 className="font-bold mb-2">Follow</h2>
+              <ul className="muted">
+                {socialLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-label={`Bit by Bit Coding on ${link.label}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={columnLink}
                     >
                       {link.label}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 md:mt-12 pt-5 md:pt-6 border-t-2 border-ink-black/10 flex flex-col sm:flex-row justify-between items-center gap-3 md:gap-4">
-          <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-left">
-            &copy; {new Date().getFullYear()} Bit by Bit Coding. Built bit by bit.
+        <div className="mt-14 pt-6 border-t border-white/20 type-small muted flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} Bit by Bit Coding, a student-led non-profit in Singapore. Built bit by bit.
           </p>
-          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-3 gap-y-1">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
             {legalLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="text-on-surface-variant text-[11px] md:text-[12px] hover:text-primary transition-colors"
-              >
+              <Link key={link.path} to={link.path} className={smallLink}>
                 {link.label}
               </Link>
             ))}
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
-              className="text-on-surface-variant text-[11px] md:text-[12px] hover:text-primary transition-colors"
+              className={smallLink}
             >
               Cookie settings
             </button>
           </nav>
-          <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-right">
-            A student-led non-profit &middot; Based in Singapore
-          </p>
         </div>
       </div>
     </footer>

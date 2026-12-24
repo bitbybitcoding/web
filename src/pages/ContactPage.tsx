@@ -1,122 +1,69 @@
-import { Mail, MessageSquare, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Container, PageHeader } from '../components/ui';
 import { TallyForm } from '../components/TallyForm';
-
-const contactInfo = [
-  {
-    icon: Mail,
-    title: 'Email Us',
-    description: 'We typically respond within 24 hours',
-    detail: 'info@bbbcoding.org',
-    color: 'bg-primary',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Chat with Us',
-    description: "Fill out the form and we'll get back to you",
-    detail: 'Quick response time',
-    color: 'bg-secondary',
-  },
-  {
-    icon: Phone,
-    title: 'General Inquiries',
-    description: 'Questions about programmes, volunteering, or partnerships',
-    detail: "We're here to help",
-    color: 'bg-tertiary',
-  },
-];
 
 export function ContactPage() {
   return (
-    <div className="flex flex-col">
-      <section className="py-12 md:py-16 px-4 sm:px-6">
-        <div className="max-w-container mx-auto">
-          {/* Header */}
-          <div className="text-center mb-10 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 wiggly-border-thin font-label font-bold text-[12px] text-primary uppercase tracking-wider mb-4 md:mb-6">
-              <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse" />
-              Get in Touch
-            </div>
-            <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black mb-4 md:mb-6">
-              Contact Us
-            </h1>
-            <p className="text-[14px] md:text-[16px] text-on-surface-variant max-w-2xl mx-auto leading-relaxed px-2 sm:px-0">
-              Have questions about our programs? Want to volunteer? Looking to partner with us? We&apos;d love to hear from you.
+    <>
+      <PageHeader title="Contact us" lead="We typically respond within 24 hours." />
+
+      <Container className="pb-16 md:pb-24">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:items-start">
+          <div>
+            <dl className="border-t border-ink-black/15">
+              <div className="py-4 border-b border-ink-black/15">
+                <dt className="type-small muted">Email</dt>
+                <dd>
+                  <a href="mailto:info@bbbcoding.org" className="link inline-block py-1.5 type-lead">
+                    info@bbbcoding.org
+                  </a>
+                </dd>
+              </div>
+              <div className="py-4 border-b border-ink-black/15">
+                <dt className="type-small muted">Instagram</dt>
+                <dd>
+                  <a
+                    href="https://instagram.com/bbbcoding"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-block py-1.5 type-lead"
+                  >
+                    @bbbcoding
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <h2 className="type-item mt-12">What to write</h2>
+            <h3 className="font-bold mt-6">Parents and students</h3>
+            <p className="muted mt-1 max-w-[52ch]">
+              Your question, and the student&apos;s age. The{' '}
+              <Link to="/faq" className="link">
+                FAQ
+              </Link>{' '}
+              may already answer it.
+            </p>
+            <h3 className="font-bold mt-6">Volunteers</h3>
+            <p className="muted mt-1 max-w-[52ch]">
+              How you would like to help and when you are free. To teach, start on the{' '}
+              <Link to="/tutor" className="link">
+                tutor page
+              </Link>
+              .
+            </p>
+            <h3 className="font-bold mt-6">Partners</h3>
+            <p className="muted mt-1 max-w-[52ch]">
+              Your organisation and what you have in mind. For a bootcamp, include roughly how many people would attend
+              and their background.
             </p>
           </div>
 
-          {/* Info Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-16">
-            {contactInfo.map((info, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-5 md:p-6 wiggly-border hard-shadow hover-wiggle text-center transform ${
-                  i % 3 === 0 ? '-rotate-1' : i % 3 === 2 ? 'rotate-1' : ''
-                }`}
-              >
-                <div className={`w-14 h-14 md:w-16 md:h-16 ${info.color} wiggly-border-thin flex items-center justify-center mx-auto mb-4`}>
-                  <info.icon className="w-7 h-7 md:w-8 md:h-8 text-on-primary" />
-                </div>
-                <h3 className="font-display text-[16px] md:text-[18px] font-bold mb-2 text-ink-black">{info.title}</h3>
-                <p className="text-[12px] md:text-[13px] text-on-surface-variant mb-2">{info.description}</p>
-                <p className="text-[12px] md:text-[13px] font-label font-bold text-primary">{info.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Contact Form */}
-          <div className="bg-surface wiggly-border hard-shadow-lg overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Form Side */}
-              <div className="lg:col-span-7 p-5 md:p-8 lg:p-12 bg-surface">
-                <div className="mb-4 md:mb-6">
-                  <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-display font-bold mb-2 md:mb-3 text-ink-black leading-tight">
-                    Drop Us a Message
-                  </h2>
-                  <p className="text-on-surface-variant text-[13px] md:text-[14px]">
-                    Fill out the form below and we&apos;ll get back to you as soon as possible.
-                  </p>
-                </div>
-                <div className="flex-grow">
-                  <TallyForm formId="Y5Z2r5" title="Bit by Bit Coding — Contact" height={842} />
-                </div>
-              </div>
-
-              {/* Info Side */}
-              <div className="lg:col-span-5 bg-gradient-to-br from-primary to-primary-container p-6 md:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden text-white">
-                <div className="absolute inset-0 bg-primary-container/30 pointer-events-none" />
-                <div className="relative z-10">
-                  <h3 className="text-[20px] md:text-[24px] lg:text-[28px] font-display font-bold mb-6">
-                    Why Reach Out?
-                  </h3>
-                  <div className="space-y-5 md:space-y-6">
-                    {[
-                      { heading: 'For Parents & Students', body: 'Learn more about our programs, application process, and upcoming cohorts.' },
-                      { heading: 'For Volunteers', body: "Interested in mentoring or contributing? We'd love to have you on board." },
-                      { heading: 'For Partners', body: 'Explore collaboration opportunities and how we can work together.' },
-                    ].map((item, i) => (
-                      <div key={i} className="flex gap-3 md:gap-4">
-                        <div className="w-2 h-2 rounded-full bg-white mt-2 shrink-0" />
-                        <div>
-                          <h4 className="font-bold text-white text-[14px] md:text-[16px] mb-1">{item.heading}</h4>
-                          <p className="text-[12px] md:text-[13px] text-white leading-relaxed">{item.body}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="relative z-10 mt-6 md:mt-8">
-                  <div className="bg-white/10 border border-white/30 p-4 md:p-6 wiggly-border-thin">
-                    <p className="text-[12px] md:text-[13px] text-white leading-relaxed italic">
-                      &ldquo;Bit by Bit isn&apos;t just about coding &mdash; it&apos;s about building a community of young innovators who will shape Singapore&apos;s future.&rdquo;
-                    </p>
-                    <p className="text-[11px] md:text-[12px] text-white mt-3 font-bold">&mdash; The Bit by Bit Team</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="min-w-0 bg-white cut-b px-4 py-6 sm:p-8 lg:p-10">
+            <h2 className="type-item mb-4">Send a message</h2>
+            <TallyForm formId="Y5Z2r5" title="Bit by Bit Coding contact form" height={842} />
           </div>
         </div>
-      </section>
-    </div>
+      </Container>
+    </>
   );
 }

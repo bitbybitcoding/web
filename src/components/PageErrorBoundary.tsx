@@ -15,16 +15,12 @@ export class PageErrorBoundary extends Component<Props, { failed: boolean }> {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div role="alert" className="flex flex-col items-center text-center gap-4 px-4 py-20">
-        <h1 className="font-display text-[28px] md:text-[36px] text-ink-black">This page didn&apos;t load</h1>
-        <p className="text-on-surface-variant text-[16px] max-w-md">
+      <div role="alert" className="max-w-container mx-auto w-full px-5 sm:px-8 pt-14 pb-20 md:pt-24">
+        <h1 className="type-page">This page didn&apos;t load</h1>
+        <p className="type-lead muted mt-5 max-w-[52ch]">
           The site may have just been updated, or your connection dropped. Reloading usually fixes it.
         </p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="bg-primary text-on-primary font-label font-bold text-[14px] px-6 py-3 wiggly-border hard-shadow-sm"
-        >
+        <button type="button" onClick={() => window.location.reload()} className="btn btn-solid mt-8">
           Reload page
         </button>
       </div>

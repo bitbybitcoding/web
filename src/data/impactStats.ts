@@ -1,54 +1,39 @@
-import { GraduationCap, Heart, Star, Users, type LucideIcon } from 'lucide-react';
-
 /**
- * Impact survey results. Shared by the homepage and the Impact page so the
- * numbers can never disagree. Update here when new survey data comes in.
+ * Impact figures from the 2026 impact report. Counts, with who was asked: the groups are too
+ * small for percentages. Update here when new data comes in.
  */
-export const impactCohort = 'April–June 2026';
-export const impactSampleSize = 15;
 
-export interface ImpactStat {
-  /** Numeric value, animated by <CountUp /> */
-  value: number;
-  suffix: string;
+export interface Figure {
+  value: string;
   label: string;
-  description: string;
-  icon: LucideIcon;
-  /** Tailwind classes for the icon tile on the Impact page */
-  color: string;
 }
 
-export const impactStats: ImpactStat[] = [
-  {
-    value: 80,
-    suffix: '%',
-    label: 'First-time coders',
-    description: `Of ${impactCohort} students surveyed had never coded before`,
-    icon: Users,
-    color: 'bg-primary text-on-primary',
-  },
-  {
-    value: 100,
-    suffix: '%',
-    label: 'Increased confidence',
-    description: 'Every student surveyed reported more confidence in coding',
-    icon: Heart,
-    color: 'bg-tertiary text-on-primary',
-  },
-  {
-    value: 87,
-    suffix: '%',
-    label: 'Want to continue',
-    description: 'Of students surveyed want to continue learning with BbB',
-    icon: Star,
-    color: 'bg-bit-green text-ink-black',
-  },
-  {
-    value: 93,
-    suffix: '%',
-    label: 'More likely to pursue coding',
-    description: 'Of students surveyed are more likely to pursue coding pathways',
-    icon: GraduationCap,
-    color: 'bg-secondary text-on-primary',
-  },
+export const headlineFigures: Figure[] = [
+  { value: '127', label: 'sign-ups for the bootcamp and three terms' },
+  { value: '90+', label: 'people came to at least one class' },
+  { value: '1,200', label: 'hours in class, added up across everyone' },
+  { value: '45 of 47', label: 'survey replies said they felt more confident' },
 ];
+
+export interface Count {
+  count: number;
+  of: number;
+  label: string;
+}
+
+export const confidentCount: Count = { count: 45, of: 47, label: 'Felt more confident' };
+export const continueCount: Count = { count: 41, of: 47, label: 'Want to keep learning with us' };
+
+/** Who answered, so readers can judge what the two survey counts are worth. */
+export const surveyNote =
+  'From 47 survey replies: bootcamp 20, Term 1 15, Club Rainbow 5, Term 2 7. Most replies come from people who stayed. Confidence is self-reported, and we did not test skill.';
+
+export const signUpCounts: Count[] = [
+  { count: 30, of: 38, label: 'Term 3 sign-ups who had never programmed' },
+  { count: 21, of: 38, label: 'Term 3 sign-ups who are girls or women' },
+];
+
+export const incomeCount = { count: 40, of: 52 };
+export const incomeNote =
+  "40 of 52 applicants who told us their household income were at or below Singapore's median.";
+export const incomeSource = 'Median household income: $12,446 a month (2025). From our 2026 impact report.';

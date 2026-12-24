@@ -1,12 +1,9 @@
-import { useId, useState } from 'react';
-import { HelpCircle, ChevronDown, Users, BookOpen, Shield, Heart, HeartHandshake } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Minus, Plus } from 'lucide-react';
+import { ButtonLink, Container, PageHeader } from '../components/ui';
 
 const sections = [
   {
     id: 'about',
-    icon: Heart,
-    color: 'bg-primary',
     label: 'About Bit by Bit',
     questions: [
       {
@@ -25,8 +22,6 @@ const sections = [
   },
   {
     id: 'bootcamp',
-    icon: BookOpen,
-    color: 'bg-tertiary',
     label: "March Bootcamp '26",
     questions: [
       {
@@ -45,8 +40,6 @@ const sections = [
   },
   {
     id: 'eligibility',
-    icon: Users,
-    color: 'bg-secondary',
     label: 'Eligibility & Registration',
     questions: [
       {
@@ -69,8 +62,6 @@ const sections = [
   },
   {
     id: 'programme',
-    icon: BookOpen,
-    color: 'bg-primary-container',
     label: 'The Programme',
     questions: [
       {
@@ -79,7 +70,7 @@ const sections = [
       },
       {
         q: 'How long is each term?',
-        a: 'Each term is around 10-12 weeks, with sessions held on Saturdays. For specific information on the dates of the lessons, please reach out to us. We will release the details to students who have signed up.',
+        a: 'Each term is 16 Saturdays: a four-week taster, then 12 main classes. Classes last three hours. For specific information on the dates of the lessons, please reach out to us. We will release the details to students who have signed up.',
       },
       {
         q: 'What device does my child need to bring?',
@@ -97,8 +88,6 @@ const sections = [
   },
   {
     id: 'safety',
-    icon: Shield,
-    color: 'bg-tertiary',
     label: 'Safety & Conduct',
     questions: [
       {
@@ -113,8 +102,6 @@ const sections = [
   },
   {
     id: 'involved',
-    icon: HeartHandshake,
-    color: 'bg-primary',
     label: 'Get Involved',
     questions: [
       {
@@ -137,134 +124,69 @@ const sections = [
   },
 ];
 
-function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 function AccordionItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  const answerId = useId();
   return (
-    <div className="border-b-2 border-dashed border-ink-black/10 last:border-0">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={answerId}
-        className="w-full flex items-center justify-between gap-3 md:gap-4 py-4 text-left group"
-      >
-        <span className="text-[13px] md:text-[16px] font-label font-bold text-ink-black group-hover:text-primary transition-colors leading-snug">
-          {q}
-        </span>
-        <ChevronDown
-          aria-hidden="true"
-          className={`w-4 h-4 text-primary shrink-0 transition-transform duration-200 ${
-            open ? 'rotate-180' : ''
-          }`}
-        />
-      </button>
-      <p
-        id={answerId}
-        hidden={!open}
-        className="pb-5 text-[13px] md:text-[14px] text-on-surface-variant leading-relaxed"
-      >
-        {a}
-      </p>
-    </div>
+    <details className="group border-b border-ink-black/15">
+      <summary className="-mx-3 flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-3 py-4 font-bold focus-visible:-outline-offset-[3px] hover:bg-tint [&::-webkit-details-marker]:hidden">
+        <span>{q}</span>
+        <Plus aria-hidden="true" className="w-5 h-5 shrink-0 text-primary group-open:hidden" />
+        <Minus aria-hidden="true" className="w-5 h-5 shrink-0 text-primary hidden group-open:block" />
+      </summary>
+      <p className="muted max-w-[65ch] pb-6 pr-9">{a}</p>
+    </details>
   );
 }
 
 export function FAQPage() {
-
   return (
-    <div className="flex flex-col">
-      <section className="py-12 md:py-16 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-10 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 wiggly-border-thin font-label font-bold text-[12px] text-primary uppercase tracking-wider mb-4 md:mb-6">
-              <HelpCircle className="w-4 h-4" />
-              Got Questions?
-            </div>
-            <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black mb-4 md:mb-6">
-              Frequently Asked Questions
-            </h1>
-            <p className="text-[14px] md:text-[16px] text-on-surface-variant max-w-2xl mx-auto leading-relaxed px-2 sm:px-0">
-              Everything you need to know about Bit by Bit Coding, our programmes, and how to get involved.
-            </p>
-          </div>
+    <>
+      <PageHeader
+        title="Frequently asked questions"
+        lead="About our programmes, who can join, safety in class and how to get involved."
+      />
 
-          {/* Quick-jump pills */}
-          <div className="flex flex-wrap justify-center gap-2 mb-8 md:mb-12">
-            {sections.map((s) => {
-              const Icon = s.icon;
-              return (
-                <button
-                  key={s.id}
-                  onClick={() => scrollToSection(s.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] md:text-[12px] font-label font-bold bg-surface wiggly-border-thin text-on-surface-variant hover:text-primary hover:border-primary transition-all cursor-pointer"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  {s.label}
-                </button>
-              );
-            })}
-          </div>
+      <Container className="pb-16 md:pb-24">
+        <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:items-start">
+          <nav aria-label="FAQ sections" className="lg:sticky lg:top-28">
+            <ul className="border-t border-ink-black/15">
+              {sections.map((section) => (
+                <li key={section.id} className="border-b border-ink-black/15">
+                  <a href={`#${section.id}`} className="link no-underline hover:underline flex min-h-11 items-center py-2">
+                    {section.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-          {/* Sections */}
-          <div className="flex flex-col gap-5 md:gap-6">
-            {sections.map((section) => {
-              const Icon = section.icon;
-              return (
-                <div
-                  key={section.id}
-                  id={section.id}
-                  className="bg-surface p-6 md:p-10 wiggly-border hard-shadow scroll-mt-28"
-                >
-                  <div className="flex items-center gap-3 mb-5 md:mb-6">
-                    <div className={`w-8 h-8 md:w-9 md:h-9 ${section.color} wiggly-border-thin flex items-center justify-center shrink-0`}>
-                      <Icon className="w-3.5 h-3.5 md:w-4 md:h-4 text-on-primary" />
-                    </div>
-                    <h2 className="text-[18px] md:text-[24px] font-display font-bold text-ink-black">
-                      {section.label}
-                    </h2>
-                  </div>
-                  <div>
-                    {section.questions.map((item, i) => (
-                      <AccordionItem key={i} q={item.q} a={item.a} />
-                    ))}
-                  </div>
+          <div className="min-w-0">
+            {sections.map((section) => (
+              <section key={section.id} id={section.id} className="scroll-mt-24 mb-14 md:mb-20">
+                <h2 className="type-section mb-5">{section.label}</h2>
+                <div className="border-t border-ink-black/15">
+                  {section.questions.map((item) => (
+                    <AccordionItem key={item.q} q={item.q} a={item.a} />
+                  ))}
                 </div>
-              );
-            })}
-          </div>
+              </section>
+            ))}
 
-          {/* CTA */}
-          <div className="mt-8 md:mt-10 bg-surface-container-low p-6 md:p-10 wiggly-border-thin text-center">
-            <h3 className="font-display text-[18px] md:text-[20px] font-bold text-ink-black mb-2">Still have questions?</h3>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] mb-5 md:mb-6 leading-relaxed px-2 sm:px-0">
-              Can&apos;t find what you&apos;re looking for? Drop us a message and we&apos;ll get back to you.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 bg-primary text-on-primary text-[13px] md:text-[14px] font-label font-bold wiggly-border hard-shadow-sm hover-wiggle"
-              >
-                Contact Us
-              </Link>
+            <h2 className="type-item">Still have questions?</h2>
+            <p className="muted mt-2">Drop us a message and we&apos;ll get back to you.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <ButtonLink to="/contact">Contact us</ButtonLink>
               <a
                 href="https://instagram.com/bbbcoding"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 border-2 border-ink-black text-ink-black text-[13px] md:text-[14px] font-label font-bold wiggly-border hover:bg-surface-container-high transition-colors"
+                className="link inline-block py-2"
               >
                 @bbbcoding
               </a>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </Container>
+    </>
   );
 }

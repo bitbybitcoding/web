@@ -1,81 +1,75 @@
 import { Link } from 'react-router-dom';
-import { impactStats, impactCohort, impactSampleSize } from '../data/impactStats';
-import { ButtonLink, Container } from '../components/ui';
+import { BitCount, ButtonLink, Container, Photo, Section } from '../components/ui';
 import { ClassField } from '../components/ClassField';
-import { CountUp } from '../components/CountUp';
 import { TallyForm } from '../components/TallyForm';
-import { currentTerm, nextTerm, newsletterFormId, isRegistrationOpen } from '../data/currentTerm';
+import { nextTerm, newsletterFormId } from '../data/currentTerm';
+import { confidentCount, continueCount } from '../data/impactStats';
 import { partnerLogoWall } from '../data/partners';
-import {
-  ArrowRight,
-  Quote,
-  Sparkles,
-  BookOpen,
-  Cpu,
-  Hash,
-  Mail,
-} from 'lucide-react';
-
-
-const testimonials = [
-  {
-    quote: 'I feel more confident and less intimidated by coding.',
-    author: 'Student, March 2026 Cohort',
-  },
-  {
-    quote: 'I went from no knowledge to actually being able to code something simple.',
-    author: 'Student, April 2026 Cohort',
-  },
-  {
-    quote: 'The tutors were very friendly and helpful! They were very welcoming and clear in explaining.',
-    author: 'Student, March 2026 Cohort',
-  },
-  {
-    quote: 'It really helped build my foundation in Python and the basic concepts. The practice questions provided the means for me to apply these concepts into actual questions.',
-    author: 'Student, April 2026 Cohort',
-  },
-  {
-    quote: 'It is a great way to start learning code with zero background. The tutors are really dedicated and patient in helping us. They always ensure that everyone in the class understands what they are explaining.',
-    author: 'Student, April 2026 Cohort',
-  },
-  {
-    quote: 'Compared to self-learning, learning under the guidance of an experienced mentor with a structured roadmap helps me to stay on the right track.',
-    author: 'Student, April 2026 Cohort',
-  },
-];
-
-const pathways = [
-  {
-    title: 'Python Core',
-    description: 'From first line of code to building real apps. A structured, multi-phase pathway.',
-    icon: BookOpen,
-    status: isRegistrationOpen && nextTerm ? `${nextTerm.name} sign-ups open` : `${currentTerm.name} in progress`,
-    statusColor: 'bg-bit-green text-ink-black',
-    color: 'bg-primary',
-  },
-  {
-    title: 'AI & Machine Learning',
-    description: 'Explore machine learning concepts, train models, and build intelligent applications.',
-    icon: Cpu,
-    status: 'Coming Soon',
-    statusColor: 'bg-surface-container-high text-on-surface-variant',
-    color: 'bg-secondary',
-  },
-  {
-    title: 'C++ & Algorithms',
-    description: 'Master data structures, algorithms, and computational thinking.',
-    icon: Hash,
-    status: 'Coming Soon',
-    statusColor: 'bg-surface-container-high text-on-surface-variant',
-    color: 'bg-tertiary',
-  },
-];
+import { projects } from '../data/projects';
+import { featuredTestimonial, testimonials } from '../data/testimonials';
+import { cn } from '../lib/utils';
 
 const assetBase = '/assets';
 
 const applyTerm = nextTerm?.name ?? 'the next term';
 
+/** The Python pathway in order. `weeks` draws one square per week. */
+const courses = [
+  {
+    title: 'Python Taster',
+    weeks: 4,
+    description: 'Learn the fundamentals, build simple projects and decide whether to carry on.',
+    columns: 'lg:col-span-4',
+    fill: 'bg-primary-fixed-dim',
+  },
+  {
+    title: 'Beginner to Intermediate',
+    weeks: 12,
+    description: 'Master the core concepts of Python and build your first command-line applications.',
+    columns: 'lg:col-span-12',
+    fill: 'bg-primary',
+  },
+  {
+    title: 'Intermediate to Advanced',
+    weeks: null,
+    description: 'Build web back ends with Flask, connect them to HTML and CSS, and work with databases.',
+    columns: 'lg:col-span-5',
+    fill: '',
+  },
+];
+
+/**
+ * How wide to draw each logo file, in px, so that the marks look about the same size.
+ * Allows for the white space inside some files.
+ */
+const logoWidths: Record<string, number> = {
+  'bagus_together.webp': 135,
+  'sgpo.webp': 155,
+  'scape.webp': 128,
+  'educado.webp': 84,
+  'vjc.webp': 72,
+  'stickem.webp': 92,
+  'csm_academy.webp': 119,
+  'soristic.webp': 94,
+  'wework.webp': 124,
+  'dibs.webp': 54,
+  'clubrainbow.webp': 98,
+  'sgsocialsupport.webp': 95,
+  'changemakersguild.webp': 103,
+  'ismaili.webp': 103,
+  'hwah.webp': 125,
+  'bv_zone_d_rn.webp': 104,
+  'nvpc.webp': 123,
+  'temasek_foundation.webp': 128,
+  'tote_board.webp': 145,
+  'MCCY_profile.webp': 160,
+  'msf.webp': 83,
+  'pa_logo.webp': 80,
+};
+
 export function HomePage() {
+  const [leadProject, ...otherProjects] = projects;
+
   return (
     <div className="flex flex-col">
       {/* Hero: every square is one student in one class */}
@@ -100,224 +94,172 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* Stats Section */}
-      <section className="bg-surface-container border-y-2 border-ink-black py-12 md:py-16">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              {impactCohort} Cohort Impact
-            </h2>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] mt-2">n={impactSampleSize} students surveyed</p>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {impactStats.map((stat, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-4 md:p-6 wiggly-border hard-shadow text-center hover-wiggle transform ${
-                  i % 2 === 0 ? '-rotate-1' : 'rotate-1'
-                }`}
-              >
-                <stat.icon className="w-7 h-7 md:w-8 md:h-8 text-primary mx-auto mb-2 md:mb-3" />
-                <CountUp value={stat.value} suffix={stat.suffix} className="block font-display text-[28px] sm:text-[32px] md:text-[36px] font-bold text-ink-black mb-1" />
-                <div className="text-on-surface-variant text-[12px] md:text-[13px] font-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Who we are */}
+      <section className="bg-surface py-16 md:py-24">
+        <Container>
+          <h2 className="type-section max-w-[28ch]">
+            We are volunteers who spend our Saturdays teaching young people in Singapore to write Python, for free.
+          </h2>
+          <Photo
+            src={`${assetBase}/term1_mar28_csm_group_thumbs_up.webp`}
+            alt="Students and tutors standing together with thumbs up in a classroom at CSM Academy"
+            width={1600}
+            height={1200}
+            caption="Our first bootcamp, CSM Academy, March 2026"
+            className="mt-10 md:mt-14"
+            imgClassName="aspect-[3/2] sm:aspect-[2/1] lg:aspect-[21/9] object-[50%_78%]"
+          />
+          <p className="type-quote mt-10 md:mt-14 max-w-[24ch] md:ml-auto text-primary">
+            &ldquo;We teach you the grammar, so you can write the poetry.&rdquo;
+          </p>
+        </Container>
       </section>
 
-      {/* Mission Section */}
-      <section className="py-14 md:py-20 relative">
-        <div className="max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className="flex flex-col gap-4 md:gap-6">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              Our Mission
-            </h2>
-            <div className="w-16 h-2 bg-bit-green rounded-full organic-blob-1" />
-            <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-              We founded this space because the traditional tech landscape often felt cold, rigid, and exclusive.
-              We wanted to create a learning environment that felt more like a community art studio than a sterile lecture hall.
-            </p>
-            <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-              Every complex algorithm, every grand architecture, starts as a simple thought. By breaking things down
-              into &apos;bits&apos; — manageable, relatable, and tangible concepts — we empower learners to build their own solutions.
-            </p>
-            <p className="font-display text-[18px] md:text-headline-md text-primary italic border-l-4 border-bit-green pl-4 mt-2 md:mt-4">
-              &ldquo;We teach you the grammar, so you can write the poetry.&rdquo;
-            </p>
-          </div>
-          <div className="relative">
-            <div className="bg-surface p-3 md:p-4 wiggly-border hard-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
-              <img
-                alt="Students learning to code"
-                className="w-full h-auto object-cover wiggly-border-thin"
-                src={`${assetBase}/wework_class_brianteaching_term1.webp`}
-              />
-            </div>
-            <div className="absolute -top-4 -right-4 w-16 h-16 md:w-20 md:h-20 bg-bit-green organic-blob-2 -z-10" />
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-14 md:py-20 bg-surface-container-low border-y-2 border-ink-black/10">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black relative inline-block">
-              What Students Say
-              <span className="absolute -bottom-2 left-0 right-0 h-1 bg-bit-green wiggly-border-thin" />
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-6 md:p-8 wiggly-border hard-shadow hover-wiggle transform ${
-                  i % 2 === 0 ? 'rotate-1' : '-rotate-1'
-                }`}
-              >
-                <Quote className="w-7 h-7 md:w-8 md:h-8 text-primary/30 mb-4" />
-                <p className="text-on-surface text-[14px] md:text-[16px] leading-relaxed italic mb-4">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <p className="text-on-surface-variant text-[12px] md:text-[13px] font-label font-bold">— {t.author}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10 md:mt-12">
-            <Link
-              to="/impact#stories"
-              className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 py-3 wiggly-border hard-shadow hover-wiggle"
-            >
-              Read stories from our students &amp; partners
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Pathways Preview */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              Learning Pathways
-            </h2>
-            <p className="text-on-surface-variant text-[14px] md:text-[16px] mt-3 max-w-2xl mx-auto">
-              Structured pathways from Python basics to advanced AI/ML. A clear roadmap for every young coder.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            {pathways.map((p, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-6 md:p-8 wiggly-border hard-shadow hover-wiggle transform ${
-                  i === 0 ? '-rotate-1' : i === 2 ? 'rotate-1' : ''
-                }`}
-              >
-                <div className={`w-10 h-10 md:w-12 md:h-12 ${p.color} wiggly-border-thin flex items-center justify-center mb-4`}>
-                  <p.icon className="w-5 h-5 md:w-6 md:h-6 text-on-primary" />
-                </div>
-                <h3 className="font-display text-headline-md text-ink-black mb-2">{p.title}</h3>
-                <span className={`inline-block text-[11px] md:text-[12px] font-label font-bold px-3 py-1 wiggly-border-thin mb-4 ${p.statusColor}`}>
-                  {p.status}
-                </span>
-                <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">{p.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-8 md:mt-10">
-            <Link
-              to="/pathways"
-              className="inline-flex items-center gap-2 text-primary font-label font-bold hover:underline text-[13px] md:text-[14px]"
-            >
-              View all pathways <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Partners Wall */}
-      <section className="py-12 md:py-16 bg-surface-container-low border-y-2 border-ink-black/10">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-10">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">Our Partners</h2>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] mt-2">
-              Organizations that share our mission of accessible coding education.
-            </p>
-          </div>
-          <ul className="flex flex-wrap justify-center gap-3 md:gap-4">
-            {partnerLogoWall.map((partner) => (
-              <li key={partner.name}>
-                <a
-                  href={partner.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={partner.name}
-                  className="flex items-center justify-center w-[92px] h-[72px] md:w-32 md:h-24 p-2.5 md:p-3 bg-surface-container-lowest wiggly-border-thin hard-shadow-sm hover-wiggle"
+      {/* The courses, in order, one square for each week */}
+      <Section title="What you’ll learn" tone="white">
+        <ol className="grid gap-y-10 lg:grid-cols-[repeat(21,minmax(0,1fr))] lg:gap-x-3">
+          {courses.map((course) => (
+            <li key={course.title} className={cn('flex flex-col', course.columns)}>
+              {course.weeks ? (
+                <div
+                  role="img"
+                  aria-label={`${course.weeks} weeks`}
+                  className={cn(
+                    'flex flex-wrap gap-1 lg:grid lg:gap-1.5',
+                    course.weeks === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-[repeat(12,minmax(0,1fr))]',
+                  )}
                 >
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    loading="lazy"
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </a>
-              </li>
+                  {Array.from({ length: course.weeks }, (_, week) => (
+                    <span key={week} className={cn('cut-square w-[18px] h-[18px] lg:w-full lg:h-auto lg:aspect-square', course.fill)} />
+                  ))}
+                </div>
+              ) : (
+                // No squares: the length isn't set yet.
+                <div aria-hidden="true" className="hidden lg:flex flex-1 max-h-14 items-center">
+                  <span className="w-full border-t-2 border-dashed border-ink-black/30" />
+                </div>
+              )}
+              <h3 className="type-item mt-4">{course.title}</h3>
+              <p className="type-small font-bold mt-1">{course.weeks ? `${course.weeks} weeks` : 'Coming soon'}</p>
+              <p className="type-body muted mt-2 max-w-[44ch]">{course.description}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12 flex flex-col gap-4 border-t border-ink-black/15 pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="type-body">AI and machine learning, and C++ and algorithms, are being planned.</p>
+          <Link to="/pathways" className="link self-start py-2.5">See the full pathway</Link>
+        </div>
+      </Section>
+
+      {/* Student projects */}
+      <Section
+        title="What students have built"
+        lead="Each term ends with the Grand Challenge: two weeks to build a Python project for a cause and present it to people who work in the field."
+      >
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <article className="lg:col-span-8">
+            <Photo
+              src={`${assetBase}/term2_oct24_route_finder_demo.webp`}
+              alt="A team showing the Pathfinder project on a screen to judges and an audience"
+              width={1600}
+              height={848}
+              cut="b"
+              imgClassName="aspect-[4/3] sm:aspect-[1600/848] object-[30%_50%]"
+            />
+            <h3 className="type-section mt-6">{leadProject.name}</h3>
+            <p className="type-lead mt-2 max-w-[52ch]">{leadProject.description}</p>
+            <p className="type-small muted mt-2">{leadProject.award}</p>
+          </article>
+          <div className="lg:col-span-4 lg:self-start">
+            {otherProjects.map((project) => (
+              <article key={project.name} className="border-t border-ink-black/15 py-7 first:pt-6">
+                <h3 className="type-item">{project.name}</h3>
+                <p className="type-body mt-2">{project.description}</p>
+                <p className="type-small muted mt-2">{project.award}</p>
+              </article>
             ))}
-          </ul>
-          <div className="text-center mt-6 md:mt-8">
-            <Link
-              to="/partners"
-              className="inline-flex items-center gap-2 text-primary font-label font-bold hover:underline text-[13px] md:text-[14px]"
-            >
-              View all partners <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
+      </Section>
+
+      {/* Quotations and two counts from the surveys */}
+      <Section title="In their words" tone="tint">
+        <figure className="max-w-4xl">
+          <blockquote className="type-section !font-medium">&ldquo;{featuredTestimonial.quote}&rdquo;</blockquote>
+          <figcaption className="type-small muted mt-4">{featuredTestimonial.term} student</figcaption>
+        </figure>
+        <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {testimonials.map((t) => (
+            <figure key={t.quote} className="flex flex-col border-t border-ink-black/15 pt-5">
+              <blockquote className="font-display text-[1.1875rem] leading-normal font-medium">
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <figcaption className="type-small muted mt-3">{t.term} student</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-14 grid gap-10 md:grid-cols-2">
+          <BitCount {...confidentCount} />
+          <BitCount {...continueCount} />
+        </div>
+        <p className="type-small muted mt-6 max-w-[62ch]">
+          From 47 survey replies after the bootcamp, Term 1, a partner session and Term 2.
+        </p>
+        <Link to="/impact#stories" className="link inline-block mt-6 py-2.5">
+          Read stories from our students and partners
+        </Link>
+      </Section>
+
+      {/* Partners. The heading takes two cells so that 22 logos fill every row. */}
+      <section className="bg-white py-16 md:py-24">
+        <Container>
+          <ul className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-center gap-x-4 gap-y-2 sm:gap-y-6">
+            <li className="col-span-2 self-start">
+              <h2 className="type-section">Our partners</h2>
+              <Link to="/partners" className="link inline-block mt-3 py-2.5">What each partner does</Link>
+            </li>
+            {partnerLogoWall.map((partner) => {
+              const width = logoWidths[partner.logo.replace(`${assetBase}/`, '')] ?? 100;
+              return (
+                <li key={partner.name}>
+                  <a
+                    href={partner.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={partner.name}
+                    className="flex h-20 sm:h-24 items-center justify-center overflow-hidden"
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      width={partner.width}
+                      height={partner.height}
+                      loading="lazy"
+                      // Width varies per logo, worked out above.
+                      style={{ width }}
+                      className="h-auto max-w-none shrink-0 mix-blend-multiply"
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
       </section>
 
       {/* Newsletter */}
-      <section id="newsletter" className="pt-14 md:pt-20 px-4 sm:px-6 scroll-mt-24">
-        <div className="max-w-3xl mx-auto bg-surface p-6 md:p-10 wiggly-border hard-shadow-lg">
-          <div className="text-center mb-6 md:mb-8">
-            <Mail className="w-8 h-8 md:w-10 md:h-10 text-primary mx-auto mb-3" aria-hidden="true" />
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">Stay Updated</h2>
-            <p className="text-on-surface-variant text-[14px] md:text-[16px] mt-3 max-w-lg mx-auto leading-relaxed">
-              Join our mailing list to get notified when new cohorts open and receive updates about our mission.
+      <section id="newsletter" className="bg-tint py-16 md:py-24 scroll-mt-20">
+        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="type-section">Hear about new terms</h2>
+            <p className="type-body muted mt-4 max-w-[44ch]">
+              Join our mailing list to hear when a new term opens and to get news from Bit by Bit.
             </p>
           </div>
-          <div className="bg-surface-container-low wiggly-border-thin p-4 md:p-6">
+          <div className="lg:col-span-7 lg:col-start-6 bg-white cut-a px-5 py-7 sm:px-8">
             <TallyForm formId={newsletterFormId} title="Bit by Bit — Newsletter" height={638} />
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="bg-primary-fixed-dim rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 lg:p-20 text-center relative overflow-hidden wiggly-border-thin shadow-hard-lg">
-            <div className="absolute -top-8 -left-8 md:-top-12 md:-left-12 w-24 h-24 md:w-32 md:h-32 bg-bit-green organic-blob-1 opacity-50" />
-            <div className="absolute -bottom-10 -right-10 md:-bottom-16 md:-right-16 w-36 h-36 md:w-48 md:h-48 bg-primary-container organic-blob-2 opacity-30" />
-            <div className="relative z-10 flex flex-col items-center gap-4 md:gap-6 max-w-2xl mx-auto">
-              <Sparkles className="w-8 h-8 md:w-10 md:h-10 text-primary animate-float" />
-              <h2 className="font-display text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] text-ink-black">
-                Ready to build your first bit?
-              </h2>
-              <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-                Join our welcoming community of curious minds and start your journey today.
-                No prior experience required — just a willingness to learn.
-              </p>
-              <Link
-                to="/apply"
-                className="bg-ink-black text-surface-bright font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow-primary hover-wiggle flex items-center gap-2"
-              >
-                Join the Community
-                <ArrowRight className="w-4 h-4 text-bit-green" />
-              </Link>
-            </div>
-          </div>
-        </div>
+        </Container>
       </section>
     </div>
   );

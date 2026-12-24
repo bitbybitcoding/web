@@ -1,29 +1,21 @@
-import { Shield, Lock, UserCheck, FileText, Clock, AlertTriangle, Scale, RefreshCw } from 'lucide-react';
+import { LegalPage, LegalSection, SubHeading, VersionHistory, type ContentsEntry } from '../components/LegalPage';
 
 const summaryCards = [
   {
-    icon: Lock,
     title: 'What We Collect',
     body: 'Registration details, emergency contacts, limited technical analytics, and tutor/volunteer records. No payment data or raw passwords stored by BbB.',
-    gradient: 'from-primary to-violet-400',
   },
   {
-    icon: UserCheck,
     title: 'How We Use It',
     body: 'Programme administration, safety and emergency response, communications, impact reporting, and legal compliance. Only for purposes disclosed here.',
-    gradient: 'from-secondary to-bit-green',
   },
   {
-    icon: Shield,
     title: 'Your Rights',
     body: 'Under the PDPA: access, correction, withdrawal of consent, and deletion. Respond within 30 days. Contact info@bbbcoding.org.',
-    gradient: 'from-tertiary to-primary',
   },
   {
-    icon: FileText,
     title: "We Don't Sell Data",
     body: 'We never sell personal data. We share only with trusted service providers and supporting organisations, and only as necessary.',
-    gradient: 'from-bit-green to-secondary',
   },
 ];
 
@@ -36,86 +28,81 @@ const retentionRows = [
   { category: 'Website analytics data', period: 'Raw: 26 months (GA default); Aggregated: indefinitely' },
 ];
 
+const contents: ContentsEntry[] = [
+  ['privacy-1', '1. Who We Are'],
+  ['privacy-2', '2. Personal Data We Collect'],
+  ['privacy-3', '3. How We Use Personal Data'],
+  ['privacy-4', '4. Legal Basis for Processing'],
+  ['privacy-5', '5. How We Share Personal Data'],
+  ['privacy-6', '6. Data Retention'],
+  ['privacy-7', '7. Data Security'],
+  ['privacy-8', '8. Data Breach Notification'],
+  ['privacy-9', '9. Your Rights'],
+  ['privacy-10', "10. Children's Privacy"],
+  ['privacy-11', '11. Cookies'],
+  ['privacy-12', '12. Third-Party Links'],
+  ['privacy-13', '13. Changes to This Policy'],
+  ['privacy-14', '14. Contact'],
+  ['privacy-15', '15. Version History'],
+];
+
 export function PrivacyPage() {
-
   return (
-    <div className="flex flex-col min-h-screen">
-      <div className="flex-grow py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-
-          {/* Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 border border-primary/30 mb-6 shadow-sm">
-              <Shield className="w-4 h-4 text-primary" />
-              <span className="text-xs font-bold text-primary uppercase tracking-wider">Your Privacy Matters</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-ink-black tracking-tight">
-              Privacy Policy
-            </h1>
-            <p className="text-lg md:text-xl text-ink-black/70 max-w-3xl mx-auto leading-relaxed">
-              How we collect, use, protect, and respect your personal data.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-on-surface-variant">
-              <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Version 1.1</span>
-              <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Effective: March 2026</span>
-              <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Next review: January 2027</span>
-              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary">Governed by Singapore PDPA</span>
-            </div>
+    <LegalPage
+      label="Your Privacy Matters"
+      title="Privacy Policy"
+      lead="How we collect, use, protect, and respect your personal data."
+      meta={
+        <>
+          <span>Version 1.1</span>
+          <span>Effective: March 2026</span>
+          <span>Next review: January 2027</span>
+          <span>Governed by Singapore PDPA</span>
+        </>
+      }
+      contents={contents}
+      footnote={<p className="!mb-0">&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>}
+    >
+      <div className="mb-10 grid gap-x-8 sm:grid-cols-2">
+        {summaryCards.map((card) => (
+          <div key={card.title} className="border-t-2 border-ink-black pt-3 pb-3">
+            <h2 className="type-item mb-2">{card.title}</h2>
+            <p className="type-small muted">{card.body}</p>
           </div>
-
-          {/* Summary Cards */}
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            {summaryCards.map((card, i) => {
-              const Icon = card.icon;
-              return (
-                <div key={i} className="bg-surface-container-lowest rounded-2xl p-6 border border-ink-black/15 hover:shadow-xl transition-all duration-300">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.gradient} flex items-center justify-center mb-4`}>
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-lg font-display font-bold mb-2 text-ink-black">{card.title}</h3>
-                  <p className="text-sm text-ink-black/60">{card.body}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Intro Banner */}
-          <div className="bg-surface-container-lowest rounded-2xl p-6 border border-primary/30 bg-primary/5 mb-8">
-            <p className="text-ink-black/80 leading-relaxed mb-4">
+        ))}
+      </div>
+      <div className="mb-12">
+            <p>
               Bit by Bit Coding (&quot;BbB&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is committed to protecting the personal data of everyone who interacts with us — students, parents and guardians, tutors, volunteers, donors, and community members. This Privacy Policy explains what personal data we collect, why we collect it, how we use and protect it, how long we keep it, and your rights in relation to it.
             </p>
-            <p className="text-ink-black/80 leading-relaxed mb-4">
-              By registering for or participating in any BbB programme, or by using our digital platforms, you acknowledge that you have read and understood this Privacy Policy. This policy applies to BbB&apos;s website (<a href="https://bitbybitcoding.github.io" className="underline text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a>), BbB online portals, BbB class management software, and all in-person and online programme activities. It should be read alongside BbB&apos;s{' '}
-              <a href="/terms" className="underline text-primary hover:text-tertiary transition-colors">Terms and Conditions</a> and <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>.
+            <p>
+              By registering for or participating in any BbB programme, or by using our digital platforms, you acknowledge that you have read and understood this Privacy Policy. This policy applies to BbB&apos;s website (<a href="https://bitbybitcoding.github.io">bitbybitcoding.github.io</a>), BbB online portals, BbB class management software, and all in-person and online programme activities. It should be read alongside BbB&apos;s{' '}
+              <a href="/terms">Terms and Conditions</a> and <a href="/child-policy">Child Protection Policy</a>.
             </p>
-            <p className="text-ink-black/80 text-sm leading-relaxed">
+            <p>
               This Privacy Policy is governed by the <strong>Personal Data Protection Act 2012 (Singapore) (PDPA)</strong>. BbB is operated in Singapore and serves Singaporean youth. All data practices described herein comply with Singapore law.
             </p>
           </div>
 
-          {/* Per-Section Cards */}
-          <div className="flex flex-col gap-6">
 
             {/* 1 */}
-            <Card>
-              <SH num="1" icon={Shield} gradient="from-primary to-violet-400" title="Who We Are" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">
+            <LegalSection id="privacy-1" title="1. Who We Are">
+              <p>
                 Bit by Bit Coding is a community ground-up recognised under the <strong>BAGUS Together</strong> initiative, supported by <strong>NVPC</strong>, <strong>Temasek Foundation</strong>, and <strong>Tote Board</strong>. We are a non-profit educational initiative providing free coding education to Singaporean youth aged 10 to 18.
               </p>
-              <p className="text-ink-black/80 leading-relaxed">
+              <p>
                 <strong>Data Protection Contact:</strong>{' '}
-                <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>
+                <a href="mailto:info@bbbcoding.org">info@bbbcoding.org</a>
                 <br />
                 For the purposes of the PDPA, BbB is the organisation responsible for the personal data we collect.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 2 */}
-            <Card>
-              <SH num="2" icon={Lock} gradient="from-secondary to-cyan-400" title="Personal Data We Collect" />
-              <SubSH title="2.1 Data You Provide Directly" />
-              <p className="text-ink-black/80 leading-relaxed mb-3">We collect the following personal data when you register for or participate in BbB programmes:</p>
-              <ul className="space-y-2 text-ink-black/70 mb-6 list-disc pl-6">
+            <LegalSection id="privacy-2" title="2. Personal Data We Collect">
+              <SubHeading>2.1 Data You Provide Directly</SubHeading>
+              <p>We collect the following personal data when you register for or participate in BbB programmes:</p>
+              <ul className="mb-5 list-disc pl-5 space-y-2 marker:text-primary">
                 <li>Student&apos;s full name, age, date of birth, school, and school year level</li>
                 <li>Parent or guardian&apos;s full name, relationship to student, email address, and mobile phone number</li>
                 <li>Emergency contact details</li>
@@ -127,263 +114,201 @@ export function PrivacyPage() {
                 <li>Survey and feedback responses</li>
                 <li>For tutors and volunteers: name, contact details, educational background, references, and availability</li>
               </ul>
-              <SubSH title="2.2 Data Collected Automatically" />
-              <p className="text-ink-black/80 leading-relaxed mb-3">When you use BbB&apos;s digital platforms, we may automatically collect limited technical data including:</p>
-              <ul className="space-y-2 text-ink-black/70 mb-4 list-disc pl-6">
+              <SubHeading>2.2 Data Collected Automatically</SubHeading>
+              <p>When you use BbB&apos;s digital platforms, we may automatically collect limited technical data including:</p>
+              <ul className="mb-5 list-disc pl-5 space-y-2 marker:text-primary">
                 <li>Browser type and device type</li>
                 <li>Pages visited and navigation paths</li>
                 <li>Date and time of visits</li>
                 <li>General location derived from IP address (city or region level only; not precise GPS)</li>
               </ul>
-              <p className="text-ink-black/80 leading-relaxed mb-4">
+              <p>
                 We use <strong>Google Analytics</strong> (standard implementation) for aggregate usage analysis. This uses cookies. You may opt out via your browser settings or the Google Analytics opt-out browser add-on.
               </p>
-              <SubSH title="2.3 Data We Do Not Collect" />
-              <p className="text-ink-black/80 leading-relaxed">
+              <SubHeading>2.3 Data We Do Not Collect</SubHeading>
+              <p>
                 BbB does not collect payment or credit card information directly. All donation processing is handled by third-party payment processors. BbB does not store raw passwords. BbB does not knowingly collect personal data directly from children under 13 — all registrations for students under 18 must be completed by a parent or legal guardian.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 3 */}
-            <Card>
-              <SH num="3" icon={UserCheck} gradient="from-bit-green to-emerald-400" title="How We Use Personal Data" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">We use personal data only for the purposes for which it was collected:</p>
-              <ul className="space-y-3 text-ink-black/70 list-disc pl-6">
-                <li><strong className="text-ink-black">Programme administration:</strong> registering participants, managing waitlists, confirming attendance, and communicating session logistics.</li>
-                <li><strong className="text-ink-black">Safety and emergency response:</strong> retaining emergency contact and medical information to respond appropriately in the event of an incident.</li>
-                <li><strong className="text-ink-black">Communication:</strong> sending programme updates, scheduling information, and operational notices to parents and guardians.</li>
-                <li><strong className="text-ink-black">Impact measurement and reporting:</strong> preparing anonymised or aggregated statistics for grant reporting. No personally identifiable data is shared in these reports.</li>
-                <li><strong className="text-ink-black">Marketing and outreach (with consent):</strong> sending newsletters, programme announcements, and updates to those who have opted in.</li>
-                <li><strong className="text-ink-black">Volunteer and tutor administration:</strong> managing tutor onboarding, scheduling, and compliance with BbB&apos;s Code of Conduct and Child Protection Policy.</li>
-                <li><strong className="text-ink-black">Legal and regulatory compliance:</strong> meeting obligations under Singapore law, responding to lawful requests, and protecting the rights and safety of BbB and its community.</li>
+            <LegalSection id="privacy-3" title="3. How We Use Personal Data">
+              <p>We use personal data only for the purposes for which it was collected:</p>
+              <ul className="mb-5 list-disc pl-5 space-y-2 marker:text-primary">
+                <li><strong>Programme administration:</strong> registering participants, managing waitlists, confirming attendance, and communicating session logistics.</li>
+                <li><strong>Safety and emergency response:</strong> retaining emergency contact and medical information to respond appropriately in the event of an incident.</li>
+                <li><strong>Communication:</strong> sending programme updates, scheduling information, and operational notices to parents and guardians.</li>
+                <li><strong>Impact measurement and reporting:</strong> preparing anonymised or aggregated statistics for grant reporting. No personally identifiable data is shared in these reports.</li>
+                <li><strong>Marketing and outreach (with consent):</strong> sending newsletters, programme announcements, and updates to those who have opted in.</li>
+                <li><strong>Volunteer and tutor administration:</strong> managing tutor onboarding, scheduling, and compliance with BbB&apos;s Code of Conduct and Child Protection Policy.</li>
+                <li><strong>Legal and regulatory compliance:</strong> meeting obligations under Singapore law, responding to lawful requests, and protecting the rights and safety of BbB and its community.</li>
               </ul>
-            </Card>
+            </LegalSection>
 
             {/* 4 */}
-            <Card>
-              <SH num="4" icon={Scale} gradient="from-primary to-tertiary" title="Legal Basis for Processing" />
-              <p className="text-ink-black/80 leading-relaxed mb-5">Under the PDPA, BbB collects and uses personal data only where we have a valid basis to do so:</p>
-              <div className="grid md:grid-cols-2 gap-4">
+            <LegalSection id="privacy-4" title="4. Legal Basis for Processing">
+              <p>Under the PDPA, BbB collects and uses personal data only where we have a valid basis to do so:</p>
+              <div className="grid sm:grid-cols-2 gap-x-8">
                 {[
                   { label: 'Consent', desc: "Where you or your child's parent/guardian has given explicit consent, such as for marketing communications or photography." },
                   { label: 'Contractual necessity', desc: 'Where processing is necessary to deliver the programme you or your child has registered for.' },
                   { label: 'Legitimate interests', desc: "Where processing is necessary for BbB's operational purposes, provided this does not override your rights." },
                   { label: 'Legal obligation', desc: 'Where we are required to process or disclose data under Singapore law, including mandatory reporting obligations relating to child safety.' },
                 ].map((item, i) => (
-                  <div key={i} className="p-4 rounded-2xl bg-white/50 border border-ink-black/15">
-                    <p className="font-bold text-ink-black text-sm mb-1">{item.label}</p>
-                    <p className="text-xs text-ink-black/60 leading-relaxed">{item.desc}</p>
+                  <div key={i} className="border-t border-ink-black/15 pt-3">
+                    <p className="!mb-1 font-bold">{item.label}</p>
+                    <p>{item.desc}</p>
                   </div>
                 ))}
               </div>
-            </Card>
+            </LegalSection>
 
             {/* 5 */}
-            <Card>
-              <SH num="5" icon={FileText} gradient="from-secondary to-primary" title="How We Share Personal Data" />
-              <p className="text-ink-black/80 leading-relaxed mb-5">BbB does <strong>not</strong> sell personal data. We share personal data only as follows:</p>
-              <SubSH title="5.1 Service Providers" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">We work with trusted third-party service providers for website hosting, email delivery, learning management, and analytics. These providers are contractually required to handle personal data securely and use it only for the services they provide to BbB.</p>
-              <SubSH title="5.2 Supporting Organisations" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">BbB may share limited, aggregated, or anonymised programme data (such as total participant numbers and outcomes) with our community non-profit partners, such as, but not limited to, BAGUS Together, NVPC, Temasek Foundation, and Tote Board for grant reporting. We will not share identifiable personal data with these bodies without explicit consent.</p>
-              <SubSH title="5.3 Partner Organisations" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">Where BbB collaborates with schools or other partners to deliver sessions, we may share limited participant data (such as roster names or attendance) where necessary for delivery. We will not share personal contact information with partners for their independent use without your consent.</p>
-              <SubSH title="5.4 Legal and Safety Disclosures" />
-              <p className="text-ink-black/80 leading-relaxed">We may disclose personal data where required by law, in response to a lawful request from a public authority, or where we believe in good faith that disclosure is necessary to protect the safety of any person — including in compliance with our mandatory reporting obligations under the Child Protection Policy.</p>
-            </Card>
+            <LegalSection id="privacy-5" title="5. How We Share Personal Data">
+              <p>BbB does <strong>not</strong> sell personal data. We share personal data only as follows:</p>
+              <SubHeading>5.1 Service Providers</SubHeading>
+              <p>We work with trusted third-party service providers for website hosting, email delivery, learning management, and analytics. These providers are contractually required to handle personal data securely and use it only for the services they provide to BbB.</p>
+              <SubHeading>5.2 Supporting Organisations</SubHeading>
+              <p>BbB may share limited, aggregated, or anonymised programme data (such as total participant numbers and outcomes) with our community non-profit partners, such as, but not limited to, BAGUS Together, NVPC, Temasek Foundation, and Tote Board for grant reporting. We will not share identifiable personal data with these bodies without explicit consent.</p>
+              <SubHeading>5.3 Partner Organisations</SubHeading>
+              <p>Where BbB collaborates with schools or other partners to deliver sessions, we may share limited participant data (such as roster names or attendance) where necessary for delivery. We will not share personal contact information with partners for their independent use without your consent.</p>
+              <SubHeading>5.4 Legal and Safety Disclosures</SubHeading>
+              <p>We may disclose personal data where required by law, in response to a lawful request from a public authority, or where we believe in good faith that disclosure is necessary to protect the safety of any person — including in compliance with our mandatory reporting obligations under the Child Protection Policy.</p>
+            </LegalSection>
 
             {/* 6 */}
-            <Card>
-              <SH num="6" icon={Clock} gradient="from-orange-400 to-yellow-400" title="Data Retention" />
-              <p className="text-ink-black/80 leading-relaxed mb-5">BbB retains personal data only for as long as necessary for the purposes for which it was collected, or as required by law. At the end of a retention period, data will be securely deleted or anonymised.</p>
-              <div className="overflow-x-auto rounded-2xl border border-ink-black/15">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="bg-primary/5 border-b border-ink-black/15">
-                      <th className="text-left p-4 font-bold text-ink-black">Data Category</th>
-                      <th className="text-left p-4 font-bold text-ink-black">Retention Period</th>
+            <LegalSection id="privacy-6" title="6. Data Retention">
+              <p>BbB retains personal data only for as long as necessary for the purposes for which it was collected, or as required by law. At the end of a retention period, data will be securely deleted or anonymised.</p>
+              <table className="w-full text-left border-b border-ink-black/15">
+                <thead className="max-sm:sr-only">
+                  <tr className="border-b-2 border-ink-black">
+                    <th scope="col" className="py-2 pr-4">Data Category</th>
+                    <th scope="col" className="py-2">Retention Period</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {retentionRows.map((row) => (
+                    <tr key={row.category} className="border-t border-ink-black/15 max-sm:block max-sm:py-3 align-top">
+                      <td className="max-sm:block font-bold sm:font-normal sm:py-3 sm:pr-4">{row.category}</td>
+                      <td className="max-sm:block muted sm:py-3">{row.period}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {retentionRows.map((row, i) => (
-                      <tr key={i} className={`border-b border-white/40 last:border-0 ${
-                        i % 2 === 0 ? 'bg-white/30' : 'bg-white/10'
-                      }`}>
-                        <td className="p-4 text-ink-black/80 font-medium">{row.category}</td>
-                        <td className="p-4 text-ink-black/60">{row.period}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </Card>
+                  ))}
+                </tbody>
+              </table>
+            </LegalSection>
 
             {/* 7 */}
-            <Card>
-              <SH num="7" icon={Shield} gradient="from-bit-green to-secondary" title="Data Security" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">BbB implements appropriate technical and organisational measures to protect personal data against unauthorised access, disclosure, alteration, and loss. These include:</p>
-              <ul className="space-y-2 text-ink-black/70 mb-5 list-disc pl-6">
+            <LegalSection id="privacy-7" title="7. Data Security">
+              <p>BbB implements appropriate technical and organisational measures to protect personal data against unauthorised access, disclosure, alteration, and loss. These include:</p>
+              <ul className="mb-5 list-disc pl-5 space-y-2 marker:text-primary">
                 <li>Access controls limiting who within BbB can access personal data</li>
                 <li>Use of reputable third-party platforms with established security standards</li>
                 <li>Avoiding unnecessary storage of sensitive data in insecure formats</li>
               </ul>
-              <p className="text-ink-black/80 leading-relaxed">
+              <p>
                 No data transmission or storage system can be guaranteed 100% secure. In the event of a data security incident, BbB will act promptly to contain it and fulfil its notification obligations under the PDPA.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 8 */}
-            <Card>
-              <SH num="8" icon={AlertTriangle} gradient="from-tertiary to-pink-400" title="Data Breach Notification" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">In the event of a notifiable data breach — one that results in, or is likely to result in, significant harm to any individual — BbB will:</p>
-              <ul className="space-y-2 text-ink-black/70 mb-5 list-disc pl-6">
+            <LegalSection id="privacy-8" title="8. Data Breach Notification">
+              <p>In the event of a notifiable data breach — one that results in, or is likely to result in, significant harm to any individual — BbB will:</p>
+              <ul className="mb-5 list-disc pl-5 space-y-2 marker:text-primary">
                 <li>Take immediate steps to contain and assess the breach.</li>
                 <li>Notify the <strong>Personal Data Protection Commission (PDPC)</strong> as required under the PDPA, within three calendar days of assessing that the breach is notifiable.</li>
                 <li>Notify affected individuals as soon as practicable where the breach is likely to result in significant harm to them.</li>
                 <li>Document the breach, our assessment, and the steps taken in response.</li>
               </ul>
-              <p className="text-ink-black/80 leading-relaxed">
+              <p>
                 To report a suspected data security concern to BbB:{' '}
-                <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.
+                <a href="mailto:info@bbbcoding.org">info@bbbcoding.org</a>.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 9 */}
-            <Card>
-              <SH num="9" icon={UserCheck} gradient="from-primary to-violet-400" title="Your Rights" />
-              <p className="text-ink-black/80 leading-relaxed mb-5">Under the PDPA, you have the following rights in relation to your personal data held by BbB:</p>
-              <div className="flex flex-col gap-3 mb-5">
+            <LegalSection id="privacy-9" title="9. Your Rights">
+              <p>Under the PDPA, you have the following rights in relation to your personal data held by BbB:</p>
+              <ol className="mb-5">
                 {[
                   { right: 'Right of access', desc: 'You may request a copy of the personal data we hold about you or your child.' },
                   { right: 'Right of correction', desc: 'You may request that we correct any inaccurate or incomplete personal data.' },
                   { right: 'Right of withdrawal of consent', desc: "Where processing is based on consent, you may withdraw that consent at any time. Note that withdrawing consent for operational data (such as emergency contact information) may affect your child's continued participation." },
                   { right: 'Right to request deletion', desc: 'You may request deletion of personal data we hold. We will comply unless we have a legal obligation or legitimate operational reason to retain it (for example, child protection records).' },
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-white/50 border border-ink-black/15">
-                    <span className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center text-white text-xs font-bold shrink-0 mt-0.5">{i + 1}</span>
+                  <li key={item.right} className="flex gap-4 border-t border-ink-black/15 py-3">
+                    <span className="w-5 shrink-0 font-display font-semibold text-xl leading-[1.35] text-primary">{i + 1}</span>
                     <div>
-                      <p className="font-bold text-ink-black text-sm mb-1">{item.right}</p>
-                      <p className="text-sm text-ink-black/60 leading-relaxed">{item.desc}</p>
+                      <p className="!mb-1 font-bold">{item.right}</p>
+                      <p className="!mb-0">{item.desc}</p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
-              <p className="text-ink-black/80 leading-relaxed">
+              </ol>
+              <p>
                 To exercise any of these rights, contact us at{' '}
-                <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>. We may need to verify your identity before fulfilling a request. We will respond within <strong>30 days</strong>.
+                <a href="mailto:info@bbbcoding.org">info@bbbcoding.org</a>. We may need to verify your identity before fulfilling a request. We will respond within <strong>30 days</strong>.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 10 */}
-            <Card>
-              <SH num="10" icon={Shield} gradient="from-bit-green to-emerald-400" title="Children's Privacy" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">All BbB programmes are designed for young people under 18. We do not permit children under 13 to create independent BbB accounts without supervision — a parent or legal guardian must assist with the completion of all registration processes.</p>
-              <p className="text-ink-black/80 leading-relaxed mb-4">Parents and guardians may at any time request access to, correction of, or deletion of their child&apos;s personal data. They may also withdraw consent for any optional processing (such as photography or marketing communications).</p>
-              <p className="text-ink-black/80 leading-relaxed">BbB collects only the <strong>minimum personal data necessary</strong> for a child to participate safely in a given activity.</p>
-            </Card>
+            <LegalSection id="privacy-10" title="10. Children's Privacy">
+              <p>All BbB programmes are designed for young people under 18. We do not permit children under 13 to create independent BbB accounts without supervision — a parent or legal guardian must assist with the completion of all registration processes.</p>
+              <p>Parents and guardians may at any time request access to, correction of, or deletion of their child&apos;s personal data. They may also withdraw consent for any optional processing (such as photography or marketing communications).</p>
+              <p>BbB collects only the <strong>minimum personal data necessary</strong> for a child to participate safely in a given activity.</p>
+            </LegalSection>
 
             {/* 11 */}
-            <Card>
-              <SH num="11" icon={Lock} gradient="from-secondary to-cyan-400" title="Cookies" />
-              <p className="text-ink-black/80 leading-relaxed">
+            <LegalSection id="privacy-11" title="11. Cookies">
+              <p>
                 BbB&apos;s website uses cookies for core functionality and analytics. You can control cookies through your browser settings. Disabling some cookies may affect the functionality of our website. BbB&apos;s site does not currently respond to browser Do Not Track signals.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 12 */}
-            <Card>
-              <SH num="12" icon={FileText} gradient="from-primary to-secondary" title="Third-Party Links" />
-              <p className="text-ink-black/80 leading-relaxed">
+            <LegalSection id="privacy-12" title="12. Third-Party Links">
+              <p>
                 BbB&apos;s website and communications may include links to third-party websites or platforms. BbB is not responsible for the privacy practices of those sites. We encourage you to review the privacy notices of any site you visit.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 13 */}
-            <Card>
-              <SH num="13" icon={RefreshCw} gradient="from-orange-400 to-yellow-400" title="Changes to This Policy" />
-              <p className="text-ink-black/80 leading-relaxed">
+            <LegalSection id="privacy-13" title="13. Changes to This Policy">
+              <p>
                 BbB may update this Privacy Policy to reflect changes in our operations, legal obligations, or data practices. The updated version will be published on our website with a revised effective date. Where material changes are made, we will notify registered participants where possible. Continued participation after an update constitutes acceptance of the revised policy.
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 14 */}
-            <Card>
-              <SH num="14" icon={UserCheck} gradient="from-tertiary to-primary" title="Contact" />
-              <p className="text-ink-black/80 leading-relaxed mb-3">
+            <LegalSection id="privacy-14" title="14. Contact">
+              <p>
                 For any questions, concerns, or requests relating to this Privacy Policy or BbB&apos;s data practices:
               </p>
-              <ul className="space-y-1 text-ink-black/70 text-sm mb-4">
-                <li><strong className="text-ink-black">Email:</strong>{' '}<a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a></li>
-                <li><strong className="text-ink-black">Instagram:</strong>{' '}<a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">@bbbcoding</a></li>
-                <li><strong className="text-ink-black">Website:</strong>{' '}<a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a></li>
+              <ul className="mb-4">
+                <li><strong>Email:</strong>{' '}<a href="mailto:info@bbbcoding.org">info@bbbcoding.org</a></li>
+                <li><strong>Instagram:</strong>{' '}<a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer">@bbbcoding</a></li>
+                <li><strong>Website:</strong>{' '}<a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer">bitbybitcoding.github.io</a></li>
               </ul>
-              <p className="text-ink-black/80 leading-relaxed">
+              <p>
                 To report a concern to the <strong>Personal Data Protection Commission (Singapore)</strong>:{' '}
-                <a href="https://www.pdpc.gov.sg" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">www.pdpc.gov.sg</a>
+                <a href="https://www.pdpc.gov.sg" target="_blank" rel="noopener noreferrer">www.pdpc.gov.sg</a>
               </p>
-            </Card>
+            </LegalSection>
 
             {/* 15 — Version History */}
-            <Card>
-              <SH num="15" icon={Clock} gradient="from-primary to-violet-400" title="Version History" />
-              <div className="flex flex-col gap-3 mb-6">
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/50 border border-ink-black/15">
-                  <span className="px-2 py-0.5 rounded-md bg-ink-black/10 text-ink-black text-xs font-bold shrink-0">v1.0</span>
-                  <div>
-                    <p className="font-bold text-ink-black text-sm">January 2026</p>
-                    <p className="text-xs text-ink-black/60">Initial Privacy Policy adopted.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/20">
-                  <span className="px-2 py-0.5 rounded-md bg-primary/20 text-primary text-xs font-bold shrink-0">v1.1</span>
-                  <div>
-                    <p className="font-bold text-ink-black text-sm">March 2026 <span className="text-primary text-xs font-normal ml-2">Current</span></p>
-                    <p className="text-xs text-ink-black/60 leading-relaxed">Revised to add explicit PDPA framing as primary governing law; added data retention schedule; added data breach notification procedure; removed TCPA (US law) provisions; clarified legal bases for processing; added right of deletion; strengthened children&apos;s privacy section.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-5 border-t border-ink-black/10">
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="underline hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
+            <LegalSection id="privacy-15" title="15. Version History">
+              <VersionHistory
+                entries={[
+                  { version: 'v1.0', date: 'January 2026', note: "Initial Privacy Policy adopted." },
+                  { version: 'v1.1', date: 'March 2026', current: true, note: "Revised to add explicit PDPA framing as primary governing law; added data retention schedule; added data breach notification procedure; removed TCPA (US law) provisions; clarified legal bases for processing; added right of deletion; strengthened children's privacy section." },
+                ]}
+              />
+              <div className="type-small muted">
+                <p>
+                  Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
                   This policy does not constitute legal advice. BbB recommends periodic independent legal review of this and all related documents.
                 </p>
               </div>
-            </Card>
-
-          </div>
-        </div>
-      </div>
-
-      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
-        <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
-      </footer>
-    </div>
-  );
-}
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-surface-container-lowest rounded-3xl p-8 md:p-10 border border-ink-black/15 shadow-xl shadow-primary/5 bg-white/40">
-      {children}
-    </div>
-  );
-}
-
-function SH({ num, icon: Icon, gradient, title }: { num: string; icon: React.ElementType; gradient: string; title: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-6">
-      <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shrink-0`}>
-        <Icon className="w-4 h-4 text-white" />
-      </div>
-      <h2 className="text-2xl font-display font-bold text-ink-black">{num}. {title}</h2>
-    </div>
-  );
-}
-
-function SubSH({ title }: { title: string }) {
-  return (
-    <h3 className="text-base font-display font-bold text-ink-black mt-6 mb-3 pb-1 border-b border-ink-black/8">{title}</h3>
+            </LegalSection>
+    </LegalPage>
   );
 }

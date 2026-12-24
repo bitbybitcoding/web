@@ -1,4 +1,4 @@
-import { BookOpen, Users, Shield, AlertTriangle, Heart, Scale, MessageSquare, Star, RefreshCw } from 'lucide-react';
+import { Bullets, LegalPage, LegalSection, Note, VersionHistory, type ContentsEntry } from '../components/LegalPage';
 
 // ─── Data ───────────────────────────────────────────────────────────────────
 
@@ -36,10 +36,6 @@ const prohibitedConduct = [
 const tutorPenalties = [
   {
     level: 'Light',
-    color: 'from-yellow-400 to-orange-400',
-    bg: 'bg-yellow-50',
-    border: 'border-yellow-200',
-    badge: 'bg-yellow-100 text-yellow-700',
     examples: [
       'Failing to fulfil tutoring commitments as outlined in the Constitution',
       'Not taking lesson quality seriously',
@@ -50,10 +46,6 @@ const tutorPenalties = [
   },
   {
     level: 'Moderate',
-    color: 'from-orange-400 to-red-400',
-    bg: 'bg-orange-50',
-    border: 'border-orange-200',
-    badge: 'bg-orange-100 text-orange-700',
     examples: [
       'Contacting students through personal or unofficial channels',
       'Discussing inappropriate topics (sex, drugs, alcohol) with or in front of students',
@@ -65,10 +57,6 @@ const tutorPenalties = [
   },
   {
     level: 'Severe',
-    color: 'from-red-500 to-rose-600',
-    bg: 'bg-red-50',
-    border: 'border-red-200',
-    badge: 'bg-red-100 text-red-700',
     examples: [
       'Engaging in any behaviour prohibited by the Child Protection Policy',
       'Bullying, discriminating against, or harassing any student, tutor, or community member',
@@ -100,10 +88,6 @@ const studentDigital = [
 const studentPenalties = [
   {
     level: 'Light',
-    color: 'from-yellow-400 to-orange-400',
-    bg: 'bg-yellow-50',
-    border: 'border-yellow-200',
-    badge: 'bg-yellow-100 text-yellow-700',
     examples: [
       'Excessive tardiness (more than 15 minutes without notice, or a pattern of lateness)',
       'Missing sessions without prior notice',
@@ -115,10 +99,6 @@ const studentPenalties = [
   },
   {
     level: 'Moderate',
-    color: 'from-orange-400 to-red-400',
-    bg: 'bg-orange-50',
-    border: 'border-orange-200',
-    badge: 'bg-orange-100 text-orange-700',
     examples: [
       'Repeated light offences after prior interventions',
       'Sustained disruption preventing others from learning',
@@ -132,10 +112,6 @@ const studentPenalties = [
   },
   {
     level: 'Severe',
-    color: 'from-red-500 to-rose-600',
-    bg: 'bg-red-50',
-    border: 'border-red-200',
-    badge: 'bg-red-100 text-red-700',
     examples: [
       'Bullying, harassment, or sustained targeting of any student or tutor (including online)',
       'Physical violence or threats of violence',
@@ -149,10 +125,6 @@ const studentPenalties = [
   },
   {
     level: 'Extraordinary',
-    color: 'from-rose-700 to-red-900',
-    bg: 'bg-rose-50',
-    border: 'border-rose-300',
-    badge: 'bg-rose-100 text-rose-700',
     examples: [
       'Physical violence causing injury',
       'Repeated severe offences after intervention',
@@ -171,83 +143,117 @@ const positiveRecognition = [
   'Potential leadership roles as the programme develops',
 ];
 
-// ─── Component ────────────────────────────────────────────────────────────────
+const contents: ContentsEntry[] = [
+  ['part-1', 'Part 1: Tutors and Administrators'],
+  ['conduct-1-1', '1.1 Guiding Philosophy'],
+  ['conduct-1-2', '1.2 Core Standards'],
+  ['conduct-1-3', '1.3 Digital Communications and Social Media'],
+  ['conduct-1-4', '1.4 Conflict of Interest'],
+  ['conduct-1-5', '1.5 Tutor Commitment'],
+  ['conduct-1-6', '1.6 Prohibited Conduct'],
+  ['conduct-1-7', '1.7 Penalties for Tutor and Administrator Misconduct'],
+  ['part-2', 'Part 2: Students'],
+  ['conduct-2-1', '2.1 Guiding Philosophy'],
+  ['conduct-2-2', '2.2 Expected Conduct'],
+  ['conduct-2-3', '2.3 Digital Conduct'],
+  ['conduct-2-4-to-2-7', '2.4–2.7 Disciplinary Framework'],
+  ['conduct-2-8', '2.8 Special Considerations'],
+  ['conduct-2-9', '2.9 Appeals'],
+  ['conduct-2-10', '2.10 Privacy in Disciplinary Matters'],
+  ['conduct-2-11', '2.11 Mandatory Reporting'],
+  ['conduct-2-12', '2.12 Positive Reinforcement'],
+  ['conduct-history', 'Version History'],
+];
+
+function PartHeading({ number, title }: { number: string; title: string }) {
+  return (
+    <div id={`part-${number}`} className="scroll-mt-24 mt-14 flex flex-wrap items-baseline gap-x-4 border-b-2 border-ink-black pb-3">
+      <p className="!mb-0 type-small muted">Part {number}</p>
+      <h2 className="font-display font-semibold text-[2rem] leading-tight">{title}</h2>
+    </div>
+  );
+}
+
+const squares: Record<string, number> = { Light: 1, Moderate: 2, Severe: 3, Extraordinary: 4 };
+
+/** The squares count up with the seriousness of the offence. */
+function Penalty({ level, examples, penalty }: { level: string; examples: string[]; penalty: string }) {
+  return (
+    <div className="border-t border-ink-black/15 pt-5 pb-3">
+      <div className="mb-3 flex items-center gap-3">
+        <h4 className="font-bold text-[1.1875rem]">{level} Offence</h4>
+        <span aria-hidden="true" className="flex gap-1">
+          {Array.from({ length: squares[level] ?? 0 }, (_, i) => (
+            <span key={i} className="cut-square w-3 h-3 bg-tertiary" />
+          ))}
+        </span>
+      </div>
+      <p className="!mb-2 font-bold">Examples include:</p>
+      <Bullets items={examples} />
+      <Note warn={level === 'Severe' || level === 'Extraordinary'}>
+        <p className="!mb-1 font-bold">Penalty</p>
+        <p>{penalty}</p>
+      </Note>
+    </div>
+  );
+}
 
 export function ConductPage() {
-
   return (
-    <div className="flex flex-col min-h-screen">
-      <div className="flex-grow py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-
-          {/* Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 border border-primary/30 mb-6 shadow-sm">
-              <BookOpen className="w-4 h-4 text-primary" />
-              <span className="text-xs font-bold text-primary uppercase tracking-wider">Legal Documents</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-ink-black tracking-tight">
-              Code of Conduct
-            </h1>
-            <p className="text-lg md:text-xl text-ink-black/70 max-w-3xl mx-auto leading-relaxed">
-              Standards of behaviour for tutors, administrators, and students across all BbB settings.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-on-surface-variant">
-              <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Version 1.1</span>
-              <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Effective: March 2026</span>
-              <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Next review: January 2027</span>
-            </div>
-          </div>
-
-          {/* Applies-to Banner */}
-          <div className="bg-surface-container-lowest rounded-2xl p-6 border border-primary/30 bg-primary/5 mb-10 flex items-start gap-4">
-            <div className="p-2 bg-primary/10 rounded-xl shrink-0">
-              <Shield className="w-5 h-5 text-primary" />
-            </div>
-            <p className="text-sm text-ink-black/80 leading-relaxed">
-              This Code of Conduct applies to <strong>all BbB tutors, administrators, co-founders, volunteers, and students</strong> in all BbB settings — in-person sessions, online classes, and any associated communications. All BbB personnel are required to read, sign, and comply with this document before their first session. It should be read together with the{' '}
-              <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
-            </p>
-          </div>
+    <LegalPage
+      label="Legal Documents"
+      title="Code of Conduct"
+      lead="Standards of behaviour for tutors, administrators, and students across all BbB settings."
+      meta={
+        <>
+          <span>Version 1.1</span>
+          <span>Effective: March 2026</span>
+          <span>Next review: January 2027</span>
+        </>
+      }
+      contents={contents}
+      footnote={<p className="!mb-0">&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>}
+    >
+      <Note>
+        <p>
+          This Code of Conduct applies to <strong>all BbB tutors, administrators, co-founders, volunteers, and students</strong> in all BbB settings — in-person sessions, online classes, and any associated communications. All BbB personnel are required to read, sign, and comply with this document before their first session. It should be read together with the{' '}
+              <a href="/child-policy">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
+        </p>
+      </Note>
 
           {/* PART 1 */}
-          <PartDivider number="1" title="Tutors and Administrators" icon={Users} gradient="from-primary to-violet-400" />
+          <PartHeading number="1" title="Tutors and Administrators" />
 
-          <Card>
-            <SH icon={BookOpen} gradient="from-primary to-violet-400" title="1.1 Guiding Philosophy" />
-            <p className="text-ink-black/80 leading-relaxed mb-3">
+          <LegalSection level={3} id="conduct-1-1" title="1.1 Guiding Philosophy">
+            <p>
               BbB volunteers give their time freely to serve our students. In doing so, they take on a responsibility — to those students, to their families, and to the organisation — to conduct themselves with integrity, professionalism, and genuine care. Many of our students are minors. <strong>This demands a higher standard, not a lower one.</strong>
             </p>
-            <p className="text-ink-black/80 leading-relaxed">
+            <p>
               This Code of Conduct sets out the standards BbB expects. It should be read together with the{' '}
-              <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
+              <a href="/child-policy">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
             </p>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Shield} gradient="from-bit-green to-emerald-400" title="1.2 Core Standards" />
-            <p className="text-ink-black/70 text-sm mb-4">All BbB tutors and administrators are expected to:</p>
-            <BulletList items={tutorStandards} color="bg-primary" />
-          </Card>
+          <LegalSection level={3} id="conduct-1-2" title="1.2 Core Standards">
+            <p>All BbB tutors and administrators are expected to:</p>
+            <Bullets items={tutorStandards} />
+          </LegalSection>
 
-          <Card>
-            <SH icon={MessageSquare} gradient="from-secondary to-cyan-400" title="1.3 Digital Communications and Social Media" />
-            <p className="text-ink-black/70 text-sm mb-4">The following standards govern all digital communication between BbB personnel and students:</p>
-            <BulletList items={digitalStandards} color="bg-secondary" />
-            <div className="mt-5 p-4 rounded-xl bg-orange-50 border border-orange-200">
-              <p className="text-xs text-orange-700 leading-relaxed">
+          <LegalSection level={3} id="conduct-1-3" title="1.3 Digital Communications and Social Media">
+            <p>The following standards govern all digital communication between BbB personnel and students:</p>
+            <Bullets items={digitalStandards} />
+            <Note warn>
+              <p>
                 <strong>⚠️ Note:</strong> Contacting a student through any personal or unofficial channel, without explicit, prior approval from Bit by Bit's ExCo, is a <strong>moderate offence</strong> on first occurrence and a <strong>severe offence</strong> on recurrence.
               </p>
-            </div>
-          </Card>
+            </Note>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Scale} gradient="from-orange-400 to-yellow-400" title="1.4 Conflict of Interest" />
-            <p className="text-ink-black/80 leading-relaxed mb-4">
+          <LegalSection level={3} id="conduct-1-4" title="1.4 Conflict of Interest">
+            <p>
               A conflict of interest arises where a tutor or administrator’s personal, familial, or financial relationships could compromise — or appear to compromise — their professional judgement or conduct within BbB.
             </p>
-            <BulletList
-              color="bg-orange-400"
+            <Bullets
               items={[
                 'All tutors and administrators must declare any pre-existing personal or familial relationship with any participant or their family to the CPO before the relevant sessions begin.',
                 'Tutors and administrators must not accept gifts of material value from students or their families.',
@@ -255,92 +261,76 @@ export function ConductPage() {
                 'Failure to declare a known conflict of interest is a disciplinary matter.',
               ]}
             />
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Star} gradient="from-primary to-tertiary" title="1.5 Tutor Commitment" />
-            <p className="text-ink-black/80 leading-relaxed">
+          <LegalSection level={3} id="conduct-1-5" title="1.5 Tutor Commitment">
+            <p>
               All tutors join BbB with an agreed commitment, as outlined in BbB’s Constitution. This commitment includes lesson planning, attendance at assigned sessions, and participation in curriculum development where required. Failure to fulfil this commitment without valid reason is a <strong>light offence</strong>.
             </p>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={AlertTriangle} gradient="from-tertiary to-rose-500" title="1.6 Prohibited Conduct" />
-            <p className="text-ink-black/70 text-sm mb-4">The following conduct is prohibited in all BbB settings and circumstances:</p>
-            <div className="flex flex-col gap-2">
-              {prohibitedConduct.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-red-50/60 border border-red-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-tertiary mt-2 shrink-0" />
-                  <p className="text-sm text-ink-black/80 leading-relaxed">{item}</p>
-                </div>
-              ))}
-            </div>
-          </Card>
+          <LegalSection level={3} id="conduct-1-6" title="1.6 Prohibited Conduct">
+            <p>The following conduct is prohibited in all BbB settings and circumstances:</p>
+            <Bullets items={prohibitedConduct} />
+          </LegalSection>
 
-          <Card>
-            <SH icon={Scale} gradient="from-tertiary to-primary" title="1.7 Penalties for Tutor and Administrator Misconduct" />
-            <p className="text-ink-black/70 text-sm mb-6">Offences are classified as light, moderate, or severe. Penalties are determined by the ExCo.</p>
-            <div className="flex flex-col gap-5">
+          <LegalSection level={3} id="conduct-1-7" title="1.7 Penalties for Tutor and Administrator Misconduct">
+            <p>Offences are classified as light, moderate, or severe. Penalties are determined by the ExCo.</p>
+            <div className="mt-6">
               {tutorPenalties.map((p, i) => (
-                <PenaltyCard key={i} {...p} />
+                <Penalty key={i} {...p} />
               ))}
             </div>
-            <div className="mt-6 grid md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-bit-green/5 border border-bit-green/20">
-                <p className="font-bold text-secondary text-sm mb-2">🛡️ Whistleblower Protection</p>
-                <p className="text-xs text-ink-black/70 leading-relaxed">Any tutor or administrator who reports a genuine concern about another person’s conduct in good faith is protected from retaliation. Retaliation is itself a <strong>severe offence</strong>.</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-primary/5 border border-primary/20">
-                <p className="font-bold text-primary text-sm mb-2">⚖️ Process</p>
-                <p className="text-xs text-ink-black/70 leading-relaxed">Only the ExCo may vote on penalties. Non-compliance with corrective actions, without approved extenuating circumstances, results in immediate dismissal. The ExCo may grant exceptions for genuine extenuating circumstances.</p>
-              </div>
+            <div className="mt-6">
+              <Note>
+                <p className="!mb-1 font-bold">🛡️ Whistleblower Protection</p>
+                <p>Any tutor or administrator who reports a genuine concern about another person’s conduct in good faith is protected from retaliation. Retaliation is itself a <strong>severe offence</strong>.</p>
+              </Note>
+              <Note>
+                <p className="!mb-1 font-bold">⚖️ Process</p>
+                <p>Only the ExCo may vote on penalties. Non-compliance with corrective actions, without approved extenuating circumstances, results in immediate dismissal. The ExCo may grant exceptions for genuine extenuating circumstances.</p>
+              </Note>
             </div>
-          </Card>
+          </LegalSection>
 
           {/* PART 2 */}
-          <PartDivider number="2" title="Students" icon={Heart} gradient="from-secondary to-cyan-400" />
+          <PartHeading number="2" title="Students" />
 
-          <Card>
-            <SH icon={Heart} gradient="from-secondary to-cyan-400" title="2.1 Guiding Philosophy" />
-            <p className="text-ink-black/80 leading-relaxed mb-3">
+          <LegalSection level={3} id="conduct-2-1" title="2.1 Guiding Philosophy">
+            <p>
               BbB believes in <strong>restorative discipline</strong>. When students make mistakes, our first response is to understand what happened, help them make better choices, and support them to grow. We recognise that students may be dealing with pressures and challenges outside of BbB that affect their behaviour.
             </p>
-            <p className="text-ink-black/80 leading-relaxed">
+            <p>
               We hold this alongside our responsibility to maintain a safe, respectful, and productive learning environment for everyone.
             </p>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Shield} gradient="from-bit-green to-emerald-400" title="2.2 Expected Conduct" />
-            <p className="text-ink-black/70 text-sm mb-4">Students are expected to:</p>
-            <BulletList items={studentExpected} color="bg-bit-green" />
-          </Card>
+          <LegalSection level={3} id="conduct-2-2" title="2.2 Expected Conduct">
+            <p>Students are expected to:</p>
+            <Bullets items={studentExpected} />
+          </LegalSection>
 
-          <Card>
-            <SH icon={MessageSquare} gradient="from-secondary to-cyan-400" title="2.3 Digital Conduct" />
-            <p className="text-ink-black/70 text-sm mb-4">Students must:</p>
-            <BulletList items={studentDigital} color="bg-secondary" />
-          </Card>
+          <LegalSection level={3} id="conduct-2-3" title="2.3 Digital Conduct">
+            <p>Students must:</p>
+            <Bullets items={studentDigital} />
+          </LegalSection>
 
-          <Card>
-            <SH icon={Scale} gradient="from-tertiary to-primary" title="2.4–2.7 Disciplinary Framework" />
-            <p className="text-ink-black/70 text-sm mb-6">
+          <LegalSection level={3} id="conduct-2-4-to-2-7" title="2.4–2.7 Disciplinary Framework">
+            <p>
               Offences are classified as light, moderate, severe, or extraordinary. BbB takes a <strong>trauma-informed approach</strong>: we ask what happened, not what is wrong with the student.
             </p>
-            <div className="flex flex-col gap-5">
+            <div className="mt-6">
               {studentPenalties.map((p, i) => (
-                <PenaltyCard key={i} {...p} />
+                <Penalty key={i} {...p} />
               ))}
             </div>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Heart} gradient="from-primary to-violet-400" title="2.8 Special Considerations" />
-            <p className="text-ink-black/80 leading-relaxed mb-4">
+          <LegalSection level={3} id="conduct-2-8" title="2.8 Special Considerations">
+            <p>
               When evaluating any offence, tutors and administrators will consider:
             </p>
-            <BulletList
-              color="bg-primary"
+            <Bullets
               items={[
                 "The student's age and developmental stage",
                 'Whether the behaviour is out of character',
@@ -349,186 +339,58 @@ export function ConductPage() {
                 'Whether this is an isolated incident or a pattern',
               ]}
             />
-            <p className="mt-4 text-ink-black/70 text-sm leading-relaxed">
+            <p>
               BbB takes a trauma-informed approach: we ask <em>what happened</em>, not <em>what is wrong with the student</em>. Support resources will be offered where appropriate, though BbB personnel are educators, not counsellors.
             </p>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Scale} gradient="from-secondary to-primary" title="2.9 Appeals" />
-            <p className="text-ink-black/80 leading-relaxed mb-4">
+          <LegalSection level={3} id="conduct-2-9" title="2.9 Appeals">
+            <p>
               Students and families may appeal any moderate or severe penalty to the ExCo. Appeals must be submitted <strong>in writing within one week</strong> of the penalty being imposed. The ExCo will review and respond within two weeks.
             </p>
-            <BulletList
-              color="bg-secondary"
+            <Bullets
               items={[
                 'Valid grounds for appeal: new information, extenuating circumstances, or procedural error.',
                 'Extraordinary penalties are not subject to appeal.',
               ]}
             />
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Shield} gradient="from-bit-green to-secondary" title="2.10 Privacy in Disciplinary Matters" />
-            <p className="text-ink-black/80 leading-relaxed">
+          <LegalSection level={3} id="conduct-2-10" title="2.10 Privacy in Disciplinary Matters">
+            <p>
               Disciplinary matters will be handled privately. Other students will not be told specific details of another student’s consequences. Documentation will be kept confidential and shared only with those who need it.
             </p>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={AlertTriangle} gradient="from-tertiary to-rose-500" title="2.11 Mandatory Reporting" />
-            <p className="text-ink-black/80 leading-relaxed">
+          <LegalSection level={3} id="conduct-2-11" title="2.11 Mandatory Reporting">
+            <p>
               If student behaviour or disclosures suggest abuse, neglect, or a safety concern involving any person, tutors and administrators are required to follow the{' '}
-              <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which may include reporting to the relevant Singapore authorities.
+              <a href="/child-policy">Child Protection Policy</a>, which may include reporting to the relevant Singapore authorities.
             </p>
-          </Card>
+          </LegalSection>
 
-          <Card>
-            <SH icon={Star} gradient="from-primary to-tertiary" title="2.12 Positive Reinforcement" />
-            <p className="text-ink-black/80 leading-relaxed mb-4">
+          <LegalSection level={3} id="conduct-2-12" title="2.12 Positive Reinforcement">
+            <p>
               While this document addresses misconduct, BbB exists above all to <strong>celebrate growth</strong>. Students who demonstrate consistent effort, support for peers, curiosity, persistence, and positive contributions to the learning community will be recognised through:
             </p>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {positiveRecognition.map((item, i) => (
-                <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-primary/5 border border-primary/15">
-                  <Star className="w-4 h-4 text-primary shrink-0" />
-                  <p className="text-xs text-ink-black/80 leading-relaxed">{item}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-5 text-center text-ink-black/60 text-sm italic">
+            <Bullets items={positiveRecognition} />
+            <blockquote className="mt-6 type-quote text-primary">
               “We will work harder to catch students doing things right than to catch them doing things wrong.”
-            </p>
-          </Card>
+            </blockquote>
+          </LegalSection>
 
-          {/* Version History */}
-          <div className="bg-surface-container-lowest rounded-3xl p-8 border border-ink-black/15 shadow-xl bg-white/40 mt-2">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-violet-400 flex items-center justify-center shrink-0">
-                <RefreshCw className="w-4 h-4 text-white" />
-              </div>
-              <h2 className="text-2xl font-display font-bold text-ink-black">Version History</h2>
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/50 border border-ink-black/15">
-                <span className="px-2 py-0.5 rounded-md bg-ink-black/10 text-ink-black text-xs font-bold shrink-0">v1.0</span>
-                <div>
-                  <p className="font-bold text-ink-black text-sm">January 2026</p>
-                  <p className="text-xs text-ink-black/60">Initial Code of Conduct adopted.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/20">
-                <span className="px-2 py-0.5 rounded-md bg-primary/20 text-primary text-xs font-bold shrink-0">v1.1</span>
-                <div>
-                  <p className="font-bold text-ink-black text-sm">March 2026 <span className="text-primary text-xs font-normal ml-2">Current</span></p>
-                  <p className="text-xs text-ink-black/60 leading-relaxed">Revised to add digital communications policy, social media standards, conflict of interest provisions, whistleblower protection clause, and clarification of appeals process. Student digital conduct section added.</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-8 pt-6 border-t border-ink-black/10">
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="underline hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
+          <LegalSection id="conduct-history" title="Version History">
+            <VersionHistory
+              entries={[
+                { version: 'v1.0', date: 'January 2026', note: "Initial Code of Conduct adopted." },
+                { version: 'v1.1', date: 'March 2026', current: true, note: "Revised to add digital communications policy, social media standards, conflict of interest provisions, whistleblower protection clause, and clarification of appeals process. Student digital conduct section added." },
+              ]}
+            />
+            <p className="mt-4 type-small muted">
+                Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
                 This document does not constitute legal advice.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
-        <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
-      </footer>
-    </div>
-  );
-}
-
-// ─── Helper Components ────────────────────────────────────────────────────────
-
-function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-surface-container-lowest rounded-3xl p-8 md:p-10 border border-ink-black/15 shadow-xl shadow-primary/5 bg-white/40 mb-6">
-      {children}
-    </div>
-  );
-}
-
-function PartDivider({
-  number, title, icon: Icon, gradient,
-}: {
-  number: string; title: string; icon: React.ElementType; gradient: string;
-}) {
-  return (
-    <div className="relative flex items-center gap-5 my-10">
-      <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center shrink-0 shadow-lg`}>
-        <Icon className="w-7 h-7 text-white" />
-      </div>
-      <div>
-        <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Part {number}</p>
-        <h2 className="text-2xl md:text-3xl font-display font-bold text-ink-black">{title}</h2>
-      </div>
-      <div className="hidden md:block flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
-    </div>
-  );
-}
-
-function SH({
-  icon: Icon, gradient, title,
-}: {
-  icon: React.ElementType; gradient: string; title: string;
-}) {
-  return (
-    <div className="flex items-center gap-3 mb-5">
-      <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center shrink-0`}>
-        <Icon className="w-4 h-4 text-white" />
-      </div>
-      <h3 className="text-xl font-display font-bold text-ink-black">{title}</h3>
-    </div>
-  );
-}
-
-function BulletList({ items, color }: { items: string[]; color: string }) {
-  return (
-    <div className="flex flex-col gap-2">
-      {items.map((item, i) => (
-        <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white/50 border border-ink-black/15">
-          <span className={`w-1.5 h-1.5 rounded-full ${color} mt-2 shrink-0`} />
-          <p className="text-sm text-ink-black/80 leading-relaxed">{item}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function PenaltyCard({
-  level, bg, border, badge, examples, penalty,
-}: {
-  level: string;
-  color: string;
-  bg: string;
-  border: string;
-  badge: string;
-  examples: string[];
-  penalty: string;
-}) {
-  return (
-    <div className={`rounded-2xl p-6 ${bg} border ${border}`}>
-      <div className="flex items-center gap-3 mb-4">
-        <span className={`px-3 py-1 rounded-full text-xs font-bold ${badge}`}>{level} Offence</span>
-      </div>
-      <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Examples include:</p>
-      <ul className="space-y-1 mb-4">
-        {examples.map((ex, i) => (
-          <li key={i} className="text-sm text-ink-black/70 flex items-start gap-2">
-            <span className="mt-1.5 w-1 h-1 rounded-full bg-ink-black/30 shrink-0" />
-            {ex}
-          </li>
-        ))}
-      </ul>
-      <div className="pt-3 border-t border-black/5">
-        <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Penalty</p>
-        <p className="text-sm text-ink-black/80 leading-relaxed">{penalty}</p>
-      </div>
-    </div>
+            </p>
+          </LegalSection>
+    </LegalPage>
   );
 }

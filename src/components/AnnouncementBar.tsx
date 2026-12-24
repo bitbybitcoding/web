@@ -1,29 +1,39 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import { currentTerm, nextTerm } from '../data/currentTerm';
 
-// Re-show the bar whenever the next term or its registration status changes.
-const DISMISS_KEY = `bbb-announcement-dismissed:${nextTerm?.name ?? 'none'}:${nextTerm?.registration ?? 'none'}`;
+// Re-show the bar whenever the next term, its registration status or its interest form changes.
+const DISMISS_KEY = `bbb-announcement-dismissed:${nextTerm?.name ?? 'none'}:${nextTerm?.registration ?? 'none'}:${nextTerm?.interestFormId ?? 'none'}`;
 
-function announcement(): { text: string; cta: string } {
-  const cta = 'Get notified';
-  if (!nextTerm) {
-    return { text: `${currentTerm.name} is underway. Be the first to hear about the next term!`, cta };
+interface Announcement {
+  text: string;
+  cta: string;
+  /** External link; without it the link goes to the Apply page. */
+  href?: string;
+}
+
+function announcement(): Announcement {
+  const later = 'Hear about the next term';
+  if (!nextTerm) return { text: `${currentTerm.name} is underway.`, cta: later };
+
+  const { name, startMonth, registration, interestFormId } = nextTerm;
+  if (interestFormId) {
+    return {
+      text: `${name} starts in ${startMonth}.`,
+      cta: 'Register your interest',
+      href: `https://tally.so/r/${interestFormId}`,
+    };
   }
-  const { name, course, weeks, startMonth, registration } = nextTerm;
   switch (registration) {
     case 'open':
-      return {
-        text: `Sign-ups are open for ${name}: our ${weeks}-week ${course} course, starting ${startMonth}!`,
-        cta: 'Register now',
-      };
+      return { text: `Sign-ups for ${name} are open.`, cta: `Apply for ${name}` };
     case 'upcoming':
-      return { text: `${name}, our ${weeks}-week ${course} course, starts ${startMonth}. Sign-ups open soon!`, cta };
+      return { text: `${name} is expected in ${startMonth}.`, cta: 'Get notified' };
     case 'full':
-      return { text: `${name} (starting ${startMonth}) is full. Be the first to hear about the next term!`, cta };
+      return { text: `${name} is full.`, cta: later };
     default:
-      return { text: `Registration for ${name} has closed. Be the first to hear about the next term!`, cta };
+      return { text: `Sign-ups for ${name} have closed.`, cta: later };
   }
 }
 
@@ -48,25 +58,31 @@ export function AnnouncementBar() {
   };
 
   if (!visible) return null;
-  const { text, cta } = announcement();
+  const { text, cta, href } = announcement();
+  const linkClass = 'link text-bit-green inline-block py-1';
 
   return (
-    <div className="bg-primary text-on-primary relative z-50">
-      <div className="max-w-container mx-auto pl-4 pr-11 sm:px-12 py-2.5 md:py-3 flex items-center justify-center gap-2 md:gap-3 text-[12px] md:text-[14px] font-label font-bold">
-        <Sparkles className="w-3.5 h-3.5 md:w-4 md:h-4 text-bit-green flex-shrink-0" aria-hidden="true" />
-        <span className="text-center">
+    <div className="bg-ink-black text-white on-dark">
+      <div className="max-w-container mx-auto pl-5 sm:pl-8 pr-2 sm:pr-5 flex items-center gap-3">
+        <p className="type-small flex-1 py-2">
           {text}{' '}
-          <Link to="/apply" className="underline text-bit-green hover:text-bit-green/80 ml-1 whitespace-nowrap">
-            {cta} <span aria-hidden="true">→</span>
-          </Link>
-        </span>
+          {href ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              {cta}
+            </a>
+          ) : (
+            <Link to="/apply" className={linkClass}>
+              {cta}
+            </Link>
+          )}
+        </p>
         <button
           type="button"
           onClick={handleClose}
-          className="absolute right-1.5 md:right-3 top-1/2 -translate-y-1/2 p-2 text-on-primary/70 hover:text-on-primary transition-colors"
+          className="flex w-11 h-11 shrink-0 items-center justify-center text-white/80 hover:text-white"
           aria-label="Close announcement"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
       </div>
     </div>

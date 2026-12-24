@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { cn } from '../lib/utils';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -15,7 +16,7 @@ const navLinks = [
 ];
 
 export function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 10);
   const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   // Remember which history entry the menu was opened on, so any navigation closes it.
@@ -41,79 +42,79 @@ export function Navigation() {
 
   return (
     <nav
-      className={`sticky top-0 left-0 right-0 z-50 bg-surface border-b-2 border-ink-black transition-shadow duration-300 ${
-        scrolled ? 'shadow-hard-sm' : 'shadow-none'
-      }`}
+      className={cn(
+        'sticky top-0 z-50 bg-surface border-b',
+        scrolled || mobileOpen ? 'border-ink-black/15' : 'border-transparent',
+      )}
     >
-      <div className="flex justify-between items-center px-4 sm:px-6 py-4 max-w-container mx-auto">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap font-display text-[18px] sm:text-headline-md font-bold text-ink-black hover-wiggle">
-          <img src="/assets/logo.webp" alt="" width={40} height={40} className="w-10 h-10 -my-2 -ml-1.5" />
-          <span className="hidden sm:inline lg:hidden xl:inline">Bit by Bit Coding</span>
-          <span className="sm:hidden lg:inline xl:hidden">BbB Coding</span>
+      <div className="max-w-container mx-auto px-5 sm:px-8 h-[4.5rem] flex items-center justify-between gap-4">
+        <Link to="/" className="flex min-h-11 items-center gap-1.5 shrink-0 whitespace-nowrap font-display font-semibold text-[1.1875rem] xl:text-[1.375rem]">
+          <img src="/assets/logo.webp" alt="" width={500} height={500} className="w-11 h-11 -ml-2" />
+          Bit by Bit Coding
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-5 xl:gap-8 mx-6 whitespace-nowrap font-label text-[14px] font-bold">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={`transition-colors hover:text-primary ${
-                location.pathname === link.path
-                  ? 'text-primary border-b-2 border-primary font-bold'
-                  : 'text-ink-black'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7 ml-auto mr-1 xl:mr-4 whitespace-nowrap text-[0.9375rem] xl:text-base">
+          {navLinks.map((link) => {
+            const current = location.pathname === link.path;
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                aria-current={current ? 'page' : undefined}
+                className="group inline-flex min-h-11 items-center"
+              >
+                <span
+                  className={cn(
+                    'px-0.5 underline-offset-[0.3em] decoration-2 decoration-primary',
+                    current ? 'here font-bold' : 'group-hover:underline',
+                  )}
+                >
+                  {link.label}
+                </span>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Right side */}
-        <div className="flex items-center gap-3 md:gap-4">
-          <Link
-            to="/apply"
-            className="bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-4 md:px-6 py-2 whitespace-nowrap wiggly-border hard-shadow hover-wiggle hidden sm:block"
-          >
-            Apply Now
+        <div className="flex items-center gap-2">
+          <Link to="/apply" className="btn btn-solid min-h-11 px-5 py-2 text-base hidden sm:inline-flex">
+            Apply
           </Link>
-
-          {/* Mobile menu button */}
           <button
             type="button"
-            className="lg:hidden text-ink-black hover:text-primary transition-colors p-1"
+            className="lg:hidden flex w-11 h-11 -mr-2 items-center justify-center"
             onClick={() => setMenuOpenedAt(mobileOpen ? null : location.key)}
             ref={menuButtonRef}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-menu" className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain">
-          <div className="flex flex-col px-4 sm:px-6 py-4 gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`font-label text-[15px] md:text-[16px] font-bold py-3 border-b border-ink-black/10 last:border-0 ${
-                  location.pathname === link.path ? 'text-primary' : 'text-ink-black'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              to="/apply"
-              className="bg-primary text-on-primary font-label font-bold text-[14px] px-6 py-3 wiggly-border text-center mt-3"
-            >
-              Apply Now
+        <div
+          id="mobile-menu"
+          className="lg:hidden absolute left-0 right-0 top-full bg-surface border-y border-ink-black/15 max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain"
+        >
+          <div className="max-w-container mx-auto flex flex-col px-5 sm:px-8 pt-1 pb-6">
+            {navLinks.map((link) => {
+              const current = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  aria-current={current ? 'page' : undefined}
+                  className="flex min-h-14 shrink-0 items-center border-b border-ink-black/10 font-display font-semibold text-[1.375rem]"
+                >
+                  <span className={cn('px-0.5', current && 'here')}>{link.label}</span>
+                </Link>
+              );
+            })}
+            <Link to="/apply" className="btn btn-solid shrink-0 mt-5">
+              Apply
             </Link>
           </div>
         </div>

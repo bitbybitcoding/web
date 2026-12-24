@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Cookie } from 'lucide-react';
 import { OPEN_COOKIE_SETTINGS } from '../lib/cookieSettings';
 import { cn } from '../lib/utils';
 
@@ -41,8 +40,7 @@ function applyConsent(analytics: boolean) {
   window.gtag?.('consent', 'update', { analytics_storage: analytics ? 'granted' : 'denied' });
 }
 
-const buttonClass =
-  'flex-1 font-label font-bold text-[13px] md:text-[14px] px-3 py-2.5 wiggly-border hard-shadow-sm hover-wiggle transition-all';
+const buttonClass = 'btn flex-1 min-h-11 px-2 py-2 text-[0.9375rem] whitespace-nowrap';
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(() => !hasChosen());
@@ -83,68 +81,49 @@ export function CookieConsent() {
   return (
     <section
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-5 md:bottom-6 md:left-auto md:right-6 md:w-[440px] z-[60] bg-surface wiggly-border hard-shadow overflow-hidden"
+      className="fixed bottom-3 left-3 right-3 md:bottom-6 md:left-auto md:right-6 md:w-[440px] z-[60] bg-white text-ink-black border-2 border-ink-black"
     >
       <div className="max-h-[42vh] md:max-h-[80vh] overflow-y-auto p-4 md:p-6">
         {!managing ? (
           <>
-            <div className="flex items-start gap-3 mb-3 md:mb-4">
-              <Cookie className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="font-display font-bold text-ink-black text-[16px] md:text-[18px] mb-1">
-                  But first, cookies...
-                </h2>
-                <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">
-                  We&apos;d like to use Google Analytics cookies to see how the site is used. They stay off unless you
-                  accept.{' '}
-                  <Link to="/privacy" className="text-primary underline hover:text-tertiary">
-                    Read our Privacy Policy
-                  </Link>
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <button type="button" onClick={() => choose(false)} className={cn(buttonClass, 'bg-primary text-on-primary')}>
+            <h2 className="type-item">But first, cookies...</h2>
+            <p className="type-small muted mt-2 mb-4">
+              We&apos;d like to use Google Analytics cookies to see how the site is used. They stay off unless you
+              accept.{' '}
+              <Link to="/privacy" className="link">
+                Read our Privacy Policy
+              </Link>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => choose(false)} className={cn(buttonClass, 'btn-solid')}>
                 Reject non-essential
               </button>
-              <button type="button" onClick={() => choose(true)} className={cn(buttonClass, 'bg-primary text-on-primary')}>
+              <button type="button" onClick={() => choose(true)} className={cn(buttonClass, 'btn-solid')}>
                 Accept all
               </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setManaging(true)}
-              className="block mx-auto mt-3 py-1 font-label font-bold text-[13px] text-primary underline hover:text-tertiary"
-            >
+            <button type="button" onClick={() => setManaging(true)} className="link type-small mt-2 min-h-11">
               Manage preferences
             </button>
           </>
         ) : (
           <>
-            <h2
-              ref={panelHeadingRef}
-              tabIndex={-1}
-              className="font-display font-bold text-ink-black text-[16px] md:text-[18px] mb-2 px-1 outline-none"
-            >
+            <h2 ref={panelHeadingRef} tabIndex={-1} className="type-item mb-2 outline-none">
               Cookie preferences
             </h2>
-            <div className="flex items-start justify-between gap-4 px-1 py-3 border-b-2 border-ink-black/10">
+            <div className="flex items-start justify-between gap-4 py-3 border-b border-ink-black/15">
               <div>
-                <h3 className="font-label font-bold text-ink-black text-[14px]">Essential</h3>
-                <p className="text-on-surface-variant text-[13px] leading-snug">
-                  Needed for the site to work, such as remembering this choice.
-                </p>
+                <h3 className="font-bold text-base">Essential</h3>
+                <p className="type-small muted">Needed for the site to work, such as remembering this choice.</p>
               </div>
-              <span className="flex-shrink-0 bg-bit-green text-ink-black font-label font-bold text-[12px] px-2 py-0.5 wiggly-border-thin">
-                Always on
-              </span>
+              <span className="shrink-0 type-small font-bold">Always on</span>
             </div>
-            <div className="flex items-start justify-between gap-4 px-1 py-3 mb-2">
+            <div className="flex items-start justify-between gap-4 py-3 mb-3">
               <div>
-                <h3 id="cookie-analytics-label" className="font-label font-bold text-ink-black text-[14px]">
+                <h3 id="cookie-analytics-label" className="font-bold text-base">
                   Analytics
                 </h3>
-                <p id="cookie-analytics-description" className="text-on-surface-variant text-[13px] leading-snug">
+                <p id="cookie-analytics-description" className="type-small muted">
                   Google Analytics, to help us understand how visitors use the site.
                 </p>
               </div>
@@ -155,32 +134,28 @@ export function CookieConsent() {
                 aria-labelledby="cookie-analytics-label"
                 aria-describedby="cookie-analytics-description"
                 onClick={() => setAnalytics((on) => !on)}
-                className={cn(
-                  'relative flex-shrink-0 w-14 h-8 rounded-full border-2 border-ink-black transition-colors',
-                  analytics ? 'bg-primary' : 'bg-surface-dim',
-                )}
+                className="flex shrink-0 min-h-11 items-center"
               >
                 <span
                   className={cn(
-                    'absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-surface border-2 border-ink-black transition-transform',
-                    analytics && 'translate-x-6',
+                    'flex w-14 h-8 p-1 border-2 border-ink-black transition-colors',
+                    analytics ? 'bg-primary' : 'bg-white',
                   )}
-                />
+                >
+                  <span
+                    className={cn(
+                      'cut-square w-5 h-5 transition-transform',
+                      analytics ? 'translate-x-6 bg-bit-green' : 'bg-ink-black',
+                    )}
+                  />
+                </span>
               </button>
             </div>
-            <div className="flex gap-3 pb-1 pr-1">
-              <button
-                type="button"
-                onClick={() => setManaging(false)}
-                className={cn(buttonClass, 'bg-surface text-ink-black')}
-              >
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => setManaging(false)} className={cn(buttonClass, 'btn-outline')}>
                 Back
               </button>
-              <button
-                type="button"
-                onClick={() => choose(analytics)}
-                className={cn(buttonClass, 'bg-primary text-on-primary')}
-              >
+              <button type="button" onClick={() => choose(analytics)} className={cn(buttonClass, 'btn-solid')}>
                 Save preferences
               </button>
             </div>

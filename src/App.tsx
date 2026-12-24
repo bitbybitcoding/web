@@ -31,11 +31,13 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ defa
 
 function PageLoader() {
   return (
-    <div className="flex items-center justify-center min-h-[60vh]">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-        <p className="text-on-surface-variant text-[14px] font-label">Loading bit by bit...</p>
+    <div role="status" className="max-w-container mx-auto w-full px-5 sm:px-8 pt-14 md:pt-24">
+      <div aria-hidden="true" className="flex gap-1.5">
+        <span className="cut-square w-4 h-4 bg-primary" />
+        <span className="cut-square w-4 h-4 bg-primary-fixed-dim" />
+        <span className="cut-square w-4 h-4 bg-primary-fixed-dim/50" />
       </div>
+      <p className="type-body muted mt-4">Loading bit by bit...</p>
     </div>
   );
 }
@@ -61,14 +63,14 @@ export default function App() {
     <BrowserRouter>
       <RouteMeta />
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      <div className="min-h-screen flex flex-col bg-surface text-ink-black">
         <a
           href="#main"
           onClick={(e) => {
             e.preventDefault();
             document.getElementById('main')?.focus();
           }}
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:bg-surface focus:text-ink-black focus:px-4 focus:py-2 focus:border-2 focus:border-ink-black font-label font-bold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:bg-bit-green focus:text-ink-black focus:px-5 focus:py-3 font-bold"
         >
           Skip to content
         </a>

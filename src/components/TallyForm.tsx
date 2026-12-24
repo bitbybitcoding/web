@@ -24,13 +24,13 @@ export function TallyForm({ formId, title, height }: TallyFormProps) {
       title={title}
       className="w-full"
       />
-      <p className="text-on-surface-variant text-[13px] mt-3">
+      <p className="type-small muted mt-3">
         Form not showing?{' '}
         <a
           href={`https://tally.so/r/${formId}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary underline"
+          className="link inline-block py-2"
         >
           Open it in a new tab
         </a>
