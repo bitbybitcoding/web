@@ -43,7 +43,7 @@ export function TermsPage() {
 
             <LegalSection id="terms-1" title="1. Eligibility and Registration">
               <SubHeading>1.1 Eligibility</SubHeading>
-              <p>BbB Programmes are open to youth aged 10 to 18 residing in Singapore, unless otherwise stated for a specific programme. Participation by persons outside this age range may be considered at BbB&apos;s discretion.</p>
+              <p>BbB Programmes are open to youth aged 13 to 22 residing in Singapore, unless otherwise stated for a specific programme. Participation by persons outside this age range may be considered at BbB&apos;s discretion.</p>
               <SubHeading>1.2 Registration</SubHeading>
               <p>Registration must be completed via BbB&apos;s official registration form. A place in a Programme is only confirmed upon receipt of a completed registration form and, where applicable, any required consent documents. BbB reserves the right to refuse or cancel registration at its discretion.</p>
               <SubHeading>1.3 Parental or Guardian Consent</SubHeading>
@@ -129,7 +129,7 @@ export function TermsPage() {
                 <li>Website: <a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer">bitbybitcoding.github.io</a></li>
               </ul>
               <div className="type-small muted">
-                <p>Last updated: March 2026. These Terms and Conditions are not a substitute for legal advice.</p>
+                <p>Last updated: December 2026. These Terms and Conditions are not a substitute for legal advice.</p>
               </div>
             </LegalSection>
     </LegalPage>

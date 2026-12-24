@@ -54,8 +54,8 @@ export function PrivacyPage() {
       lead="How we collect, use, protect, and respect your personal data."
       meta={
         <>
-          <span>Version 1.1</span>
-          <span>Effective: March 2026</span>
+          <span>Version 1.2</span>
+          <span>Effective: December 2026</span>
           <span>Next review: January 2027</span>
           <span>Governed by Singapore PDPA</span>
         </>
@@ -88,7 +88,7 @@ export function PrivacyPage() {
             {/* 1 */}
             <LegalSection id="privacy-1" title="1. Who We Are">
               <p>
-                Bit by Bit Coding is a community ground-up recognised under the <strong>BAGUS Together</strong> initiative, supported by <strong>NVPC</strong>, <strong>Temasek Foundation</strong>, and <strong>Tote Board</strong>. We are a non-profit educational initiative providing free coding education to Singaporean youth aged 10 to 18.
+                Bit by Bit Coding is a community ground-up recognised under the <strong>BAGUS Together</strong> initiative, supported by <strong>NVPC</strong>, <strong>Temasek Foundation</strong>, and <strong>Tote Board</strong>. We are a non-profit educational initiative providing free coding education to Singaporean youth aged 13 to 22.
               </p>
               <p>
                 <strong>Data Protection Contact:</strong>{' '}
@@ -252,7 +252,7 @@ export function PrivacyPage() {
 
             {/* 10 */}
             <LegalSection id="privacy-10" title="10. Children's Privacy">
-              <p>All BbB programmes are designed for young people under 18. We do not permit children under 13 to create independent BbB accounts without supervision — a parent or legal guardian must assist with the completion of all registration processes.</p>
+              <p>All BbB programmes are designed for young people aged 13 to 22. We do not permit children under 13 to create independent BbB accounts without supervision — a parent or legal guardian must assist with the completion of all registration processes.</p>
               <p>Parents and guardians may at any time request access to, correction of, or deletion of their child&apos;s personal data. They may also withdraw consent for any optional processing (such as photography or marketing communications).</p>
               <p>BbB collects only the <strong>minimum personal data necessary</strong> for a child to participate safely in a given activity.</p>
             </LegalSection>
@@ -299,7 +299,8 @@ export function PrivacyPage() {
               <VersionHistory
                 entries={[
                   { version: 'v1.0', date: 'January 2026', note: "Initial Privacy Policy adopted." },
-                  { version: 'v1.1', date: 'March 2026', current: true, note: "Revised to add explicit PDPA framing as primary governing law; added data retention schedule; added data breach notification procedure; removed TCPA (US law) provisions; clarified legal bases for processing; added right of deletion; strengthened children's privacy section." },
+                  { version: 'v1.1', date: 'March 2026', note: "Revised to add explicit PDPA framing as primary governing law; added data retention schedule; added data breach notification procedure; removed TCPA (US law) provisions; clarified legal bases for processing; added right of deletion; strengthened children's privacy section." },
+                  { version: 'v1.2', date: 'December 2026', current: true, note: "Updated the age range of BbB programmes to 13 to 22." },
                 ]}
               />
               <div className="type-small muted">
