@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { ApplyMenu, type ApplyMode } from './ApplyMenu';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -22,6 +23,18 @@ export function Navigation() {
   // Remember which history entry the menu was opened on, so any navigation closes it.
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null);
   const mobileOpen = menuOpenedAt === location.key;
+  const [apply, setApply] = useState<{ mode: ApplyMode; at: string }>({ mode: 'closed', at: location.key });
+  // Any navigation closes the Apply menu for good, so going back doesn't reopen it.
+  if (apply.at !== location.key) setApply({ mode: 'closed', at: location.key });
+  const applyMode = apply.at === location.key ? apply.mode : 'closed';
+
+  const changeApply = useCallback(
+    (mode: ApplyMode) => {
+      setApply({ mode, at: location.key });
+      if (mode !== 'closed') setMenuOpenedAt(null);
+    },
+    [location.key],
+  );
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -77,13 +90,14 @@ export function Navigation() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Link to="/apply" className="btn btn-solid min-h-11 px-5 py-2 text-base hidden sm:inline-flex">
-            Apply
-          </Link>
+          <ApplyMenu mode={applyMode} onChange={changeApply} />
           <button
             type="button"
             className="lg:hidden flex w-11 h-11 -mr-2 items-center justify-center"
-            onClick={() => setMenuOpenedAt(mobileOpen ? null : location.key)}
+            onClick={() => {
+              changeApply('closed');
+              setMenuOpenedAt(mobileOpen ? null : location.key);
+            }}
             ref={menuButtonRef}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
@@ -97,9 +111,9 @@ export function Navigation() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden absolute left-0 right-0 top-full bg-surface border-y border-ink-black/15 max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain"
+          className="lg:hidden absolute left-0 right-0 top-full bg-surface border-y border-ink-black/15 max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain scroll-pb-36 sm:scroll-pb-0"
         >
-          <div className="max-w-container mx-auto flex flex-col px-5 sm:px-8 pt-1 pb-6">
+          <div className="max-w-container mx-auto flex flex-col px-5 sm:px-8 pt-1 sm:pb-6">
             {navLinks.map((link) => {
               const current = location.pathname === link.path;
               return (
@@ -107,15 +121,21 @@ export function Navigation() {
                   key={link.path}
                   to={link.path}
                   aria-current={current ? 'page' : undefined}
-                  className="flex min-h-14 shrink-0 items-center border-b border-ink-black/10 font-display font-semibold text-[1.375rem]"
+                  className="flex min-h-12 shrink-0 items-center border-b border-ink-black/10 last-of-type:border-b-0 font-display font-semibold text-[1.25rem]"
                 >
                   <span className={cn('px-0.5', current && 'here')}>{link.label}</span>
                 </Link>
               );
             })}
-            <Link to="/apply" className="btn btn-solid shrink-0 mt-5 sm:hidden">
-              Apply
-            </Link>
+            {/* Stuck to the bottom of the menu, so both are in view without scrolling. */}
+            <div className="sticky bottom-0 flex flex-col gap-3 bg-surface pt-4 pb-5 sm:hidden">
+              <Link to="/apply" aria-current={location.pathname === '/apply' ? 'page' : undefined} className="btn btn-solid">
+                Apply as Student
+              </Link>
+              <Link to="/tutor" aria-current={location.pathname === '/tutor' ? 'page' : undefined} className="btn btn-outline">
+                Apply as Tutor
+              </Link>
+            </div>
           </div>
         </div>
       )}
