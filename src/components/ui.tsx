@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { useInView } from '../lib/useInView';
 import { cn } from '../lib/utils';
 
 type Tone = 'paper' | 'white' | 'tint' | 'purple' | 'ink' | 'lime';
@@ -134,18 +135,56 @@ export function Photo({
   );
 }
 
+/** A whole group of squares lands within this, however many there are. */
+const LANDING_MS = 1200;
+const FALL_MS = 420; // as in .square-drop
+
+/**
+ * `of` squares, the first `count` of them filled. Decoration: say the numbers in text nearby.
+ * With `animate`, they land one by one when the group scrolls into view.
+ */
+export function Squares({
+  count,
+  of,
+  animate = false,
+  className,
+  squareClassName,
+}: {
+  count: number;
+  of: number;
+  animate?: boolean;
+  className?: string;
+  squareClassName: string;
+}) {
+  const { ref, animates, seen } = useInView<HTMLDivElement>(animate);
+  const step = Math.min(16, (LANDING_MS - FALL_MS) / Math.max(of - 1, 1));
+
+  return (
+    <div ref={ref} aria-hidden="true" data-squares="" className={cn('flex flex-wrap', className)}>
+      {Array.from({ length: of }, (_, i) => (
+        <span
+          key={i}
+          className={cn(
+            'cut-square',
+            squareClassName,
+            i < count ? 'bg-primary' : 'bg-primary-fixed-dim/60',
+            animates && (seen ? 'square-drop' : 'invisible print:visible'),
+          )}
+          style={animates && seen ? { animationDelay: `${Math.round(i * step)}ms` } : undefined}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** A count drawn as squares, e.g. 45 of 47. Use for small groups instead of a percentage. */
-export function BitCount({ count, of, label }: { count: number; of: number; label: string }) {
+export function BitCount({ count, of, label, animate }: { count: number; of: number; label: string; animate?: boolean }) {
   return (
     <div>
       <p className="type-item">
         {label}: <span className="whitespace-nowrap">{count} of {of}</span>
       </p>
-      <div aria-hidden="true" className="mt-3 flex flex-wrap gap-1">
-        {Array.from({ length: of }, (_, i) => (
-          <span key={i} className={cn('cut-square w-3.5 h-3.5', i < count ? 'bg-primary' : 'bg-primary-fixed-dim/60')} />
-        ))}
-      </div>
+      <Squares count={count} of={of} animate={animate} className="mt-3 gap-1" squareClassName="w-3.5 h-3.5" />
     </div>
   );
 }

@@ -4,15 +4,17 @@
  */
 
 export interface Figure {
-  value: string;
+  value: number;
+  /** Text after the number, such as '+' */
+  suffix?: string;
   label: string;
 }
 
 export const headlineFigures: Figure[] = [
-  { value: '127', label: 'sign-ups for the bootcamp and three terms' },
-  { value: '90+', label: 'people came to at least one class' },
-  { value: '1,200', label: 'hours in class, added up across everyone' },
-  { value: '45 of 47', label: 'survey replies said they felt more confident' },
+  { value: 127, label: 'sign-ups for the bootcamp and three terms' },
+  { value: 90, suffix: '+', label: 'people came to at least one class' },
+  { value: 1200, label: 'hours in class, added up across everyone' },
+  { value: 45, suffix: ' of 47', label: 'survey replies said they felt more confident' },
 ];
 
 export interface Count {

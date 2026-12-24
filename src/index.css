@@ -206,15 +206,25 @@
   outline-color: #c5ff52;
 }
 
-/* The one unprompted animation on the site: squares landing in the home page picture. */
+/* Squares landing: the home page picture, and the counts on the impact page as they scroll into view. */
 @keyframes bit-drop {
   from {
     opacity: 0;
-    transform: translateY(-26px);
+    transform: translateY(var(--drop, -26px));
   }
 }
-.bit-drop {
+.bit-drop,
+.square-drop {
   animation: bit-drop 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+/* The counting squares are small, so they fall less far */
+.square-drop {
+  --drop: -12px;
+}
+@media print {
+  .square-drop {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
