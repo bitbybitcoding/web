@@ -6,7 +6,6 @@ export interface Partner {
   width: number;
   height: number;
   website: string;
-  color: string;
 }
 
 const assetBase = '/assets';
@@ -19,7 +18,6 @@ export const mainPartner: Partner = {
   width: 600,
   height: 199,
   website: 'https://www.bagustogether.sg/about',
-  color: 'from-bit-lavender to-bit-red',
 };
 
 export const keyPartners: Partner[] = [
@@ -31,7 +29,6 @@ export const keyPartners: Partner[] = [
     width: 200,
     height: 200,
     website: 'https://sgpo.gov.sg',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: '*SCAPE',
@@ -41,7 +38,6 @@ export const keyPartners: Partner[] = [
     width: 600,
     height: 151,
     website: 'https://www.scape.sg',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: 'Educado SDC',
@@ -51,7 +47,6 @@ export const keyPartners: Partner[] = [
     width: 225,
     height: 225,
     website: 'https://sites.google.com/view/project-educado/home?authuser=0',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: 'Victoria Junior College',
@@ -61,7 +56,6 @@ export const keyPartners: Partner[] = [
     width: 564,
     height: 600,
     website: 'https://www.victoriajc.moe.edu.sg',
-    color: 'from-bit-lavender to-bit-turquoise',
   },
   {
     name: "Stick 'Em",
@@ -71,7 +65,6 @@ export const keyPartners: Partner[] = [
     width: 200,
     height: 200,
     website: 'https://stickem.sg',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: 'CSM Academy International',
@@ -81,7 +74,6 @@ export const keyPartners: Partner[] = [
     width: 247,
     height: 204,
     website: 'https://csmacademy.edu.sg',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: 'Soristic',
@@ -91,7 +83,6 @@ export const keyPartners: Partner[] = [
     width: 200,
     height: 200,
     website: 'https://soristic.asia',
-    color: 'from-bit-lavender to-bit-turquoise',
   },
   {
     name: "WeWork",
@@ -101,7 +92,6 @@ export const keyPartners: Partner[] = [
     width: 600,
     height: 218,
     website: 'https://www.wework.com/en-GB',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: 'Dibs',
@@ -111,7 +101,6 @@ export const keyPartners: Partner[] = [
     width: 427,
     height: 600,
     website: 'https://www.usedibs.com',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: 'Club Rainbow',
@@ -121,7 +110,6 @@ export const keyPartners: Partner[] = [
     width: 316,
     height: 223,
     website: 'https://www.clubrainbow.org',
-    color: 'from-bit-lavender to-bit-turquoise',
   },
   {
     name: "SG Social Support",
@@ -131,7 +119,6 @@ export const keyPartners: Partner[] = [
     width: 600,
     height: 600,
     website: 'https://sgsocialsupport.com/receive',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: 'The Changemakers Guild',
@@ -141,7 +128,6 @@ export const keyPartners: Partner[] = [
     width: 600,
     height: 528,
     website: 'https://sgsocialsupport.com/announcement/X276RRMnTbA',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: 'Ismaili CIVIC',
@@ -151,7 +137,6 @@ export const keyPartners: Partner[] = [
     width: 200,
     height: 200,
     website: 'https://the.ismaili/',
-    color: 'from-bit-lavender to-bit-turquoise',
   },
   {
     name: 'Hub with a Heart @ Serangoon',
@@ -161,7 +146,6 @@ export const keyPartners: Partner[] = [
     width: 600,
     height: 214,
     website: 'https://www.touch.org.sg/get-assistance/children-youth-and-families/youth/youth-community-outreach-and-mentoring.html',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: 'Buona Vista Zone D RN',
@@ -171,7 +155,6 @@ export const keyPartners: Partner[] = [
     width: 446,
     height: 448,
     website: 'https://pa.gov.sg',
-    color: 'from-bit-turquoise to-bit-green',
   },
 ];
 
@@ -184,7 +167,6 @@ export const supportingPartners: Partner[] = [
     width: 600,
     height: 223,
     website: 'https://nvpc.org.sg',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: 'Temasek Foundation',
@@ -194,7 +176,6 @@ export const supportingPartners: Partner[] = [
     width: 600,
     height: 174,
     website: 'https://www.temasekfoundation.org.sg',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: 'Tote Board',
@@ -204,7 +185,6 @@ export const supportingPartners: Partner[] = [
     width: 500,
     height: 500,
     website: 'https://www.toteboard.gov.sg',
-    color: 'from-bit-lavender to-bit-turquoise',
   },
 ];
 
@@ -217,17 +197,15 @@ export const governmentPartners: Partner[] = [
     width: 225,
     height: 225,
     website: 'https://www.mccy.gov.sg',
-    color: 'from-bit-turquoise to-bit-green',
   },
   {
     name: 'MSF',
     description:
       'The Ministry of Social and Family Development is responsible for the formulation and implementation of policies related to the community infrastructure, programmes and services in Singapore. They partner us to deliver our programmes to youths from less privileged backgrounds.',
     logo: `${assetBase}/msf.webp`,
-    width: 225,
-    height: 225,
+    width: 223,
+    height: 222,
     website: 'https://www.msf.gov.sg',
-    color: 'from-bit-red to-bit-lavender',
   },
   {
     name: "People's Association",
@@ -237,7 +215,6 @@ export const governmentPartners: Partner[] = [
     width: 500,
     height: 500,
     website: 'https://pa.gov.sg',
-    color: 'from-bit-lavender to-bit-turquoise',
   },
 ];
 

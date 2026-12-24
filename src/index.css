@@ -145,6 +145,7 @@
   }
   .btn-outline:hover {
     color: #1a1a1a;
+    box-shadow: none;
   }
   .btn-outline:hover::before {
     background: #c5ff52;

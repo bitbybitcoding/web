@@ -47,20 +47,23 @@ export function ClassField({ className }: { className?: string }) {
   const current = active === null ? null : sessions[active];
 
   return (
-    <figure className={cn('text-white', className)}>
+    <figure className={cn('relative text-white', className)}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="block w-full h-auto"
         role="img"
         aria-label={`${totalVisits} squares, one for each student in each class of 2026, stacked by class date.`}
-        onPointerLeave={() => setActive(null)}
+        // On a phone, lifting the finger also counts as leaving, and the label should stay
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') setActive(null);
+        }}
       >
         {sessions.map((session, col) => (
           <g
             key={`${session.date}-${session.group}`}
             onPointerEnter={() => setActive(col)}
             onPointerDown={() => setActive(col)}
-            className={cn('transition-opacity duration-150', active !== null && active !== col && 'opacity-45')}
+            className={cn('transition-opacity duration-150', active !== null && active !== col && 'opacity-70')}
           >
             <rect x={col * PITCH} y={0} width={PITCH} height={height} fill="transparent" />
             {Array.from({ length: session.students }, (_, row) => (
@@ -74,13 +77,34 @@ export function ClassField({ className }: { className?: string }) {
           </g>
         ))}
       </svg>
+      <div className="sr-only">
+        <table>
+        <caption>Students in each class in 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Class</th>
+            <th scope="col">Date</th>
+            <th scope="col">Students</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sessions.map((s) => (
+            <tr key={`${s.date}-${s.group}`}>
+              <td>{groupNames[s.group]}</td>
+              <td>{s.date}</td>
+              <td>{s.students}</td>
+            </tr>
+          ))}
+        </tbody>
+        </table>
+      </div>
       <figcaption className="mt-4 flex flex-col gap-3 text-[15px] leading-snug">
         <span className="min-h-[2.6em] sm:min-h-0">
           {current
-            ? `${current.group === 'partner' ? 'A partner session' : groupNames[current.group]}, ${current.date}: ${current.students} ${current.students === 1 ? 'student' : 'students'} in class.`
+            ? `${groupNames[current.group]}, ${current.date}: ${current.students} ${current.students === 1 ? 'student' : 'students'} in class.`
             : `Each square is one student in one class. There were ${totalVisits} by ${countedTo}.`}
         </span>
-        <span className="flex flex-wrap gap-x-5 gap-y-1.5">
+        <span className="flex flex-wrap gap-x-3.5 gap-y-1.5">
           {(Object.keys(groupNames) as ClassGroup[]).map((group) => (
             <span key={group} className="inline-flex items-center gap-2">
               <span aria-hidden="true" className={cn('cut-square w-3 h-3', swatches[group])} />

@@ -82,9 +82,8 @@ export function ApplicationPage() {
             ) : (
               <p className="type-small muted mt-5">
                 {currentTerm.name} started on {currentTerm.startDate}.
-                {nextTerm
-                  ? ` Our next intake, ${nextTerm.name}, ${upcomingTerm ? 'is expected in' : 'starts in'} ${nextTerm.startMonth}.`
-                  : ' Dates for the next intake will be announced soon.'}
+                {upcomingTerm && ` Our next intake, ${upcomingTerm.name}, is expected in ${upcomingTerm.startMonth}.`}
+                {!nextTerm && ' Dates for the next intake will be announced soon.'}
               </p>
             )}
           </aside>

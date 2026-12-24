@@ -362,7 +362,7 @@ export function BlogPostPage() {
 
   return (
     <article className="px-5 sm:px-8 pt-6 md:pt-10 pb-20">
-      <header className="mx-auto max-w-[42rem]">
+      <header className="mx-auto max-w-[37rem]">
         <Link to="/blog" className="link inline-flex min-h-11 items-center">
           Back to Blog
         </Link>
@@ -385,7 +385,7 @@ export function BlogPostPage() {
 
       <div
         className={cn(
-          'prose-styles mx-auto mt-10 md:mt-14 max-w-[42rem]',
+          'prose-styles mx-auto mt-10 md:mt-14 max-w-[37rem]',
           '[&_code]:bg-tint [&_code]:px-1 [&_code]:text-[0.9em] [&_code]:break-words',
           '[&_blockquote]:type-quote [&_blockquote]:text-primary [&_blockquote]:border-l-4 [&_blockquote]:border-bit-green [&_blockquote]:pl-5 [&_blockquote]:my-9',
         )}

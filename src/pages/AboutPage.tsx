@@ -37,7 +37,7 @@ export function AboutPage() {
       <header className="pt-14 pb-16 md:pt-20 md:pb-24">
         <Container className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <h1 className="type-page">Why Bit&nbsp;by&nbsp;Bit exists</h1>
+            <h1 className="type-page">Why Bit&nbsp;by&nbsp;Bit&nbsp;exists</h1>
             <p className="type-lead mt-6 max-w-[46ch] muted">
               Advanced coding classes in Singapore cost hundreds of dollars a month. Bit by Bit Coding is free, and taught by
               volunteers.

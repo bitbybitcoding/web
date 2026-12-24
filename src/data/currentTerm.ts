@@ -40,7 +40,7 @@
  *    Then fill nextTerm in for the term after, or, if nothing is planned yet, write
  *                               export const nextTerm: NextTerm | null = null;
  *    Finally, open src/pages/ImpactPage.tsx and add the term that just ended to
- *    the `milestones` list so that it stays on the timeline.
+ *    the `pastMilestones` list so that it stays on the timeline.
  *
  * Keep the quote marks and commas as they are. If something is misspelt or
  * missing, the build stops with an error that points to this file.

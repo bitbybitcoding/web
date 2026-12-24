@@ -79,7 +79,7 @@ export function CommunityStories() {
         {/* Club Rainbow */}
         <article className="mt-20 md:mt-28 grid gap-8 lg:grid-cols-12 lg:gap-12 items-start">
           <div className="lg:col-span-6">
-            <h3 className="type-section">{clubRainbowStory.title}</h3>
+            <h3 className="type-quote">{clubRainbowStory.title}</h3>
             <p className="type-small font-bold muted mt-4 mb-6">By {clubRainbowStory.author}</p>
             <StoryText paragraphs={clubRainbowStory.paragraphs} preview={2} label="Club Rainbow" />
           </div>

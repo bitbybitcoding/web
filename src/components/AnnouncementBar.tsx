@@ -18,9 +18,9 @@ function announcement(): Announcement {
   if (!nextTerm) return { text: `${currentTerm.name} is underway.`, cta: later };
 
   const { name, startMonth, registration, interestFormId } = nextTerm;
-  if (interestFormId) {
+  if (interestFormId && (registration === 'open' || registration === 'upcoming')) {
     return {
-      text: `${name} starts in ${startMonth}.`,
+      text: `${name} ${registration === 'open' ? 'starts' : 'is expected'} in ${startMonth}.`,
       cta: 'Register your interest',
       href: `https://tally.so/r/${interestFormId}`,
     };

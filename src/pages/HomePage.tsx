@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BitCount, ButtonLink, Container, Photo, Section } from '../components/ui';
 import { ClassField } from '../components/ClassField';
 import { TallyForm } from '../components/TallyForm';
-import { nextTerm, newsletterFormId } from '../data/currentTerm';
+import { isRegistrationOpen, nextTerm, newsletterFormId } from '../data/currentTerm';
 import { confidentCount, continueCount } from '../data/impactStats';
 import { partnerLogoWall } from '../data/partners';
 import { projects } from '../data/projects';
@@ -11,7 +11,7 @@ import { cn } from '../lib/utils';
 
 const assetBase = '/assets';
 
-const applyTerm = nextTerm?.name ?? 'the next term';
+const applyLabel = isRegistrationOpen && nextTerm ? `Apply for ${nextTerm.name}` : 'Join the mailing list';
 
 /** The Python pathway in order. `weeks` draws one square per week. */
 const courses = [
@@ -76,7 +76,7 @@ export function HomePage() {
       <section className="bg-primary text-white on-dark overflow-hidden">
         <Container className="pt-14 pb-10 md:pt-20 md:pb-14">
           <div className="grid lg:grid-cols-12 gap-x-10 gap-y-10 lg:items-end">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <h1 className="type-hero">
                 Opening the doors of coding education for every youth <span className="block">#BitbyBit</span>
               </h1>
@@ -85,11 +85,11 @@ export function HomePage() {
                 income test, no experience needed.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink to="/apply" variant="lime">Apply for {applyTerm}</ButtonLink>
+                <ButtonLink to="/apply" variant="lime">{applyLabel}</ButtonLink>
                 <ButtonLink to="/tutor" variant="outline">Become a tutor</ButtonLink>
               </div>
             </div>
-            <ClassField className="lg:col-span-6" />
+            <ClassField className="lg:col-span-5" />
           </div>
         </Container>
       </section>

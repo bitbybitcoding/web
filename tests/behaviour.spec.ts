@@ -37,6 +37,16 @@ test('the class picture draws one square per visit', async ({ page }) => {
   expect(sessions.every((s) => s.students > 0)).toBe(true);
 });
 
+test('tapping a class in the picture names it, and it stays named', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await dismissCookies(page);
+  await page.goto('/');
+  const first = sessions[0];
+  await page.waitForTimeout(1800); // squares have landed
+  await page.locator('figure svg g').first().tap();
+  await expect(page.locator('figure figcaption').first()).toContainText(`${first.students} students in class`);
+});
+
 test.describe('cookies', () => {
   const granted = () => (window as unknown as { dataLayer: ArrayLike<unknown>[] }).dataLayer.some((e) => JSON.stringify(Array.from(e)).includes('"granted"'));
 

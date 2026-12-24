@@ -113,7 +113,7 @@ export function Navigation() {
                 </Link>
               );
             })}
-            <Link to="/apply" className="btn btn-solid shrink-0 mt-5">
+            <Link to="/apply" className="btn btn-solid shrink-0 mt-5 sm:hidden">
               Apply
             </Link>
           </div>

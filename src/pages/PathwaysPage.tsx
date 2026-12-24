@@ -57,6 +57,14 @@ const placementSteps = [
 
 const open = isRegistrationOpen && nextTerm !== null;
 
+function describeNextTerm() {
+  if (!nextTerm) return 'The next term has not been announced yet.';
+  if (nextTerm.registration === 'full') return `${nextTerm.name} is full.`;
+  if (nextTerm.registration === 'closed') return `Applications for ${nextTerm.name} have closed.`;
+  return `${nextTerm.name} is expected in ${nextTerm.startMonth}.`;
+}
+const nextTermStatus = describeNextTerm();
+
 export function PathwaysPage() {
   return (
     <>
@@ -89,11 +97,11 @@ export function PathwaysPage() {
             ) : (
               <>
                 <strong>{currentTerm.name} is in progress.</strong>{' '}
-                {nextTerm ? `${nextTerm.name} is expected in ${nextTerm.startMonth}.` : 'The next term has not been announced yet.'}
+                {nextTermStatus}
               </>
             )}
           </p>
-          <ButtonLink to="/apply" className="mt-4 md:mt-0">
+          <ButtonLink to="/apply" className="mt-4 md:mt-0 shrink-0 whitespace-nowrap">
             {open && nextTerm ? `Apply for ${nextTerm.name}` : 'Join the mailing list'}
           </ButtonLink>
         </div>

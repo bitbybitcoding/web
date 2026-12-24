@@ -26,7 +26,7 @@ export function TeamPage() {
     <div>
       <PageHeader
         title="The people who teach"
-        lead="Our 24 tutors are volunteers, and none is paid. Meet the team that leads Bit by Bit Coding and teaches its Saturday classes."
+        lead="Our 24 tutors are volunteers, and none is paid. Meet the people who lead Bit by Bit Coding, and some of those who teach its Saturday classes."
       />
 
       <section className="pb-16 md:pb-24" aria-labelledby="leadership">
@@ -90,7 +90,7 @@ export function TeamPage() {
             ))}
 
             {/* Fills the two places left in the last row on wide screens */}
-            <div className="cut-b bg-tint p-7 md:p-10 sm:col-span-2 md:col-span-1 lg:col-span-2 sm:row-span-4 md:mb-12 flex flex-col items-start justify-center">
+            <div className="cut-b bg-tint p-7 md:p-10 sm:col-span-2 md:col-span-3 lg:col-span-2 sm:row-span-4 md:mb-12 flex flex-col items-start justify-center">
               <h2 className="type-section">Teach with us</h2>
               <p className="mt-4 mb-7 max-w-[40ch] muted">
                 Classes are three hours on Saturdays. You don&rsquo;t need to have taught before.

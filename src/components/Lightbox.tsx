@@ -80,7 +80,7 @@ export function Lightbox({ images, index, label, onIndexChange, onClose }: Light
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${count}${label ? ` from ${label}` : ''}`}
-      className="on-dark fixed inset-0 z-[100] bg-ink-black/95 flex flex-col text-white"
+      className="on-dark fixed inset-0 z-[100] bg-ink-black flex flex-col text-white"
       onClick={onClose}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0].clientX;
@@ -110,7 +110,7 @@ export function Lightbox({ images, index, label, onIndexChange, onClose }: Light
       </div>
 
       {/* Image */}
-      <div className="relative flex-1 min-h-0 flex items-center justify-center px-4 md:px-20 pb-4">
+      <div className="relative flex-1 min-h-0 flex items-center justify-center px-14 md:px-20 pb-4">
         {count > 1 && (
           <button
             type="button"

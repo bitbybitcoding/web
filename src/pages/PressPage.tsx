@@ -38,6 +38,7 @@ export function PressPage() {
   const [copied, setCopied] = useState('');
 
   const copy = (hex: string) => {
+    // Without clipboard access the code can still be selected and copied by hand
     navigator.clipboard?.writeText(hex).then(
       () => setCopied(hex),
       () => setCopied(''),

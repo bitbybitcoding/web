@@ -83,7 +83,7 @@ export function CookieConsent() {
       aria-label="Cookie consent"
       className="fixed bottom-3 left-3 right-3 md:bottom-6 md:left-auto md:right-6 md:w-[440px] z-[60] bg-white text-ink-black border-2 border-ink-black"
     >
-      <div className="max-h-[42vh] md:max-h-[80vh] overflow-y-auto p-4 md:p-6">
+      <div className="max-h-[70dvh] md:max-h-[80vh] overflow-y-auto p-4 md:p-6">
         {!managing ? (
           <>
             <h2 className="type-item">But first, cookies...</h2>

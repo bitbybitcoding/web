@@ -4,7 +4,8 @@
  * There is no register for the last class of Term 1.
  *
  * To add a class, put a new line at the end. The home page picture grows by itself.
- * Counts only: never put names or anything else that points to one student here.
+ * Counts only: never put names or anything else that points to one student here, and
+ * join sessions together if only one or two students came.
  */
 
 export type ClassGroup = 'bootcamp' | 'term1' | 'partner' | 'term2' | 'term3';
@@ -32,14 +33,11 @@ export const sessions: ClassSession[] = [
     ['11 April', 20], ['18 April', 26], ['25 April', 18], ['2 May', 19], ['9 May', 14], ['16 May', 16],
     ['23 May', 13], ['30 May', 11], ['6 June', 15], ['13 June', 8], ['20 June', 11],
   ]),
-  ...weekly('partner', [['4 July', 5]]),
+  // Two sessions, counted together so that no column stands for a single student
+  ...weekly('partner', [['July and September', 6]]),
   ...weekly('term2', [
     ['18 July', 11], ['25 July', 8], ['1 August', 5], ['8 August', 9], ['15 August', 7], ['22 August', 10],
-    ['29 August', 8], ['5 September', 9],
-  ]),
-  ...weekly('partner', [['September', 1]]),
-  ...weekly('term2', [
-    ['12 September', 8], ['19 September', 9], ['26 September', 9], ['3 October', 6], ['10 October', 9],
+    ['29 August', 8], ['5 September', 9], ['12 September', 8], ['19 September', 9], ['26 September', 9], ['3 October', 6], ['10 October', 9],
     ['17 October', 7], ['24 October', 10], ['31 October', 5],
   ]),
   ...weekly('term3', [

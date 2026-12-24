@@ -11,7 +11,7 @@ export type ContentsEntry = readonly [id: string, label: string];
 
 // Styles for the plain elements inside a document, so the text needs no classes of its own.
 const prose = cn(
-  'min-w-0 max-w-[42rem] break-words',
+  'min-w-0 max-w-[38rem] break-words',
   '[&_p]:mb-4 [&_strong]:font-bold',
   '[&_a]:font-semibold [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-[0.2em] [&_a]:decoration-primary-container',
   '[&_a:hover]:bg-bit-green',

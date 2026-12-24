@@ -25,7 +25,7 @@ const logos: Record<string, { width: number; height: number; zoom?: string }> = 
   '/assets/temasek_foundation.webp': { width: 600, height: 174 },
   '/assets/tote_board.webp': { width: 500, height: 500, zoom: 'scale-[1.45]' },
   '/assets/MCCY_profile.webp': { width: 225, height: 225, zoom: 'scale-[2]' },
-  '/assets/msf.webp': { width: 225, height: 225, zoom: 'scale-[1.2]' },
+  '/assets/msf.webp': { width: 223, height: 222, zoom: 'scale-[1.2]' },
   '/assets/pa_logo.webp': { width: 500, height: 500 },
 };
 
@@ -108,7 +108,7 @@ export function PartnersPage() {
                 key={partner.name}
                 className="grid gap-x-10 gap-y-4 border-t border-ink-black/15 py-8 sm:grid-cols-[11rem_1fr] items-start"
               >
-                <Logo partner={partner} className="h-28 w-44 border border-ink-black/15 p-2" />
+                <Logo partner={partner} className="h-20 w-32 sm:h-28 sm:w-44 border border-ink-black/15 p-2" />
                 <div>
                   <h3 className="type-item">{partner.name}</h3>
                   <p className="mt-2 max-w-[62ch] muted">{partner.description}</p>
