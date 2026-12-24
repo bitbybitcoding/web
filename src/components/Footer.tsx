@@ -1,122 +1,133 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { Github, Linkedin, Instagram } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Code2, Instagram, Github, Linkedin, Twitter } from 'lucide-react';
+
+const footerLinks = [
+  {
+    title: 'Programs',
+    links: [
+      { label: 'Pathways', path: '/pathways' },
+      { label: 'Apply', path: '/apply' },
+      { label: 'Tutor', path: '/tutor' },
+    ],
+  },
+  {
+    title: 'Community',
+    links: [
+      { label: 'Team', path: '/team' },
+      { label: 'Partners', path: '/partners' },
+      { label: 'Blog', path: '/blog' },
+      { label: 'Gallery', path: '/gallery' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'FAQ', path: '/faq' },
+      { label: 'Press', path: '/press' },
+      { label: 'Contact', path: '/contact' },
+      { label: 'Impact', path: '/impact' },
+    ],
+  },
+];
+
+// Legal pages: linked quietly in the footer's bottom bar only.
+const legalLinks = [
+  { label: 'Privacy', path: '/privacy' },
+  { label: 'Terms', path: '/terms' },
+  { label: 'Consent', path: '/consent' },
+  { label: 'Child Protection', path: '/child-policy' },
+  { label: 'Code of Conduct', path: '/conduct' },
+];
 
 export function Footer() {
-  const navigate = useNavigate();
-
-  const handleAboutClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigate('/');
-    setTimeout(() => {
-      const element = document.getElementById('about');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 100);
-  };
-
   return (
-    <footer className="border-t border-bit-dark/5 dark:border-gray-800 bg-white/40 dark:bg-gray-900/40 backdrop-blur-xl pt-16 pb-8 px-6 mt-auto relative z-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Logo & Description */}
-          <div className="col-span-1 md:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="https://raw.githubusercontent.com/bitbybitcoding/web/main/.github/assets/logo.png"
-                alt="Bit by Bit Logo"
-                width="32"
-                height="32"
-                className="w-8 h-8"
-              />
-              <span className="text-bit-red text-lg font-display font-bold">Bit by Bit</span>
-            </div>
-            <p className="text-bit-dark/60 dark:text-gray-400 text-sm leading-relaxed">
-              A non-profit initiative dedicated to making coding education accessible to every Singaporean youth.
+    <footer className="bg-surface-container border-t-2 border-ink-black mt-auto">
+      <div className="max-w-container mx-auto px-4 sm:px-6 py-10 md:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+          {/* Brand */}
+          <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
+            <Link to="/" className="flex items-center gap-2 font-display text-headline-md font-bold text-ink-black">
+              <Code2 className="w-5 h-5 text-primary" />
+              Bit by Bit Coding
+            </Link>
+            <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">
+              Opening the doors to coding education for every youth, bit by bit.
             </p>
-          </div>
-
-          {/* Programmes */}
-          <div>
-            <h5 className="text-bit-dark dark:text-white font-display font-bold text-lg mb-4">Programmes</h5>
-            <ul className="flex flex-col gap-3 text-sm text-bit-dark/60 dark:text-gray-400">
-              <li><Link to="/pathways" className="hover:text-bit-lavender transition-colors">Python</Link></li>
-              <li><Link to="/pathways" className="hover:text-bit-lavender transition-colors">AI &amp; Machine Learning</Link></li>
-              <li><Link to="/pathways" className="hover:text-bit-lavender transition-colors">C++ &amp; Algorithms</Link></li>
-              <li><Link to="/pathways" className="hover:text-bit-lavender transition-colors">#GirlsWhoCode</Link></li>
-              <li><Link to="/impact" className="hover:text-bit-lavender transition-colors">Impact</Link></li>
-            </ul>
-          </div>
-
-          {/* Organisation */}
-          <div>
-            <h5 className="text-bit-dark dark:text-white font-display font-bold text-lg mb-4">Organisation</h5>
-            <ul className="flex flex-col gap-3 text-sm text-bit-dark/60 dark:text-gray-400">
-              <li>
-                <a
-                  href="/#about"
-                  onClick={handleAboutClick}
-                  className="hover:text-bit-lavender transition-colors cursor-pointer"
-                >
-                  About Us
-                </a>
-              </li>
-              <li><Link to="/team" className="hover:text-bit-lavender transition-colors">Team</Link></li>
-              <li><Link to="/tutor" className="hover:text-bit-lavender transition-colors">Volunteer</Link></li>
-              <li><Link to="/partners" className="hover:text-bit-lavender transition-colors">Partners</Link></li>
-              <li><Link to="/press" className="hover:text-bit-lavender transition-colors">Press</Link></li>
-              <li><Link to="/gallery" className="hover:text-bit-lavender transition-colors">Gallery</Link></li>
-              <li><Link to="/contact" className="hover:text-bit-lavender transition-colors">Contact</Link></li>
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <h5 className="text-bit-dark dark:text-white font-display font-bold text-lg mb-4">Connect</h5>
-            <div className="flex gap-3">
+            <div className="flex gap-3 mt-2">
               <a
-                href="https://www.instagram.com/bbbcoding"
+                href="https://instagram.com/bbbcoding"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-bit-dark/5 dark:bg-gray-800 flex items-center justify-center text-bit-dark/60 dark:text-gray-400 hover:bg-bit-lavender hover:text-white transition-all"
-                aria-label="Instagram"
+                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
               >
-                <Instagram size={18} />
+                <Instagram className="w-3.5 h-3.5 md:w-4 md:h-4" />
               </a>
               <a
-                href="https://www.github.com/bitbybitcoding"
+                href="https://github.com/bitbybitcoding"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-bit-dark/5 dark:bg-gray-800 flex items-center justify-center text-bit-dark/60 dark:text-gray-400 hover:bg-bit-lavender hover:text-white transition-all"
-                aria-label="GitHub"
+                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
               >
-                <Github size={18} />
+                <Github className="w-3.5 h-3.5 md:w-4 md:h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/company/bbbcoding/"
+                href="https://linkedin.com/company/bbbcoding"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-bit-dark/5 dark:bg-gray-800 flex items-center justify-center text-bit-dark/60 dark:text-gray-400 hover:bg-bit-lavender hover:text-white transition-all"
-                aria-label="LinkedIn"
+                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
               >
-                <Linkedin size={18} />
+                <Linkedin className="w-3.5 h-3.5 md:w-4 md:h-4" />
+              </a>
+              <a
+                href="https://x.com/bbbcoding"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
+              >
+                <Twitter className="w-3.5 h-3.5 md:w-4 md:h-4" />
               </a>
             </div>
           </div>
+
+          {/* Link columns */}
+          {footerLinks.map((col) => (
+            <div key={col.title}>
+              <h4 className="font-display font-bold text-ink-black mb-4 text-[16px] md:text-[18px]">{col.title}</h4>
+              <ul className="flex flex-col gap-2">
+                {col.links.map((link) => (
+                  <li key={link.path}>
+                    <Link
+                      to={link.path}
+                      className="text-on-surface-variant text-[13px] md:text-[14px] hover:text-primary transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-bit-dark/5 dark:border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-bit-dark/50 dark:text-gray-500">
-            &copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.
+        {/* Bottom bar */}
+        <div className="mt-10 md:mt-12 pt-5 md:pt-6 border-t-2 border-ink-black/10 flex flex-col sm:flex-row justify-between items-center gap-3 md:gap-4">
+          <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-left">
+            &copy; {new Date().getFullYear()} Bit by Bit Coding. Built bit by bit.
           </p>
-          <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2 text-xs text-bit-dark/50 dark:text-gray-500">
-            <Link to="/privacy" className="hover:text-bit-dark dark:hover:text-gray-300 transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-bit-dark dark:hover:text-gray-300 transition-colors">Terms of Service</Link>
-            <Link to="/conduct" className="hover:text-bit-dark dark:hover:text-gray-300 transition-colors">Code of Conduct</Link>
-            <Link to="/consent" className="hover:text-bit-dark dark:hover:text-gray-300 transition-colors">Consent Form</Link>
-            <Link to="/child-policy" className="hover:text-bit-dark dark:hover:text-gray-300 transition-colors">Child Protection Policy</Link>
-          </div>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-3 gap-y-1">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="text-on-surface-variant/80 text-[11px] md:text-[12px] hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-right">
+            A student-led non-profit &middot; Based in Singapore
+          </p>
         </div>
       </div>
     </footer>

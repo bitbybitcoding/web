@@ -1,146 +1,242 @@
-import { useEffect } from 'react';
-import { GraduationCap, Heart, Users, Info } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Users, Heart, Star, Code2, Clock, Award } from 'lucide-react';
 
 const benefits = [
   {
     icon: Heart,
     title: 'Make a Real Impact',
-    description: 'Transform lives by sharing your coding knowledge with passionate young learners.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Develop Teaching Skills',
-    description: 'Enhance your communication and leadership abilities while giving back to the community.',
+    description:
+      'Help underprivileged youth gain coding skills that open doors to future opportunities. Every lesson you teach changes a life.',
+    color: 'bg-tertiary',
   },
   {
     icon: Users,
-    title: 'Join Our Community',
-    description: 'Connect with like-minded educators and programmers in Singapore.',
+    title: 'Join a Community',
+    description:
+      'Be part of a tight-knit team of passionate tutors, educators, and computing professionals who share your drive.',
+    color: 'bg-secondary',
+  },
+  {
+    icon: Code2,
+    title: 'Sharpen Your Skills',
+    description:
+      'Teaching is the best way to learn. Reinforce your own knowledge while developing leadership and communication skills.',
+    color: 'bg-primary',
+  },
+  {
+    icon: Award,
+    title: 'Build Your Portfolio',
+    description:
+      'Gain meaningful volunteer experience and references. Great for university applications and future careers.',
+    color: 'bg-primary-container',
+  },
+  {
+    icon: Clock,
+    title: 'Flexible Commitment',
+    description:
+      'Sessions are held on Saturdays. We work around your schedule and exam periods.',
+    color: 'bg-bit-green text-ink-black',
+  },
+  {
+    icon: Star,
+    title: 'Recognition',
+    description:
+      'Receive certificates of appreciation and public recognition for your contributions to the community.',
+    color: 'bg-surface-container-high',
+  },
+];
+
+const testimonials = [
+  {
+    quote: "Tutoring at BbB has been one of the most rewarding experiences. Seeing students go from 'I can't code' to building their own projects is incredible.",
+    name: 'Brian Lim',
+    role: 'VP & Co-Founder',
+  },
+  {
+    quote: "The energy in our sessions is amazing. Students are genuinely excited to learn, and that makes every Saturday worth it.",
+    name: 'Pratik Ghosh',
+    role: 'Head of Curriculum',
+  },
+  {
+    quote: "I started as a tutor and now I lead our Python curriculum. BbB gave me leadership experience I couldn't have gotten anywhere else.",
+    name: 'Yixiang Fan',
+    role: 'Head of Python',
   },
 ];
 
 export function TutorPage() {
-  // Load Tally embed script
-  useEffect(() => {
-    // Check if script already exists
-    const existingScript = document.querySelector('script[src="https://tally.so/widgets/embed.js"]');
-    
-    if (!existingScript) {
-      const script = document.createElement('script');
-      script.src = 'https://tally.so/widgets/embed.js';
-      script.async = true;
-      script.onload = () => {
-        // @ts-ignore - Tally is loaded from external script
-        if (typeof window.Tally !== 'undefined') {
-          // @ts-ignore
-          window.Tally.loadEmbeds();
-        }
-      };
-      document.body.appendChild(script);
-    } else {
-      // If script exists, try to load embeds
-      // @ts-ignore
-      if (typeof window.Tally !== 'undefined') {
-        // @ts-ignore
-        window.Tally.loadEmbeds();
-      }
-    }
-  }, []);
-
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-grow flex items-center justify-center p-4 md:p-8 lg:p-12">
-        <div className="w-full max-w-6xl min-h-[650px] glass-panel bg-white/45 dark:bg-gray-900/45 border border-bit-lavender/30 dark:border-bit-lavender/50 rounded-[2rem] grid lg:grid-cols-12 overflow-hidden relative shadow-xl shadow-bit-lavender/5">
-          
-          {/* Left Column - Tally Form */}
-          <div className="lg:col-span-7 p-6 md:p-10 lg:p-12 flex flex-col relative bg-white/40 dark:bg-gray-800/40">
-            <div className="mb-6">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-3 text-bit-dark dark:text-white tracking-tight">
-                Become a Tutor
-              </h1>
-              <p className="text-bit-dark/70 dark:text-gray-300 text-lg">
-                Share your passion for coding and inspire the next generation.
-              </p>
-            </div>
+    <div className="flex flex-col">
+      {/* Hero */}
+      <section className="flex flex-col items-center text-center gap-4 md:gap-6 py-12 md:py-16 px-4 sm:px-6 max-w-container mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-2 wiggly-border-thin font-label font-bold text-[12px] text-primary uppercase tracking-wider">
+          <Users className="w-4 h-4" />
+          Join Our Team
+        </div>
+        <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black leading-tight">
+          Tutor With <span className="drawn-underline text-primary">Us</span>
+        </h1>
+        <p className="text-on-surface-variant text-[16px] md:text-[18px] max-w-2xl leading-relaxed px-2 sm:px-0">
+          Share your passion for coding with the next generation. No teaching experience required —
+          just enthusiasm and a willingness to make a difference.
+        </p>
+        <a
+          href="https://tally.so/r/rjl8lv"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle mt-2 md:mt-4"
+        >
+          Apply to Tutor
+        </a>
+      </section>
 
-            {/* Tally Form Embed - Add dark mode styling wrapper */}
-            <div className="flex-grow bg-white/80 dark:bg-gray-800/80 rounded-xl p-4">
-              <iframe 
-                data-tally-src="https://tally.so/embed/rjl8lv?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1" 
-                loading="lazy" 
-                width="100%" 
-                height="1339" 
-                frameBorder="0" 
-                marginHeight={0} 
-                marginWidth={0} 
-                title="Bit by Bit Coding — Tutor"
-                className="w-full"
-              ></iframe>
-            </div>
-
-            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-bit-lavender/10 dark:from-bit-lavender/5 to-transparent rounded-bl-full pointer-events-none"></div>
+      {/* Why Tutor */}
+      <section className="py-12 md:py-16 px-4 sm:px-6 bg-surface-container border-y-2 border-ink-black/10">
+        <div className="max-w-container mx-auto">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="font-display text-[24px] md:text-[28px] lg:text-[32px] text-ink-black">
+              Why Tutor With Us?
+            </h2>
           </div>
-
-          {/* Right Column - Benefits */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-bit-red to-bit-lavender p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden text-white">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-20 mix-blend-overlay">
-              <img 
-                src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" 
-                alt="teaching background" 
-                className="w-full h-full object-cover grayscale"
-              />
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-bit-red/90 via-transparent to-transparent opacity-60"></div>
-
-            {/* Content */}
-            <div className="relative z-10">
-              <h2 className="text-2xl md:text-3xl font-display font-bold mb-8 text-white">
-                Why Become a Tutor?
-              </h2>
-              
-              <div className="space-y-5">
-                {benefits.map((benefit, index) => (
-                  <div 
-                    key={index}
-                    className="flex gap-5 p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm hover:bg-white/15 transition-colors"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-inner">
-                      <benefit.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-white text-lg font-display">{benefit.title}</h3>
-                      <p className="text-sm text-white/80 mt-1 leading-relaxed">{benefit.description}</p>
-                    </div>
-                  </div>
-                ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            {benefits.map((benefit, i) => (
+              <div
+                key={i}
+                className={`bg-surface p-6 md:p-8 wiggly-border hard-shadow hover-wiggle flex flex-col gap-4 transform ${
+                  i % 3 === 0 ? '-rotate-1' : i % 3 === 2 ? 'rotate-1' : ''
+                }`}
+              >
+                <div
+                  className={`w-10 h-10 md:w-12 md:h-12 ${benefit.color} wiggly-border-thin flex items-center justify-center`}
+                >
+                  <benefit.icon className="w-5 h-5 md:w-6 md:h-6 text-on-primary" />
+                </div>
+                <h3 className="font-display text-[16px] md:text-[18px] font-bold text-ink-black">
+                  {benefit.title}
+                </h3>
+                <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">
+                  {benefit.description}
+                </p>
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* Requirements */}
-            <div className="relative z-10 mt-8">
-              <div className="bg-white/10 border border-white/30 rounded-2xl p-6 backdrop-blur-md">
-                <h4 className="text-white font-bold text-sm mb-2 uppercase tracking-wider flex items-center gap-2">
-                  <Info className="w-4 h-4" />
-                  Who Can Apply
-                </h4>
-                <p className="text-sm text-white/90 leading-relaxed">
-                  We welcome{' '}
-                  <span className="text-white font-bold border-b border-white/50">industry professionals</span>,{' '}
-                  <span className="text-white font-bold border-b border-white/50"> students with coding experience</span>, and{' '}
-                  <span className="text-white font-bold border-b border-white/50">passionate senior learners</span>{' '}
-                  who want to make a difference.
+      {/* Requirements */}
+      <section className="py-14 md:py-20 px-4 sm:px-6">
+        <div className="max-w-container mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+            <div>
+              <h2 className="font-display text-[24px] md:text-[28px] text-ink-black mb-6">
+                What We&apos;re Looking For
+              </h2>
+              <ul className="space-y-4">
+                {[
+                  'Passion for coding and teaching',
+                  'Patience and empathy for beginners',
+                  'Reliability \u2014 commit to at least one term',
+                  'No formal teaching experience needed',
+                  'Currently studying or working in a tech-related field',
+                  'Based in Singapore (sessions are in-person)',
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-bit-green wiggly-border-thin flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="text-ink-black font-bold text-[12px]">✓</span>
+                    </div>
+                    <span className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-surface p-6 md:p-8 wiggly-border hard-shadow-primary">
+              <h3 className="font-display text-[20px] md:text-[22px] font-bold text-ink-black mb-4">
+                Time Commitment
+              </h3>
+              <div className="space-y-4 text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">
+                <p>
+                  <strong className="text-ink-black">Sessions:</strong> Saturdays, approximately 3-4 hours per session
+                </p>
+                <p>
+                  <strong className="text-ink-black">Term length:</strong> 10-12 weeks per term
+                </p>
+                <p>
+                  <strong className="text-ink-black">Prep time:</strong> 1-2 hours per week for lesson preparation
+                </p>
+                <p>
+                  <strong className="text-ink-black">Team meetings:</strong> Monthly team sync (virtual or in-person)
                 </p>
               </div>
             </div>
           </div>
         </div>
-      </main>
+      </section>
 
-      {/* Footer */}
-      <footer className="w-full py-6 text-center text-bit-dark/50 dark:text-gray-500 text-sm relative z-10">
-        <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
-      </footer>
+      {/* Testimonials */}
+      <section className="py-12 md:py-16 px-4 sm:px-6 bg-surface-container-low border-y-2 border-ink-black/10">
+        <div className="max-w-container mx-auto">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="font-display text-[24px] md:text-[28px] text-ink-black">
+              From Our Tutors
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+            {testimonials.map((t, i) => (
+              <div
+                key={i}
+                className={`bg-surface p-6 md:p-8 wiggly-border hard-shadow hover-wiggle transform ${
+                  i % 3 === 0 ? '-rotate-1' : i % 3 === 2 ? 'rotate-1' : ''
+                }`}
+              >
+                <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed italic mb-6">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <div className="border-t-2 border-dashed border-ink-black/10 pt-4">
+                  <p className="font-display text-[13px] md:text-[14px] font-bold text-ink-black">{t.name}</p>
+                  <p className="text-primary text-[11px] md:text-[12px] font-label font-bold">{t.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-14 md:py-20 px-4 sm:px-6">
+        <div className="max-w-container mx-auto">
+          <div className="bg-primary-fixed-dim rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 lg:p-16 text-center relative overflow-hidden wiggly-border-thin hard-shadow-lg">
+            <div className="absolute -top-6 -right-6 md:-top-8 md:-right-8 w-24 h-24 md:w-32 md:h-32 bg-bit-green organic-blob-1 opacity-40" />
+            <div className="absolute -bottom-8 -left-8 md:-bottom-12 md:-left-12 w-32 h-32 md:w-40 md:h-40 bg-primary-container organic-blob-2 opacity-30" />
+            <div className="relative z-10 flex flex-col items-center gap-4 md:gap-6 max-w-2xl mx-auto">
+              <h2 className="font-display text-[24px] sm:text-[28px] md:text-[32px] text-ink-black">
+                Ready to Make a Difference?
+              </h2>
+              <p className="text-on-surface-variant text-[14px] md:text-[16px] leading-relaxed px-2 sm:px-0">
+                Join our team of passionate tutors and help shape the future of coding
+                education in Singapore.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 md:gap-4">
+                <a
+                  href="https://tally.so/r/rjl8lv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle"
+                >
+                  Apply Now
+                </a>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 border-2 border-ink-black text-ink-black font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hover:bg-surface-container-high transition-colors"
+                >
+                  Questions? Contact Us
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bbbcoding.vercel.app/sitemap.xml
+Sitemap: https://www.bbbcoding.org/sitemap.xml

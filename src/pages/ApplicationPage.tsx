@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
 import { HeartHandshake, Route, Users, Info } from 'lucide-react';
+import { useTallyEmbed } from '../hooks/useTallyEmbed';
+import { currentTerm, nextTerm, newsletterFormId, isRegistrationOpen } from '../data/currentTerm';
 
 const benefits = [
   {
@@ -20,125 +21,130 @@ const benefits = [
 ];
 
 export function ApplicationPage() {
-  // Load Tally embed script
-  useEffect(() => {
-    // Check if script already exists
-    const existingScript = document.querySelector('script[src="https://tally.so/widgets/embed.js"]');
-    
-    if (!existingScript) {
-      const script = document.createElement('script');
-      script.src = 'https://tally.so/widgets/embed.js';
-      script.async = true;
-      script.onload = () => {
-        // @ts-ignore - Tally is loaded from external script
-        if (typeof window.Tally !== 'undefined') {
-          // @ts-ignore
-          window.Tally.loadEmbeds();
-        }
-      };
-      document.body.appendChild(script);
-    } else {
-      // If script exists, try to load embeds
-      // @ts-ignore
-      if (typeof window.Tally !== 'undefined') {
-        // @ts-ignore
-        window.Tally.loadEmbeds();
-      }
-    }
-  }, []);
+  useTallyEmbed();
 
   return (
     <div className="flex flex-col min-h-screen">
-      <main className="flex-grow flex items-center justify-center p-4 md:p-8 lg:p-12">
-        <div className="w-full max-w-6xl min-h-[650px] glass-panel bg-white/45 dark:bg-gray-900/45 border border-bit-lavender/30 dark:border-bit-lavender/50 rounded-[2rem] grid lg:grid-cols-12 overflow-hidden relative shadow-xl shadow-bit-lavender/5">
-          
+      <div className="flex-grow flex items-center justify-center p-3 sm:p-4 md:p-8 lg:p-12">
+        <div className="w-full max-w-6xl min-h-[500px] md:min-h-[650px] bg-surface wiggly-border hard-shadow-lg grid grid-cols-1 lg:grid-cols-12 overflow-hidden relative">
           {/* Left Column - Tally Form */}
-          <div className="lg:col-span-7 p-6 md:p-10 lg:p-12 flex flex-col relative bg-white/40">
-            <div className="mb-6">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-3 text-bit-dark dark:text-white tracking-tight">
-                Start Your Journey
-              </h1>
-              <p className="text-bit-dark/70 dark:text-gray-300 text-lg">
-                Join our community of young developers in Singapore.
-              </p>
-            </div>
-
-            {/* Tally Form Embed - Add wrapper for better visibility */}
-            <div className="flex-grow bg-white rounded-xl p-4">
-              <iframe 
-                data-tally-src="https://tally.so/embed/YjOE8B?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1" 
-                loading="lazy" 
-                width="100%" 
-                height="1950" 
-                frameBorder="0" 
-                marginHeight={0} 
-                marginWidth={0} 
-                title="Bit by Bit Coding Term 4 — Register"
-                className="w-full"
-                ></iframe>
-            </div>
-
-            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-bit-lavender/10 dark:from-bit-lavender/5 to-transparent rounded-bl-full pointer-events-none"></div>
+          <div className="lg:col-span-7 p-4 sm:p-6 md:p-10 lg:p-12 flex flex-col relative bg-surface">
+            {isRegistrationOpen ? (
+              <>
+                <div className="mb-4 md:mb-6">
+                  <h1 className="text-[24px] sm:text-[28px] md:text-[36px] lg:text-[48px] font-display font-bold mb-2 md:mb-3 text-ink-black tracking-tight leading-tight">
+                    Start Your Journey
+                  </h1>
+                  <p className="text-on-surface-variant text-[14px] md:text-[16px]">
+                    Join our community of young developers in Singapore.
+                  </p>
+                </div>
+                <div className="flex-grow bg-surface-container-low rounded wiggly-border-thin p-3 md:p-4">
+                  <iframe
+                    data-tally-src={`https://tally.so/embed/${currentTerm.registrationFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
+                    loading="lazy"
+                    width="100%"
+                    height="1950"
+                    frameBorder="0"
+                    marginHeight={0}
+                    marginWidth={0}
+                    title={`Bit by Bit Coding ${currentTerm.name} — Register`}
+                    className="w-full h-[1400px] md:h-[1950px]"
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mb-4 md:mb-6">
+                  <span className="inline-block bg-bit-green text-ink-black font-label font-bold text-[11px] md:text-[12px] uppercase tracking-wider px-3 py-1 border-2 border-ink-black organic-blob-1 mb-3">
+                    {currentTerm.registration === 'full' ? `${currentTerm.name} is full` : `${currentTerm.name} registration closed`}
+                  </span>
+                  <h1 className="text-[24px] sm:text-[28px] md:text-[36px] lg:text-[48px] font-display font-bold mb-2 md:mb-3 text-ink-black tracking-tight leading-tight">
+                    Thanks for your interest!
+                  </h1>
+                  <p className="text-on-surface-variant text-[14px] md:text-[16px] leading-relaxed">
+                    {currentTerm.registration === 'full'
+                      ? `${currentTerm.name} is full and already underway. `
+                      : `Registration for ${currentTerm.name} has closed. `}
+                    To keep our teaching quality high and make sure tutors can help every student, class sizes are limited.
+                    {nextTerm && ` ${nextTerm.name} is expected in ${nextTerm.expected}.`}
+                  </p>
+                </div>
+                <div className="bg-surface-container-low rounded wiggly-border-thin p-4 md:p-6">
+                  <h2 className="font-display font-bold text-[18px] md:text-[22px] text-ink-black mb-1">
+                    Be the first to know
+                  </h2>
+                  <p className="text-on-surface-variant text-[13px] md:text-[14px] mb-3">
+                    Join our mailing list and we&apos;ll let you know as soon as sign-ups for the next term open.
+                  </p>
+                  <iframe
+                    data-tally-src={`https://tally.so/embed/${newsletterFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
+                    loading="lazy"
+                    width="100%"
+                    height="638"
+                    frameBorder="0"
+                    marginHeight={0}
+                    marginWidth={0}
+                    title="Bit by Bit Coding — Newsletter"
+                    className="w-full"
+                  />
+                </div>
+              </>
+            )}
+            <div className="absolute top-0 right-0 w-28 h-28 md:w-40 md:h-40 bg-primary/5 organic-blob-1 pointer-events-none" />
           </div>
 
           {/* Right Column - Benefits */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-bit-lavender to-bit-red p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden text-white">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-20 mix-blend-overlay">
-              <img 
-                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" 
-                alt="coding background" 
-                className="w-full h-full object-cover grayscale"
-              />
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-bit-lavender/90 via-transparent to-transparent opacity-60"></div>
-
-            {/* Content */}
+          <div className="lg:col-span-5 bg-gradient-to-br from-primary to-primary-container p-6 md:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden text-white">
+            <div className="absolute inset-0 bg-primary-container/30 pointer-events-none" />
             <div className="relative z-10">
-              <h2 className="text-2xl md:text-3xl font-display font-bold mb-8 text-white">
+              <h2 className="text-[20px] md:text-[24px] lg:text-[28px] font-display font-bold mb-6 md:mb-8">
                 Why Join Bit by Bit?
               </h2>
-              
-              <div className="space-y-5">
-                {benefits.map((benefit, index) => (
-                  <div 
-                    key={index}
-                    className="flex gap-5 p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm hover:bg-white/15 transition-colors"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-inner">
-                      <benefit.icon className="w-6 h-6 text-white" />
+              <div className="space-y-4 md:space-y-5">
+                {benefits.map((benefit, i) => (
+                  <div key={i} className="flex gap-4 md:gap-5 p-4 md:p-5 bg-white/10 wiggly-border-thin hover:bg-white/15 transition-colors">
+                    <div className="w-10 h-10 md:w-12 md:h-12 bg-white/20 wiggly-border-thin flex items-center justify-center shrink-0">
+                      <benefit.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-white text-lg font-display">{benefit.title}</h3>
-                      <p className="text-sm text-white/80 mt-1 leading-relaxed">{benefit.description}</p>
+                      <h3 className="font-bold text-white text-[14px] md:text-[16px] font-display">{benefit.title}</h3>
+                      <p className="text-[12px] md:text-[13px] text-white/80 mt-1 leading-relaxed">{benefit.description}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Upcoming Intake */}
-            <div className="relative z-10 mt-8">
-              <div className="bg-white/10 border border-white/30 rounded-2xl p-6 backdrop-blur-md">
-                <h4 className="text-white font-bold text-sm mb-2 uppercase tracking-wider flex items-center gap-2">
+            <div className="relative z-10 mt-6 md:mt-8">
+              <div className="bg-white/10 border border-white/30 p-4 md:p-6 wiggly-border-thin">
+                <h4 className="text-white font-bold text-[11px] md:text-[12px] mb-2 uppercase tracking-wider flex items-center gap-2">
                   <Info className="w-4 h-4" />
-                  Upcoming Intake
+                  {isRegistrationOpen ? 'Upcoming Intake' : 'Term Update'}
                 </h4>
-                <p className="text-sm text-white/90 leading-relaxed">
-                  Our next Python cohort starts{' '}
-                  <span className="text-white font-bold border-b border-white/50">April 2027</span>. 
-                  Slots are limited to ensure quality mentorship ratios.
-                </p>
+                {isRegistrationOpen ? (
+                  <p className="text-[12px] md:text-[13px] text-white/90 leading-relaxed">
+                    {currentTerm.name} starts on{' '}
+                    <span className="text-white font-bold border-b border-white/50">{currentTerm.startDate}</span>.
+                    Slots are limited to ensure quality mentorship ratios.
+                  </p>
+                ) : (
+                  <p className="text-[12px] md:text-[13px] text-white/90 leading-relaxed">
+                    {currentTerm.name} started on {currentTerm.startDate}.
+                    {nextTerm ? (
+                      <>
+                        {' '}Our next intake, {nextTerm.name}, is expected in{' '}
+                        <span className="text-white font-bold border-b border-white/50">{nextTerm.expected}</span>.
+                      </>
+                    ) : (
+                      ' Dates for the next intake will be announced soon.'
+                    )}
+                  </p>
+                )}
               </div>
             </div>
           </div>
         </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="w-full py-6 text-center text-bit-dark/50 dark:text-gray-500 text-sm relative z-10">
-        <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
-      </footer>
+      </div>
     </div>
   );
 }

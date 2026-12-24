@@ -1,248 +1,161 @@
-import { ExternalLink } from 'lucide-react';
-import { governmentPartners, keyPartners, mainPartner, supportingPartners } from '@/data/partners';
+import { Link } from 'react-router-dom';
+import { Handshake } from 'lucide-react';
+import { mainPartner, keyPartners, supportingPartners, governmentPartners } from '../data/partners';
+import type { Partner } from '../data/partners';
+
+function PartnerCard({ partner, featured = false }: { partner: Partner; featured?: boolean }) {
+  return (
+    <a
+      href={partner.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`block bg-surface p-5 md:p-6 wiggly-border hard-shadow hover-wiggle transition-all group ${
+        featured ? 'md:col-span-2 lg:col-span-3' : ''
+      }`}
+    >
+      <div className="flex flex-col items-center text-center gap-4">
+        <div
+          className={`wiggly-border-thin p-2 md:p-3 bg-white overflow-hidden ${
+            featured ? 'w-24 h-24 md:w-32 md:h-32' : 'w-16 h-16 md:w-20 md:h-20'
+          }`}
+        >
+          <img
+            src={partner.logo}
+            alt={partner.name}
+            className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h3
+            className={`font-display font-bold text-ink-black mb-1 ${
+              featured ? 'text-[20px] md:text-[24px]' : 'text-[14px] md:text-[16px]'
+            }`}
+          >
+            {partner.name}
+          </h3>
+          <p
+            className={`text-on-surface-variant leading-relaxed ${
+              featured ? 'text-[13px] md:text-[14px]' : 'text-[11px] md:text-[12px]'
+            }`}
+          >
+            {partner.description}
+          </p>
+        </div>
+      </div>
+    </a>
+  );
+}
 
 export function PartnersPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-grow py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 dark:bg-gray-800/70 border border-bit-lavender/30 dark:border-bit-lavender/50 mb-6 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-bit-lavender animate-pulse"></span>
-              <span className="text-xs font-bold text-bit-lavender uppercase tracking-wider">
-                Building Together
-              </span>
+    <div className="flex flex-col">
+      {/* Hero */}
+      <section className="flex flex-col items-center text-center gap-4 md:gap-6 py-12 md:py-16 px-4 sm:px-6 max-w-container mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-2 wiggly-border-thin font-label font-bold text-[12px] text-primary uppercase tracking-wider">
+          <Handshake className="w-4 h-4" />
+          Our Network
+        </div>
+        <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black leading-tight">
+          Our <span className="drawn-underline text-primary">Partners</span>
+        </h1>
+        <p className="text-on-surface-variant text-[16px] md:text-[18px] max-w-2xl leading-relaxed px-2 sm:px-0">
+          We&apos;re proud to collaborate with organizations that share our mission of making
+          coding education accessible to every young person in Singapore.
+        </p>
+      </section>
+
+      {/* Featured Partner */}
+      <section className="px-4 sm:px-6 pb-12 md:pb-16 max-w-container mx-auto">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="font-display text-[22px] md:text-[28px] text-ink-black">
+            Key Partner
+          </h2>
+        </div>
+        <PartnerCard partner={mainPartner} featured />
+      </section>
+
+      {/* Key Partners */}
+      <section className="px-4 sm:px-6 pb-12 md:pb-16 max-w-container mx-auto">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="font-display text-[20px] md:text-[24px] text-ink-black">
+            Key Partners
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {keyPartners.map((partner, i) => (
+            <div
+              key={partner.name}
+              className={`transform ${i % 3 === 0 ? '-rotate-1' : i % 3 === 2 ? 'rotate-1' : ''}`}
+            >
+              <PartnerCard partner={partner} />
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-bit-dark dark:text-white tracking-tight">
-              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-bit-lavender to-bit-red">Partners</span>
-            </h1>
-            <p className="text-lg md:text-xl text-bit-dark/70 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              We\'re grateful to work with organizations that share our vision of making coding education accessible to every Singaporean youth.
-            </p>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          {/* Main Partner */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-display font-bold mb-8 text-bit-dark dark:text-white text-center">
-              Main Partner
-            </h2>
-            <div className="glass rounded-3xl overflow-hidden border border-white/60 dark:border-gray-700 shadow-xl shadow-bit-lavender/10">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                {/* Logo Side */}
-                <div className={`relative p-12 bg-gradient-to-br ${mainPartner.color} flex items-center justify-center min-h-[300px]`}>
-                  <div className="absolute inset-0 opacity-10">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
-                  </div>
-                  <div className="relative bg-white rounded-2xl p-8 shadow-2xl max-w-xs w-full">
-                    <img 
-                      src={mainPartner.logo} 
-                      alt={`${mainPartner.name} logo`}
-                      className="w-full h-auto object-contain"
-                    />
-                  </div>
-                </div>
-
-                {/* Content Side */}
-                <div className="p-8 md:p-12 bg-white/40 dark:bg-gray-800/40">
-                  <h3 className="text-2xl md:text-3xl font-display font-bold mb-4 text-bit-dark dark:text-white">
-                    {mainPartner.name}
-                  </h3>
-                  <p className="text-bit-dark/70 dark:text-gray-300 leading-relaxed mb-6">
-                    {mainPartner.description}
-                  </p>
-                  <a
-                    href={mainPartner.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-bit-lavender text-white font-bold rounded-xl hover:bg-violet-600 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-                  >
-                    Visit Website
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
+      {/* Supporting Partners */}
+      <section className="px-4 sm:px-6 pb-12 md:pb-16 max-w-container mx-auto">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="font-display text-[20px] md:text-[24px] text-ink-black">
+            Supporting Partners
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {supportingPartners.map((partner, i) => (
+            <div
+              key={partner.name}
+              className={`transform ${i % 3 === 0 ? 'rotate-1' : i % 3 === 2 ? '-rotate-1' : ''}`}
+            >
+              <PartnerCard partner={partner} />
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          {/* Important Partners */}
-          <div>
-            <h2 className="text-3xl font-display font-bold mb-8 text-bit-dark dark:text-white text-center">
-              Key Partners
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {keyPartners.map((partner, index) => (
-                <div 
-                  key={index}
-                  className="glass rounded-2xl overflow-hidden border border-white/60 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  {/* Logo Section */}
-                  <div className={`relative p-8 bg-gradient-to-br ${partner.color} flex items-center justify-center min-h-[180px]`}>
-                    <div className="absolute inset-0 opacity-10">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
-                    </div>
-                    <div className="relative bg-white rounded-xl p-6 shadow-lg w-full">
-                      <img 
-                        src={partner.logo} 
-                        alt={`${partner.name} logo`}
-                        className="w-full h-20 object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Content Section */}
-                  <div className="p-6 bg-white/40 dark:bg-gray-800/40 flex flex-col flex-grow">
-                    <h3 className="text-xl font-display font-bold mb-3 text-bit-dark dark:text-white">
-                      {partner.name}
-                    </h3>
-                    <p className="text-sm text-bit-dark/70 dark:text-gray-400 leading-relaxed mb-4 flex-grow">
-                      {partner.description}
-                    </p>
-                    <a
-                      href={partner.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-bit-lavender hover:text-violet-600 font-bold text-sm transition-colors"
-                    >
-                      Learn More
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              ))}
+      {/* Government Partners */}
+      <section className="px-4 sm:px-6 pb-12 md:pb-16 max-w-container mx-auto">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="font-display text-[20px] md:text-[24px] text-ink-black">
+            Government Partners
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 max-w-3xl mx-auto">
+          {governmentPartners.map((partner, i) => (
+            <div
+              key={partner.name}
+              className={`transform ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
+            >
+              <PartnerCard partner={partner} />
             </div>
-            <br />
-            <br />
-            <br />
-          </div>
+          ))}
+        </div>
+      </section>
 
-          {/* Supporting Partners */}
-          <div>
-            <h2 className="text-3xl font-display font-bold mb-8 text-bit-dark dark:text-white text-center">
-              Supporting through BAGUS
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {supportingPartners.map((partner, index) => (
-                <div 
-                  key={index}
-                  className="glass rounded-2xl overflow-hidden border border-white/60 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  {/* Logo Section */}
-                  <div className={`relative p-8 bg-gradient-to-br ${partner.color} flex items-center justify-center min-h-[180px]`}>
-                    <div className="absolute inset-0 opacity-10">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
-                    </div>
-                    <div className="relative bg-white rounded-xl p-6 shadow-lg w-full">
-                      <img 
-                        src={partner.logo} 
-                        alt={`${partner.name} logo`}
-                        className="w-full h-20 object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Content Section */}
-                  <div className="p-6 bg-white/40 dark:bg-gray-800/40 flex flex-col flex-grow">
-                    <h3 className="text-xl font-display font-bold mb-3 text-bit-dark dark:text-white">
-                      {partner.name}
-                    </h3>
-                    <p className="text-sm text-bit-dark/70 dark:text-gray-400 leading-relaxed mb-4 flex-grow">
-                      {partner.description}
-                    </p>
-                    <a
-                      href={partner.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-bit-lavender hover:text-violet-600 font-bold text-sm transition-colors"
-                    >
-                      Learn More
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <br />
-            <br />
-            <br />
-          </div>
-
-          {/* Government Partners */}
-          <div>
-            <h2 className="text-3xl font-display font-bold mb-8 text-bit-dark dark:text-white text-center">
-              Government Partners
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {governmentPartners.map((partner, index) => (
-                <div 
-                  key={index}
-                  className="glass rounded-2xl overflow-hidden border border-white/60 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  {/* Logo Section */}
-                  <div className={`relative p-8 bg-gradient-to-br ${partner.color} flex items-center justify-center min-h-[180px]`}>
-                    <div className="absolute inset-0 opacity-10">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
-                    </div>
-                    <div className="relative bg-white rounded-xl p-6 shadow-lg w-full">
-                      <img 
-                        src={partner.logo} 
-                        alt={`${partner.name} logo`}
-                        className="w-full h-20 object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Content Section */}
-                  <div className="p-6 bg-white/40 dark:bg-gray-800/40 flex flex-col flex-grow">
-                    <h3 className="text-xl font-display font-bold mb-3 text-bit-dark dark:text-white">
-                      {partner.name}
-                    </h3>
-                    <p className="text-sm text-bit-dark/70 dark:text-gray-400 leading-relaxed mb-4 flex-grow">
-                      {partner.description}
-                    </p>
-                    <a
-                      href={partner.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-bit-lavender hover:text-violet-600 font-bold text-sm transition-colors"
-                    >
-                      Learn More
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <br />
-            <br />
-            <br />
-          </div>
-
-          {/* CTA Section */}
-          <div className="mt-16 text-center">
-            <div className="glass inline-block rounded-2xl p-8 border border-bit-lavender/30 dark:border-bit-lavender/50 shadow-lg bg-white/40 dark:bg-gray-800/40 backdrop-blur-md">
-              <h3 className="text-2xl font-display font-bold mb-3 text-bit-dark dark:text-white">
-                Interested in Partnering?
-              </h3>
-              <p className="text-bit-dark/70 dark:text-gray-300 mb-6 max-w-lg">
-                We're always looking for organizations that share our mission to empower young coders.
+      {/* CTA */}
+      <section className="py-16 md:py-20 px-4 sm:px-6">
+        <div className="max-w-container mx-auto">
+          <div className="bg-primary-fixed-dim rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 lg:p-16 text-center relative overflow-hidden wiggly-border-thin hard-shadow-lg">
+            <div className="absolute -top-6 -left-6 md:-top-8 md:-left-8 w-24 h-24 md:w-32 md:h-32 bg-bit-green organic-blob-1 opacity-40" />
+            <div className="absolute -bottom-8 -right-8 md:-bottom-12 md:-right-12 w-32 h-32 md:w-40 md:h-40 bg-primary-container organic-blob-2 opacity-30" />
+            <div className="relative z-10 flex flex-col items-center gap-4 md:gap-6 max-w-2xl mx-auto">
+              <h2 className="font-display text-[24px] sm:text-[28px] md:text-[32px] text-ink-black">
+                Want to Partner With Us?
+              </h2>
+              <p className="text-on-surface-variant text-[14px] md:text-[16px] leading-relaxed px-2 sm:px-0">
+                We&apos;re always looking for organizations that share our vision of accessible
+                coding education. Let&apos;s build something meaningful together.
               </p>
-              <a
-                href="/#/contact"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-bit-red text-white font-bold rounded-xl hover:bg-red-600 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 bg-ink-black text-surface font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow-primary hover-wiggle"
               >
                 Get in Touch
-              </a>
+              </Link>
             </div>
           </div>
         </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="w-full py-6 text-center text-bit-dark/50 dark:text-gray-500 text-sm relative z-10">
-        <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
-      </footer>
+      </section>
     </div>
   );
 }
