@@ -211,6 +211,16 @@ const mentors = [
     roleColor: 'text-red-600 dark:text-red-400',
     overlayColor: 'from-bit-red/40',
   },
+  {
+    name: 'Maaya Tejoh',
+    role: 'Python; Computing @ VJC',
+    image: 'https://raw.githubusercontent.com/bitbybitcoding/web/main/.github/assets/maaya_profile.jpeg',
+    quote: "I hope to share my passion for coding, and show students how they can turn their ideas into something meaningful through technology.",
+    expertise: ['Python', 'ML'],
+    borderColor: 'border-t-bit-green',
+    roleColor: 'text-green-600 dark:text-green-400',
+    overlayColor: 'from-bit-green/40',
+  },
 ];
 
 export function MentorsSection() {
