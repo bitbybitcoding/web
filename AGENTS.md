@@ -7,8 +7,7 @@ working inside this repository. Read it fully before making any changes.
 
 ## 1. Project Overview
 
-This is the **Bit by Bit Coding** website (https://www.bbbcoding.org) — a playful, hand-crafted,
-hand-drawn style website for a non-profit coding education organisation in Singapore.
+This is the **Bit by Bit Coding** website (https://www.bbbcoding.org) — a carefully hand-crafted website for a non-profit coding education organisation in Singapore.
 
 **Stack:** React 19 + TypeScript + Vite + Tailwind CSS v3 + React Router v7  
 **Deployment:** Vercel builds from source (configured via `vercel.json`)  
@@ -102,57 +101,7 @@ web/
 
 ## 4. Design System
 
-All design tokens are defined in `tailwind.config.js`. Do **not** use raw hex values in
-components — always reference Tailwind token names.
-
-### Colour Palette
-
-| Token                        | Value     | Usage                                  |
-| ---------------------------- | --------- | -------------------------------------- |
-| `primary`                    | `#6f2de1` | Primary purple — CTAs, active states   |
-| `primary-container`          | `#884efb` | Hover states, filled buttons           |
-| `bit-green`                  | `#C5FF52` | Accent — highlights, drawn underlines  |
-| `ink-black`                  | `#1A1A1A` | Borders, shadows, body text            |
-| `surface`                    | `#fbf9f5` | Page background (warm off-white)       |
-| `secondary`                  | `#006b5d` | Teal secondary actions                 |
-| `tertiary`                   | `#b5163d` | Coral/red accents                      |
-| `on-surface-variant`         | `#4a4455` | Muted/secondary text                   |
-
-### Typography
-
-- **Display / headlines:** `font-display` → `Playfair Display` (serif)
-- **Body / labels / UI:** `font-body` or `font-label` → `Atkinson Hyperlegible Next` (sans-serif)
-- Fonts are loaded via Google Fonts in `index.html`.
-
-### Component CSS Classes (defined in `src/index.css`)
-
-```css
-.wiggly-border        /* 2px ink border with hand-drawn border-radius */
-.wiggly-border-thin   /* 1px variant */
-.sketch-border        /* alternate hand-drawn border shape */
-.hard-shadow          /* 6px 6px flat shadow — rgba(26,26,26,1) */
-.hard-shadow-sm       /* 4px variant */
-.hard-shadow-lg       /* 8px variant */
-.hard-shadow-primary  /* 6px purple shadow — #884efb */
-.organic-blob-1       /* fluid blob border-radius shape */
-.organic-blob-2       /* alternate blob shape */
-.drawn-underline      /* ::after pseudo-element bit-green underline */
-.notebook-lines       /* repeating linear gradient background lines */
-.hover-wiggle         /* slight rotate + scale on hover */
-.float-anim           /* gentle float keyframe animation */
-.animate-draw         /* SVG stroke-dashoffset draw-in animation */
-.animate-float        /* alias for float keyframe */
-```
-
-### Tailwind Shadow & Border Utilities
-
-```
-shadow-hard           → hard-shadow equivalent via tailwind
-shadow-hard-sm
-shadow-hard-lg
-shadow-hard-primary
-rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
-```
+Read [DESIGN.md](DESIGN.md) before changing anything visual.
 
 ---
 
@@ -227,18 +176,11 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 
 ## 7. Styling Rules
 
-1. **Tailwind-first:** Use Tailwind utility classes. Write custom CSS in `src/index.css` only
-   when Tailwind utilities cannot achieve the effect (e.g. complex keyframe animations).
-2. **No inline styles:** Do not use `style={{ }}` props unless absolutely necessary
-   (e.g. dynamic values that cannot be expressed as Tailwind classes).
-3. **Responsive design:** All components must be mobile-first. Use `sm:`, `md:`, `lg:` breakpoints.
-4. **Design language:** Maintain the playful, hand-drawn aesthetic:
-   - Prefer `.wiggly-border` or `.sketch-border` over plain `rounded-*` on card elements.
-   - Prefer `.hard-shadow` over `shadow-*` on interactive/card elements.
-   - Use `bit-green` highlights sparingly for emphasis.
-   - Headings should use `font-display`; body copy uses `font-body`.
-5. **Animations:** Use the pre-defined keyframes (`float`, `draw`, `wiggle`) from `index.css`.
-   Do not add new CSS animation libraries.
+1. Follow DESIGN.md. Build pages from `src/components/ui.tsx` and the `type-*` classes in `src/index.css`.
+2. Tailwind first. Add custom CSS to `src/index.css` only when utilities can't do it.
+3. Never build a class name from pieces (`btn-${x}`): Tailwind can't see it and drops the style.
+4. Inline `style` only for values computed at runtime.
+5. Mobile first: check 320, 390, 768 and 1440 px.
 
 ---
 

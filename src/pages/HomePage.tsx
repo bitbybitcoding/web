@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { impactStats, impactCohort, impactSampleSize } from '../data/impactStats';
+import { ButtonLink, Container } from '../components/ui';
+import { ClassField } from '../components/ClassField';
 import { CountUp } from '../components/CountUp';
 import { TallyForm } from '../components/TallyForm';
 import { currentTerm, nextTerm, newsletterFormId, isRegistrationOpen } from '../data/currentTerm';
@@ -71,76 +73,31 @@ const pathways = [
 
 const assetBase = '/assets';
 
+const applyTerm = nextTerm?.name ?? 'the next term';
+
 export function HomePage() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center px-4 sm:px-6 py-12 md:py-16 lg:py-24 max-w-container mx-auto">
-        {/* Floating blob decoration */}
-        <div className="absolute top-32 right-10 w-48 h-48 md:w-64 md:h-64 bg-bit-green/20 organic-blob-1 animate-float pointer-events-none hidden lg:block" />
-
-        <div className="lg:col-span-5 lg:col-start-2 flex flex-col gap-5 md:gap-6 z-10">
-          <h1 className="font-display text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] leading-tight text-ink-black">
-            Opening the doors of coding education for{' '}
-            <span className="drawn-underline text-primary">every youth</span>.
-            <span className="block mt-2 text-primary">#BitbyBit</span>
-          </h1>
-          <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-            Free, structured, multi-year coding pathways for youths aged 13–22. We believe learning to code is a right, not a privilege.
-          </p>
-          <div className="mt-1 md:mt-2 flex flex-wrap gap-3 md:gap-4">
-            <span className="bg-bit-green text-ink-black font-label font-bold px-3 md:px-4 py-1.5 md:py-2 organic-blob-1 border-2 border-ink-black transform -rotate-2 text-[12px] md:text-[14px]">
-              Free Forever
-            </span>
-            <span className="bg-primary-fixed text-primary font-label font-bold px-3 md:px-4 py-1.5 md:py-2 organic-blob-2 border-2 border-ink-black transform rotate-2 text-[12px] md:text-[14px]">
-              100% Volunteer Run
-            </span>
-            <span className="bg-surface-container text-on-surface font-label font-bold px-3 md:px-4 py-1.5 md:py-2 organic-blob-1 border-2 border-ink-black transform -rotate-1 text-[12px] md:text-[14px]">
-              Based in SG 🇸🇬
-            </span>
+      {/* Hero: every square is one student in one class */}
+      <section className="bg-primary text-white on-dark overflow-hidden">
+        <Container className="pt-14 pb-10 md:pt-20 md:pb-14">
+          <div className="grid lg:grid-cols-12 gap-x-10 gap-y-10 lg:items-end">
+            <div className="lg:col-span-6">
+              <h1 className="type-hero">
+                Opening the doors of coding education for every youth <span className="block">#BitbyBit</span>
+              </h1>
+              <p className="type-lead mt-6 max-w-[46ch]">
+                Free Python classes every Saturday for anyone aged 13 to 22 in Singapore, taught by volunteers. No fees, no
+                income test, no experience needed.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink to="/apply" variant="lime">Apply for {applyTerm}</ButtonLink>
+                <ButtonLink to="/tutor" variant="outline">Become a tutor</ButtonLink>
+              </div>
+            </div>
+            <ClassField className="lg:col-span-6" />
           </div>
-          <div className="flex flex-wrap gap-3 md:gap-4 mt-2 md:mt-4">
-            <Link
-              to="/apply"
-              className="bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle flex items-center gap-2"
-            >
-              Apply Now
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/pathways"
-              className="bg-surface border-2 border-ink-black text-ink-black font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle flex items-center gap-2"
-            >
-              Explore Pathways
-            </Link>
-          </div>
-          <p className="text-on-surface-variant text-[14px] md:text-[15px]">
-            Already know how to code?{' '}
-            <Link to="/tutor" className="text-primary font-label font-bold underline hover:text-tertiary transition-colors">
-              Become a Tutor
-            </Link>
-          </p>
-        </div>
-
-        <div className="lg:col-span-5 relative">
-          <div className="absolute -top-4 -left-4 md:-top-6 md:-left-6 text-primary animate-float">
-            <svg fill="none" height="32" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="32" className="md:w-10 md:h-10">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-          </div>
-          <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 text-tertiary-container z-20">
-            <svg fill="none" height="40" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="40" className="md:w-12 md:h-12">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-          </div>
-          <div className="relative bg-surface p-2 md:p-3 wiggly-border hard-shadow transform rotate-1 transition-transform duration-500 hover:rotate-0">
-            <img
-              alt="Bit by Bit Coding session"
-              className="w-full h-auto object-cover wiggly-border-thin"
-              src={`${assetBase}/bootcamp_photo.webp`}
-            />
-          </div>
-        </div>
+        </Container>
       </section>
 
       {/* Stats Section */}

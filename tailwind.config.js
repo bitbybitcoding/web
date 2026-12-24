@@ -30,6 +30,7 @@ export default {
         "surface-container-highest": "#e4e2de",
         "surface-container-lowest": "#ffffff",
         "surface-variant": "#e4e2de",
+        "tint": "#f3ecff",
         "surface-tint": "#7131e3",
         "on-surface": "#1b1c1a",
         "on-surface-variant": "#4a4455",
