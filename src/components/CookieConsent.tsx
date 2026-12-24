@@ -1,269 +1,167 @@
-import { useState, useEffect } from 'react';
-import { Cookie, X, Settings } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { OPEN_COOKIE_SETTINGS } from '../lib/cookieSettings';
+import { cn } from '../lib/utils';
 
-interface CookiePreferences {
-  analytics: boolean;
-  marketing: boolean;
-}
-
+// Same keys as the previous site, so returning visitors aren't asked again.
 const CONSENT_KEY = 'bbb_cookie_consent';
 const PREFERENCES_KEY = 'bbb_cookie_preferences';
 
-export function CookieConsent() {
-  const [showBanner, setShowBanner] = useState(false);
-  const [showPreferences, setShowPreferences] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>({
-    analytics: true,  // Default analytics enabled
-    marketing: false,
-  });
-
-  useEffect(() => {
-    // Check if user has already given consent
-    const consent = localStorage.getItem(CONSENT_KEY);
-    if (!consent) {
-      setShowBanner(true);
-    } else {
-      // Load existing preferences and apply them
-      const savedPreferences = localStorage.getItem(PREFERENCES_KEY);
-      if (savedPreferences) {
-        const prefs = JSON.parse(savedPreferences);
-        setPreferences(prefs);
-        applyConsent(prefs);
-      }
-    }
-  }, []);
-
-  const applyConsent = (prefs: CookiePreferences) => {
-    // Enable/disable Google Analytics based on consent
-    if (prefs.analytics) {
-      // Enable Google Analytics
-      if (window.gtag) {
-        window.gtag('consent', 'update', {
-          analytics_storage: 'granted'
-        });
-      }
-    } else {
-      // Disable Google Analytics
-      if (window.gtag) {
-        window.gtag('consent', 'update', {
-          analytics_storage: 'denied'
-        });
-      }
-    }
-  };
-
-  const handleAcceptAll = () => {
-    const allAccepted: CookiePreferences = {
-      analytics: true,
-      marketing: true,
-    };
-    setPreferences(allAccepted);
-    localStorage.setItem(CONSENT_KEY, 'true');
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(allAccepted));
-    applyConsent(allAccepted);
-    setShowBanner(false);
-    setShowPreferences(false);
-  };
-
-  const handleManagePreferences = () => {
-    setShowPreferences(true);
-  };
-
-  const handleSavePreferences = () => {
-    localStorage.setItem(CONSENT_KEY, 'true');
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
-    applyConsent(preferences);
-    setShowBanner(false);
-    setShowPreferences(false);
-  };
-
-  const handleTogglePreference = (key: keyof CookiePreferences) => {
-    setPreferences(prev => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
-  };
-
-  if (!showBanner) return null;
-
-  return (
-    <>
-      {/* Banner - No backdrop, users can interact with page */}
-      <div className="fixed bottom-0 left-0 right-0 z-[101] p-4 md:p-6">
-        <div className="max-w-6xl mx-auto">
-          {!showPreferences ? (
-            // Main consent banner
-            <div className="glass rounded-2xl p-6 md:p-8 border border-white/60 dark:border-gray-700 shadow-2xl bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl">
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-                {/* Icon */}
-                <div className="shrink-0">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-bit-lavender to-bit-red flex items-center justify-center">
-                    <Cookie className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="flex-grow">
-                  <h3 className="text-xl md:text-2xl font-display font-bold text-bit-dark dark:text-white mb-2">
-                    But first, cookies...
-                  </h3>
-                  <p className="text-bit-dark/70 dark:text-gray-300 text-sm md:text-base leading-relaxed">
-                    We use cookies to improve your experience and analyze website traffic. You can choose which cookies to accept.{' '}
-                    <Link to="/privacy" className="text-bit-lavender hover:text-bit-red underline transition-colors">
-                      Read our Privacy Policy
-                    </Link>
-                  </p>
-                </div>
-
-                {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
-                  <button
-                    onClick={handleManagePreferences}
-                    className="px-6 py-3 rounded-xl border-2 border-bit-lavender text-bit-lavender font-bold hover:bg-bit-lavender/10 dark:hover:bg-bit-lavender/20 transition-all whitespace-nowrap"
-                  >
-                    Manage Preferences
-                  </button>
-                  <button
-                    onClick={handleAcceptAll}
-                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-bit-lavender to-bit-red text-white font-bold hover:shadow-lg transition-all whitespace-nowrap"
-                  >
-                    Accept All
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            // Preferences panel
-            <div className="glass rounded-2xl p-6 md:p-8 border border-white/60 dark:border-gray-700 shadow-2xl bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl max-h-[80vh] overflow-y-auto">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-bit-turquoise to-bit-green flex items-center justify-center">
-                    <Settings className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-display font-bold text-bit-dark dark:text-white">
-                    Cookie Preferences
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setShowPreferences(false)}
-                  className="w-8 h-8 rounded-lg hover:bg-bit-dark/5 dark:hover:bg-gray-700 flex items-center justify-center transition-colors"
-                  aria-label="Close preferences"
-                >
-                  <X className="w-5 h-5 text-bit-dark/60 dark:text-gray-400" />
-                </button>
-              </div>
-
-              <p className="text-bit-dark/70 dark:text-gray-300 text-sm mb-6">
-                Manage your cookie preferences below. You can enable or disable different types of cookies according to your preferences.
-              </p>
-
-              <div className="space-y-4">
-                {/* Essential Cookies - Always On */}
-                <div className="p-4 rounded-xl bg-bit-dark/5 dark:bg-gray-800/50 border border-bit-dark/10 dark:border-gray-700">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-grow">
-                      <h4 className="font-display font-bold text-bit-dark dark:text-white mb-1">
-                        Essential Cookies
-                      </h4>
-                      <p className="text-sm text-bit-dark/60 dark:text-gray-400">
-                        These cookies are necessary for the website to function and cannot be disabled. They enable core functionality such as security, network management, and accessibility.
-                      </p>
-                    </div>
-                    <div className="shrink-0">
-                      <div className="px-3 py-1 rounded-full bg-emerald-600 dark:bg-emerald-600 text-white text-xs font-bold">
-                        Always On
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Analytics Cookies */}
-                <div className="p-4 rounded-xl border border-bit-dark/10 dark:border-gray-700 hover:border-bit-lavender/30 dark:hover:border-bit-lavender/50 transition-colors bg-white/40 dark:bg-gray-800/40">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-grow">
-                      <h4 className="font-display font-bold text-bit-dark dark:text-white mb-1">
-                        Analytics Cookies
-                      </h4>
-                      <p className="text-sm text-bit-dark/60 dark:text-gray-400">
-                        These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. We use Google Analytics to improve user experience.
-                      </p>
-                    </div>
-                    <div className="shrink-0">
-                      <button
-                        onClick={() => handleTogglePreference('analytics')}
-                        className={`relative w-14 h-8 rounded-full transition-colors ${
-                          preferences.analytics ? 'bg-bit-lavender' : 'bg-bit-dark/20 dark:bg-gray-700'
-                        }`}
-                        aria-label="Toggle analytics cookies"
-                      >
-                        <div
-                          className={`absolute top-1 w-6 h-6 bg-white rounded-full shadow-md transition-transform ${
-                            preferences.analytics ? 'translate-x-7' : 'translate-x-1'
-                          }`}
-                        />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Marketing Cookies */}
-                <div className="p-4 rounded-xl border border-bit-dark/10 dark:border-gray-700 hover:border-bit-lavender/30 dark:hover:border-bit-lavender/50 transition-colors bg-white/40 dark:bg-gray-800/40">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-grow">
-                      <h4 className="font-display font-bold text-bit-dark dark:text-white mb-1">
-                        Marketing Cookies
-                      </h4>
-                      <p className="text-sm text-bit-dark/60 dark:text-gray-400">
-                        These cookies track your online activity to help us deliver more relevant advertising and measure the effectiveness of our campaigns. Currently not in use.
-                      </p>
-                    </div>
-                    <div className="shrink-0">
-                      <button
-                        onClick={() => handleTogglePreference('marketing')}
-                        className={`relative w-14 h-8 rounded-full transition-colors ${
-                          preferences.marketing ? 'bg-bit-lavender' : 'bg-bit-dark/20 dark:bg-gray-700'
-                        }`}
-                        aria-label="Toggle marketing cookies"
-                      >
-                        <div
-                          className={`absolute top-1 w-6 h-6 bg-white rounded-full shadow-md transition-transform ${
-                            preferences.marketing ? 'translate-x-7' : 'translate-x-1'
-                          }`}
-                        />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 mt-6 pt-6 border-t border-bit-dark/10 dark:border-gray-700">
-                <button
-                  onClick={() => setShowPreferences(false)}
-                  className="flex-1 px-6 py-3 rounded-xl border-2 border-bit-dark/20 dark:border-gray-600 text-bit-dark/70 dark:text-gray-300 font-bold hover:bg-bit-dark/5 dark:hover:bg-gray-700 transition-all"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSavePreferences}
-                  className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-bit-lavender to-bit-red text-white font-bold hover:shadow-lg transition-all"
-                >
-                  Save Preferences
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </>
-  );
+function hasChosen() {
+  try {
+    return localStorage.getItem(CONSENT_KEY) !== null;
+  } catch {
+    return false;
+  }
 }
 
-// Extend Window interface for TypeScript
-declare global {
-  interface Window {
-    gtag?: (...args: any[]) => void;
-    dataLayer?: any[];
+/** Saved analytics choice, or null if there isn't a readable one. Older entries also hold an unused `marketing` flag. */
+function readAnalyticsChoice(): boolean | null {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(PREFERENCES_KEY) ?? 'null');
+    if (typeof saved !== 'object' || saved === null || !('analytics' in saved)) return null;
+    return saved.analytics === true;
+  } catch {
+    return null;
   }
+}
+
+function saveChoice(analytics: boolean) {
+  try {
+    localStorage.setItem(CONSENT_KEY, 'true');
+    localStorage.setItem(PREFERENCES_KEY, JSON.stringify({ analytics }));
+  } catch {
+    // Storage is blocked: the choice still applies until the page is closed.
+  }
+}
+
+/** index.html denies everything by default; this updates Google Analytics to match the visitor's choice. */
+function applyConsent(analytics: boolean) {
+  window.gtag?.('consent', 'update', { analytics_storage: analytics ? 'granted' : 'denied' });
+}
+
+const buttonClass = 'btn flex-1 min-h-11 px-2 py-2 text-[0.9375rem] whitespace-nowrap';
+
+export function CookieConsent() {
+  const [visible, setVisible] = useState(() => !hasChosen());
+  const [managing, setManaging] = useState(false);
+  const [analytics, setAnalytics] = useState(false);
+  const panelHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  // Re-apply a returning visitor's saved choice.
+  useEffect(() => {
+    const saved = hasChosen() ? readAnalyticsChoice() : null;
+    if (saved !== null) applyConsent(saved);
+  }, []);
+
+  // "Cookie settings" in the footer reopens the panel, so a choice can be changed later.
+  useEffect(() => {
+    const open = () => {
+      setAnalytics(readAnalyticsChoice() ?? false);
+      setManaging(true);
+      setVisible(true);
+    };
+    window.addEventListener(OPEN_COOKIE_SETTINGS, open);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
+  }, []);
+
+  // The button that opened the panel is gone, so move focus into the panel.
+  useEffect(() => {
+    if (managing) panelHeadingRef.current?.focus();
+  }, [managing]);
+
+  const choose = (allowAnalytics: boolean) => {
+    saveChoice(allowAnalytics);
+    applyConsent(allowAnalytics);
+    setVisible(false);
+  };
+
+  if (!visible) return null;
+
+  return (
+    <section
+      aria-label="Cookie consent"
+      className="fixed bottom-3 left-3 right-3 md:bottom-6 md:left-auto md:right-6 md:w-[440px] z-[60] bg-white text-ink-black border-2 border-ink-black"
+    >
+      <div className="max-h-[70dvh] md:max-h-[80vh] overflow-y-auto p-4 md:p-6">
+        {!managing ? (
+          <>
+            <h2 className="type-item">But first, cookies...</h2>
+            <p className="type-small muted mt-2 mb-4">
+              We&apos;d like to use Google Analytics cookies to see how the site is used. They stay off unless you
+              accept.{' '}
+              <Link to="/privacy" className="link">
+                Read our Privacy Policy
+              </Link>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => choose(false)} className={cn(buttonClass, 'btn-solid')}>
+                Reject non-essential
+              </button>
+              <button type="button" onClick={() => choose(true)} className={cn(buttonClass, 'btn-solid')}>
+                Accept all
+              </button>
+            </div>
+            <button type="button" onClick={() => setManaging(true)} className="link type-small mt-2 min-h-11">
+              Manage preferences
+            </button>
+          </>
+        ) : (
+          <>
+            <h2 ref={panelHeadingRef} tabIndex={-1} className="type-item mb-2 outline-none">
+              Cookie preferences
+            </h2>
+            <div className="flex items-start justify-between gap-4 py-3 border-b border-ink-black/15">
+              <div>
+                <h3 className="font-bold text-base">Essential</h3>
+                <p className="type-small muted">Needed for the site to work, such as remembering this choice.</p>
+              </div>
+              <span className="shrink-0 type-small font-bold">Always on</span>
+            </div>
+            <div className="flex items-start justify-between gap-4 py-3 mb-3">
+              <div>
+                <h3 id="cookie-analytics-label" className="font-bold text-base">
+                  Analytics
+                </h3>
+                <p id="cookie-analytics-description" className="type-small muted">
+                  Google Analytics, to help us understand how visitors use the site.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={analytics}
+                aria-labelledby="cookie-analytics-label"
+                aria-describedby="cookie-analytics-description"
+                onClick={() => setAnalytics((on) => !on)}
+                className="flex shrink-0 min-h-11 items-center"
+              >
+                <span
+                  className={cn(
+                    'flex w-14 h-8 p-1 border-2 border-ink-black transition-colors',
+                    analytics ? 'bg-primary' : 'bg-white',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'cut-square w-5 h-5 transition-transform',
+                      analytics ? 'translate-x-6 bg-bit-green' : 'bg-ink-black',
+                    )}
+                  />
+                </span>
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => setManaging(false)} className={cn(buttonClass, 'btn-outline')}>
+                Back
+              </button>
+              <button type="button" onClick={() => choose(analytics)} className={cn(buttonClass, 'btn-solid')}>
+                Save preferences
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
 }

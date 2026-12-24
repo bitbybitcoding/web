@@ -1,284 +1,229 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 40 20% 96%;
-    --foreground: 0 0% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
-    --primary: 262 100% 66%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 262 100% 66%;
-    --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
-    --card: 224 71% 4%;
-    --card-foreground: 213 31% 91%;
-    --popover: 224 71% 4%;
-    --popover-foreground: 213 31% 91%;
-    --primary: 262 100% 66%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-    --ring: 262 100% 66%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
-    @apply border-border;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  html {
-    scroll-behavior: smooth;
-  }
+  
   body {
-    @apply bg-bit-marble dark:bg-gray-950 text-bit-dark dark:text-gray-100 font-body antialiased;
-    overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: #fbf9f5;
+    font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: #1a1a1a;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+
+  ::selection {
+    background-color: #C5FF52;
+    color: #1A1A1A;
   }
 }
 
+/* The design system is described in DESIGN.md. */
 @layer components {
-  /* Glassmorphism Effects */
-  .glass {
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+  /* Type. Playfair Display for titles and quotations, Atkinson Hyperlegible for everything else. */
+  .type-hero,
+  .type-page,
+  .type-section,
+  .type-item,
+  .type-quote {
+    font-family: 'Playfair Display', Georgia, serif;
+    text-wrap: balance;
+  }
+  .type-hero {
+    font-size: clamp(2.5rem, 1.6rem + 3.3vw, 4.375rem);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+  .type-page {
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+    line-height: 1.07;
+    letter-spacing: -0.018em;
+    font-weight: 600;
+  }
+  .type-section {
+    font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+    line-height: 1.14;
+    letter-spacing: -0.012em;
+    font-weight: 600;
+  }
+  .type-item {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .type-quote {
+    font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+    line-height: 1.34;
+    font-weight: 500;
+  }
+  .type-lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+    line-height: 1.5;
+  }
+  .type-body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .type-small {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .muted {
+    color: #4a4455;
+  }
+  .on-dark .muted {
+    color: rgb(255 255 255 / 0.88);
   }
 
-  .dark .glass {
-    background: rgba(17, 24, 39, 0.4);
-    border: 1px solid rgba(75, 85, 99, 0.3);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  /* Edges cut by hand: a few pixels off true, never decorative tilt. */
+  .cut-a {
+    clip-path: polygon(0 5px, calc(100% - 7px) 0, 100% calc(100% - 4px), 6px 100%);
   }
-  
-  .glass-card {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    transition: all 0.3s ease;
+  .cut-b {
+    clip-path: polygon(6px 0, 100% 6px, calc(100% - 5px) 100%, 0 calc(100% - 6px));
   }
-
-  .dark .glass-card {
-    background: rgba(31, 41, 55, 0.6);
-    border: 1px solid rgba(75, 85, 99, 0.5);
+  .cut-c {
+    clip-path: polygon(3px 3px, 100% 0, calc(100% - 6px) calc(100% - 5px), 0 100%);
   }
-  
-  .glass-card:hover {
-    background: rgba(255, 255, 255, 0.85);
-    border-color: #8C52FF;
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -10px rgba(140, 82, 255, 0.2);
+  .cut-square {
+    display: inline-block;
+    flex-shrink: 0;
+    clip-path: polygon(0 6%, 95% 0, 100% 94%, 7% 100%);
   }
 
-  .dark .glass-card:hover {
-    background: rgba(31, 41, 55, 0.85);
-    border-color: #8C52FF;
-    box-shadow: 0 20px 40px -10px rgba(140, 82, 255, 0.4);
-  }
-  
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
-  }
-
-  .dark .glass-panel {
-    background: rgba(31, 41, 55, 0.7);
-    border: 1px solid rgba(75, 85, 99, 0.4);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  }
-  
-  .glass-panel-light {
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-  }
-
-  .dark .glass-panel-light {
-    background: rgba(31, 41, 55, 0.5);
-    border: 1px solid rgba(75, 85, 99, 0.3);
-  }
-
-  /* Gradient Orbs */
-  .gradient-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    z-index: -1;
-    opacity: 0.8;
-    mix-blend-mode: multiply;
-  }
-
-  .dark .gradient-orb {
-    mix-blend-mode: screen;
-    opacity: 0.3;
-  }
-  
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    z-index: 0;
-  }
-
-  /* Text Effects */
-  .text-glow {
-    text-shadow: 0 0 30px rgba(140, 82, 255, 0.4);
-  }
-  
-  .gradient-text {
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #F6F4F0;
-  }
-  .dark ::-webkit-scrollbar-track {
-    background: #1f2937;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #8C52FF;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #6a3cbd;
-  }
-}
-
-@layer utilities {
-  .animate-gradient {
-    background-size: 200% auto;
-    animation: gradient 4s ease-in-out infinite;
-  }
-
-  .partners-marquee {
-    display: flex;
-    gap: 1.5rem;
-    width: max-content;
-    animation: partners-marquee 36s linear infinite;
-    will-change: transform;
-  }
-
-  .gallery-masonry {
-    column-count: 1;
-    column-gap: 1.25rem;
-  }
-
-  .gallery-card {
-    border-radius: 28px;
-    overflow: hidden;
+  /* Buttons. The shape sits on ::before so the focus ring isn't clipped. */
+  .btn {
     position: relative;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: 0 8px 24px -20px rgba(0, 0, 0, 0.3);
-    transform: translateZ(0);
-    will-change: transform;
-    backface-visibility: hidden;
-    break-inside: avoid;
-    -webkit-column-break-inside: avoid;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-align: center;
   }
-
-  .gallery-card img {
-    backface-visibility: hidden;
-    transform: translateZ(0);
-  }
-
-  .gallery-card::after {
+  .btn::before {
     content: '';
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    border-radius: 28px;
-    background: linear-gradient(135deg, rgba(140, 82, 255, 0.2), rgba(255, 82, 110, 0.2), rgba(82, 255, 226, 0.2));
-    opacity: 0;
-    transition: opacity 0.25s ease;
+    z-index: -1;
+    clip-path: polygon(0 3px, calc(100% - 4px) 0, 100% calc(100% - 2px), 4px 100%);
+    transition: clip-path 0.18s ease, background-color 0.18s ease;
+  }
+  .btn:hover::before {
+    clip-path: polygon(3px 0, 100% 3px, calc(100% - 4px) 100%, 0 calc(100% - 3px));
+  }
+  .btn-solid {
+    color: #fff;
+  }
+  .btn-solid::before {
+    background: #6f2de1;
+  }
+  .btn-solid:hover::before {
+    background: #1a1a1a;
+  }
+  .btn-lime {
+    color: #1a1a1a;
+  }
+  .btn-lime::before {
+    background: #c5ff52;
+  }
+  .btn-lime:hover::before {
+    background: #fff;
+  }
+  .btn-outline {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .btn-outline:hover {
+    color: #1a1a1a;
+    box-shadow: none;
+  }
+  .btn-outline:hover::before {
+    background: #c5ff52;
   }
 
-  .gallery-card:hover {
-    transform: translate3d(0, -4px, 0);
-    box-shadow: 0 20px 35px -18px rgba(140, 82, 255, 0.45);
+  /* Text links: a highlighter stroke that fills the line on hover. */
+  .link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: #884efb;
+    transition: background-size 0.2s ease;
+    background: linear-gradient(#c5ff52, #c5ff52) 0 100% / 100% 0 no-repeat;
+  }
+  .link:hover {
+    background-size: 100% 100%;
+    color: #1a1a1a;
+  }
+  .on-dark .link {
+    text-decoration-color: #c5ff52;
+  }
+  /* The page you are on, in the navigation */
+  .here {
+    background: linear-gradient(#c5ff52, #c5ff52) 0 92% / 100% 0.42em no-repeat;
   }
 
-  .gallery-card:hover::after {
-    opacity: 1;
+  .prose-styles h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-top: 2.75rem;
+    margin-bottom: 0.875rem;
+    line-height: 1.25;
   }
-
-  @media (min-width: 768px) {
-    .gallery-masonry {
-      column-count: 2;
-    }
+  .prose-styles p {
+    color: #35303d;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
   }
-
-  @media (min-width: 1024px) {
-    .gallery-masonry {
-      column-count: 3;
-    }
+  .prose-styles strong {
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+  .prose-styles code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 }
 
-@keyframes partners-marquee {
+:focus-visible {
+  outline: 3px solid #6f2de1;
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: #c5ff52;
+}
+
+/* The one unprompted animation on the site: squares landing in the home page picture. */
+@keyframes bit-drop {
   from {
-    transform: translate3d(0, 0, 0);
+    opacity: 0;
+    transform: translateY(-26px);
   }
-  to {
-    transform: translate3d(-50%, 0, 0);
+}
+.bit-drop {
+  animation: bit-drop 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
