@@ -1,10 +1,16 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const BASE_URL = 'https://raw.githubusercontent.com/bitbybitcoding/web/main/.github/assets/';
-const OUTPUT_DIR = path.resolve('public/assets');
+// Converts source images in .github/assets to the webp files served from public/assets.
+//   pnpm run images                                  convert everything listed below
+//   pnpm run images "HWAH.png" jace_profile.jpeg     convert only these (any file in .github/assets)
 
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SOURCE_DIR = path.join(ROOT, '.github/assets');
+const OUTPUT_DIR = path.join(ROOT, 'public/assets');
+
+// maaya_profile.jpg is left out because its webp was cropped by hand.
 const JPEG_FILES = [
   'MCCY.jpeg',
   'ashton_profile.jpeg',
@@ -88,14 +94,6 @@ function formatBytes(bytes) {
   return `${(bytes / 1024).toFixed(1)} KB`;
 }
 
-async function downloadFile(fileName) {
-  const response = await fetch(`${BASE_URL}${encodeURIComponent(fileName)}`);
-  if (!response.ok) {
-    throw new Error(`Failed to download ${fileName}: ${response.status} ${response.statusText}`);
-  }
-  return Buffer.from(await response.arrayBuffer());
-}
-
 // Source files whose names have spaces or odd casing get a clean output name.
 const OUTPUT_NAMES = {
   'Jerry_profile.jpeg': 'jerry_profile.webp',
@@ -108,6 +106,7 @@ const OUTPUT_NAMES = {
 // Source files that are far larger than they are ever displayed get downscaled (max width in px).
 const MAX_WIDTHS = {
   'HWAH.png': 800,
+  'logo.png': 500,
 };
 
 // Crops as fractions of the source image (left, top, width, height), applied before resizing.
@@ -131,13 +130,19 @@ function toWebpName(fileName) {
   return OUTPUT_NAMES[fileName] ?? `${fileName.replace(/\.[^.]+$/, '')}.webp`;
 }
 
+// webp sources are copied as they are; photos compress harder than logos and graphics.
+function qualityFor(fileName) {
+  if (/\.webp$/i.test(fileName)) return undefined;
+  return /\.jpe?g$/i.test(fileName) ? 82 : 90;
+}
+
 function formatSavings(originalSize, outputSize) {
   const savings = ((1 - outputSize / originalSize) * 100).toFixed(1);
   return `${savings}%`;
 }
 
 async function processFile(fileName, quality) {
-  const originalBuffer = await downloadFile(fileName);
+  const originalBuffer = await readFile(path.join(SOURCE_DIR, fileName));
   const outputName = toWebpName(fileName);
   const outputPath = path.join(OUTPUT_DIR, outputName);
 
@@ -162,21 +167,13 @@ async function processFile(fileName, quality) {
 async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true });
 
-  // Optional: pass source file names as arguments to convert only those,
-  // e.g. `node scripts/convert-images.mjs "HWAH.png" jace_profile.jpeg`.
-  const only = new Set(process.argv.slice(2));
-  const selected = (files) => (only.size ? files.filter((f) => only.has(f)) : files);
+  const requested = process.argv.slice(2).filter((arg) => arg !== '--');
+  const files = requested.length
+    ? requested.map((name) => path.basename(name))
+    : [...JPEG_FILES, ...PNG_FILES, ...OTHER_FILES, ...WEBP_FILES];
 
-  for (const fileName of selected(JPEG_FILES)) {
-    await processFile(fileName, 82);
-  }
-
-  for (const fileName of selected([...PNG_FILES, ...OTHER_FILES])) {
-    await processFile(fileName, 90);
-  }
-
-  for (const fileName of selected(WEBP_FILES)) {
-    await processFile(fileName);
+  for (const fileName of files) {
+    await processFile(fileName, qualityFor(fileName));
   }
 
   console.log('Done.');

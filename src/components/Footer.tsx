@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Code2, Instagram, Github, Linkedin, Twitter } from 'lucide-react';
+import { Instagram, Github, Linkedin } from 'lucide-react';
 
 const footerLinks = [
   {
@@ -13,6 +13,7 @@ const footerLinks = [
   {
     title: 'Community',
     links: [
+      { label: 'About', path: '/about' },
       { label: 'Team', path: '/team' },
       { label: 'Partners', path: '/partners' },
       { label: 'Blog', path: '/blog' },
@@ -47,7 +48,7 @@ export function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 font-display text-headline-md font-bold text-ink-black">
-              <Code2 className="w-5 h-5 text-primary" />
+              <img src="/assets/logo.webp" alt="" width={40} height={40} className="w-10 h-10 -my-1 -ml-1.5" />
               Bit by Bit Coding
             </Link>
             <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">
@@ -56,6 +57,7 @@ export function Footer() {
             <div className="flex gap-3 mt-2">
               <a
                 href="https://instagram.com/bbbcoding"
+                aria-label="Bit by Bit Coding on Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
@@ -64,6 +66,7 @@ export function Footer() {
               </a>
               <a
                 href="https://github.com/bitbybitcoding"
+                aria-label="Bit by Bit Coding on GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
@@ -72,19 +75,12 @@ export function Footer() {
               </a>
               <a
                 href="https://linkedin.com/company/bbbcoding"
+                aria-label="Bit by Bit Coding on LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5 md:w-4 md:h-4" />
-              </a>
-              <a
-                href="https://x.com/bbbcoding"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 md:w-10 md:h-10 wiggly-border hard-shadow-sm flex items-center justify-center text-ink-black hover:text-primary hover-wiggle transition-colors"
-              >
-                <Twitter className="w-3.5 h-3.5 md:w-4 md:h-4" />
               </a>
             </div>
           </div>

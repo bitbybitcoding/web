@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Code2, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -15,19 +15,17 @@ const navLinks = [
 ];
 
 export function Navigation() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  // Remember which history entry the menu was opened on, so any navigation closes it.
+  const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null);
+  const mobileOpen = menuOpenedAt === location.key;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
 
   return (
     <nav
@@ -38,7 +36,7 @@ export function Navigation() {
       <div className="flex justify-between items-center px-4 sm:px-6 py-4 max-w-container mx-auto">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap font-display text-[18px] sm:text-headline-md font-bold text-ink-black hover-wiggle">
-          <Code2 className="w-6 h-6 text-primary" />
+          <img src="/assets/logo.webp" alt="" width={40} height={40} className="w-10 h-10 -my-2 -ml-1.5" />
           <span className="hidden sm:inline lg:hidden xl:inline">Bit by Bit Coding</span>
           <span className="sm:hidden lg:inline xl:hidden">BbB Coding</span>
         </Link>
@@ -71,10 +69,12 @@ export function Navigation() {
 
           {/* Mobile menu button */}
           <button
+            type="button"
             className="lg:hidden text-ink-black hover:text-primary transition-colors p-1"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={() => setMenuOpenedAt(mobileOpen ? null : location.key)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -83,7 +83,7 @@ export function Navigation() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm">
+        <div id="mobile-menu" className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm">
           <div className="flex flex-col px-4 sm:px-6 py-4 gap-1">
             {navLinks.map((link) => (
               <Link

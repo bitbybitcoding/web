@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { CookieConsent } from './components/CookieConsent';
+import { RouteMeta } from './components/RouteMeta';
 import { ScrollToTop } from './components/ScrollToTop';
 
 const HomePage = lazy(() => import('./pages/HomePage').then(m => ({ default: m.HomePage })));
@@ -38,9 +39,16 @@ function PageLoader() {
   );
 }
 
+// "About" used to be a section of the home page, so old links point to /#about.
+function HomeRoute() {
+  const { hash } = useLocation();
+  return hash === '#about' ? <Navigate to="/about" replace /> : <HomePage />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteMeta />
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-surface text-on-surface">
         <AnnouncementBar />
@@ -48,7 +56,7 @@ export default function App() {
         <main className="flex-grow">
           <Suspense fallback={<PageLoader />}>
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<HomeRoute />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/pathways" element={<PathwaysPage />} />
               <Route path="/apply" element={<ApplicationPage />} />

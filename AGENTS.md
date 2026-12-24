@@ -1,4 +1,4 @@
-# AGENTS.md — Bit by Bit Coding Website Redesign
+# AGENTS.md — Bit by Bit Coding Website
 
 This file provides guidelines for AI coding agents (e.g. OpenAI Codex, GitHub Copilot, Claude Code)
 working inside this repository. Read it fully before making any changes.
@@ -7,44 +7,44 @@ working inside this repository. Read it fully before making any changes.
 
 ## 1. Project Overview
 
-This is the **Bit by Bit Coding (bbbcoding.org)** website redesign — a playful, hand-crafted,
+This is the **Bit by Bit Coding** website (https://www.bbbcoding.org) — a playful, hand-crafted,
 hand-drawn style website for a non-profit coding education organisation in Singapore.
 
 **Stack:** React 19 + TypeScript + Vite + Tailwind CSS v3 + React Router v7  
-**Deployment:** Vercel (configured via `vercel.json`)  
-**Node version:** v22 (use `nvm` if available)  
-**Package manager:** npm (lockfile is `package-lock.json`)
+**Deployment:** Vercel builds from source (configured via `vercel.json`); GitHub Pages is a legacy host that only redirects  
+**Node version:** v22 or newer (pnpm 11 does not run on Node 20)  
+**Package manager:** pnpm, version pinned by `packageManager` in `package.json` (lockfile is `pnpm-lock.yaml`)
 
 ---
 
 ## 2. Dev Workflow
 
-### Always use the dev server — never the production build during agent sessions
-
 ```bash
-npm install          # install dependencies
-npm run dev          # start Vite dev server with HMR on http://localhost:5173
-npm run lint         # run ESLint checks (fix before committing)
-npm run build        # PRODUCTION ONLY — do not run during interactive agent sessions
-npm run preview      # preview the production build locally
+corepack enable          # makes the pinned pnpm version available
+pnpm install             # install dependencies
+pnpm run dev             # dev server with HMR on http://localhost:5173
+pnpm run lint            # ESLint
+pnpm run typecheck       # TypeScript
+pnpm run check:routes    # routes, page titles, blog posts and sitemap.xml agree
+pnpm run build           # typecheck + production build into dist/ (gitignored)
+pnpm run preview         # serve dist/ locally
+pnpm run images          # convert .github/assets into public/assets/*.webp (accepts file names)
 ```
 
-> ⚠️ **Do NOT run `npm run build`** during agent-assisted iteration.
-> It outputs to `dist/` and does not affect the dev server, but it can cause confusion
-> and is slow. Run it only to verify a final production build.
+Use the dev server while iterating. Before you finish, run `pnpm run lint`, `pnpm run check:routes`
+and `pnpm run build`: CI (`.github/workflows/ci.yml`) runs the same checks on every pull request.
 
-### After installing a new dependency
+### Adding a dependency
 
-1. Run `npm install <package>` — do **not** use `pnpm` or `yarn` (this repo uses npm).
-2. Verify `package-lock.json` is updated.
-3. Restart the dev server so Vite picks up the new module.
+Run `pnpm add <package>` (`-D` for dev dependencies) and commit `pnpm-lock.yaml` with it. Do **not** use
+`npm` or `yarn`: CI and Vercel install from the pnpm lockfile.
 
 ---
 
 ## 3. Repository Structure
 
 ```
-bbb-redesign/
+web/
 ├── index.html                  # Vite HTML entry point
 ├── vite.config.ts              # Vite config (@vitejs/plugin-react)
 ├── tailwind.config.js          # Design tokens (colors, fonts, shadows, etc.)
@@ -53,7 +53,9 @@ bbb-redesign/
 ├── tsconfig.app.json           # TypeScript app config
 ├── vercel.json                 # Vercel SPA rewrite rules
 ├── package.json
-├── REDESIGN_CONTEXT.md         # ← READ THIS for full product/design context
+├── .github/assets/             # Original images (sources for public/assets)
+├── public/                     # Static files: images, sitemap.xml, robots.txt, og-image.png
+├── scripts/                    # convert-images.mjs, check-routes.mjs
 └── src/
     ├── main.tsx                # React root mount
     ├── App.tsx                 # Router + layout shell (Navigation, Footer, etc.)
@@ -64,7 +66,11 @@ bbb-redesign/
     │   ├── Footer.tsx          # Site-wide footer
     │   ├── AnnouncementBar.tsx # Dismissible top banner for course sign-ups
     │   ├── CookieConsent.tsx   # Cookie consent banner
-    │   └── ScrollToTop.tsx     # Scroll-to-top on route change
+    │   ├── RouteMeta.tsx       # Per-route title, canonical URL and noindex
+    │   ├── TallyForm.tsx       # Embedded Tally form
+    │   ├── CountUp.tsx         # Animated number
+    │   ├── Lightbox.tsx        # Full-screen photo viewer
+    │   └── ScrollToTop.tsx     # Scroll-to-top (or to #hash) on route change
     ├── pages/                  # One file per route (lazy-loaded in App.tsx)
     │   ├── HomePage.tsx        # / — hero, stats, testimonials, pathways, partners
     │   ├── AboutPage.tsx       # /about
@@ -81,9 +87,14 @@ bbb-redesign/
     │   ├── PressPage.tsx       # /press — media kit
     │   └── NotFoundPage.tsx    # * (404)
     ├── data/
+    │   ├── currentTerm.ts      # Current and next term, registration status, Tally form IDs
+    │   ├── team.ts             # Leadership, tutors and advisors
+    │   ├── impactStats.ts      # Impact numbers
+    │   ├── stories.ts          # Student and community stories
     │   └── partners.ts         # Partner logos and metadata
     ├── hooks/                  # Custom React hooks
     └── lib/
+        ├── routeMeta.ts        # Page titles by path
         └── utils.ts            # `cn()` utility (clsx + tailwind-merge)
 ```
 
@@ -150,7 +161,7 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 ### TypeScript
 
 - **All new files must be `.tsx` (components) or `.ts` (utilities/data)**.
-- Enable strict mode is active (`tsconfig.app.json`). Avoid `any` — use proper types.
+- Strict mode is active (`tsconfig.app.json`). Avoid `any` — use proper types.
 - Export components as **named exports**: `export function MyComponent()` — not default exports
   (except `App.tsx` which uses default for Vite compatibility).
 
@@ -161,6 +172,9 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 - Each new page component must also be:
   1. Imported (lazy) in `App.tsx`
   2. Added as a `<Route>` inside the `<Routes>` block
+  3. Given a title in `src/lib/routeMeta.ts` (pages without one are marked `noindex`)
+  4. Added to `public/sitemap.xml`
+- New blog posts need steps 3 and 4 too. `pnpm run check:routes` catches anything missed.
 - Use the `cn()` utility from `src/lib/utils.ts` for conditional class merging.
 
 ### Icons
@@ -178,15 +192,18 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 
 ### External Forms
 
-- Student applications embed the Tally form: `https://tally.so/r/pbQgXP` (Term 3; was `rjLWOv`)
+- Student applications embed the Tally form of the next term: Term 4 is `YjOE8B` (https://tally.so/r/YjOE8B).
+  The ID lives in `src/data/currentTerm.ts` (`nextTerm.registrationFormId`); never hardcode it in a page.
+- When registration isn't open, the Apply page embeds the newsletter form (`newsletterFormId`, `EkPpQr`).
+- The Contact page embeds `Y5Z2r5`.
 - Tutor applications link to: `https://tally.so/r/rjl8lv`
-- Embed as an `<iframe>` with appropriate `width`, `height`, and `title` attributes.
+- Embed forms with `src/components/TallyForm.tsx`.
 
 ### Links & Routing
 
 - Use `<Link>` from `react-router-dom` for all **internal** navigation.
 - Use a plain `<a href>` with `target="_blank" rel="noopener noreferrer"` for **external** links.
-- The canonical domain is `bbbcoding.org` — do not hardcode `vercel.app` URLs.
+- The canonical domain is `https://www.bbbcoding.org` (the apex redirects to it) — do not hardcode `vercel.app` URLs.
 
 ---
 
@@ -196,12 +213,11 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 - When adding large or repeated datasets, create a new `.ts` file in `src/data/` rather than
   inlining arrays directly inside page components.
 - Do **not** create a backend or API layer — this is a fully static site.
-- **Current term:** `src/data/currentTerm.ts` is the single source of truth for the current term
-  (name, start date, course, registration status `open` / `full` / `closed`, Tally form IDs) and the
-  next term. It drives the announcement bar, the Apply page and the Impact page timeline.
-  Update it — not the individual pages — when a term opens, fills up or a new one is announced.
-- Real content is documented in `REDESIGN_CONTEXT.md` (impact stats, team roster,
-  testimonials, learning tracks, partner list, social links).
+- **Terms:** `src/data/currentTerm.ts` is the single source of truth. `currentTerm` is the term now
+  running; `nextTerm` is the one people can sign up for (or `null`), with a `registration` status of
+  `open`, `upcoming`, `full` or `closed`. Update it, not the individual pages, when a term opens,
+  fills up or is announced.
+- **Team:** `src/data/team.ts`.
 
 ---
 
@@ -222,59 +238,32 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 
 ---
 
-## 8. What Pages Exist vs. What's Pending
+## 8. Privacy and Analytics
 
-| Page            | Route        | File                     | Status         |
-| --------------- | ------------ | ------------------------ | -------------- |
-| Home            | `/`          | `HomePage.tsx`           | ✅ Built        |
-| About           | `/about`     | `AboutPage.tsx`          | ✅ Built        |
-| Pathways        | `/pathways`  | `PathwaysPage.tsx`       | ✅ Built        |
-| Apply           | `/apply`     | `ApplicationPage.tsx`    | ✅ Built        |
-| Team            | `/team`      | `TeamPage.tsx`           | ✅ Built        |
-| Impact          | `/impact`    | `ImpactPage.tsx`         | ✅ Built        |
-| Blog            | `/blog`      | `BlogPage.tsx`           | ✅ Built        |
-| Blog Post       | `/blog/:slug`| `BlogPostPage.tsx`       | ✅ Built        |
-| Gallery         | `/gallery`   | `GalleryPage.tsx`        | ✅ Built        |
-| FAQ             | `/faq`       | `FAQPage.tsx`            | ✅ Built        |
-| Contact         | `/contact`   | `ContactPage.tsx`        | ✅ Built        |
-| Partners        | `/partners`  | `PartnersPage.tsx`       | ✅ Built        |
-| Tutor           | `/tutor`     | `TutorPage.tsx`          | ✅ Built        |
-| Press           | `/press`     | `PressPage.tsx`          | ✅ Built        |
-| 404             | `*`          | `NotFoundPage.tsx`       | ✅ Built        |
-| Privacy         | `/privacy`   | `PrivacyPage.tsx`        | ✅ Built        |
-| Terms           | `/terms`     | `TermsPage.tsx`          | ✅ Built        |
-| Consent         | `/consent`   | `ConsentPage.tsx`        | ✅ Built        |
-| Child Policy    | `/child-policy` | `ChildPolicyPage.tsx` | ✅ Built        |
-| Conduct         | `/conduct`   | `ConductPage.tsx`        | ✅ Built        |
+- Google Analytics runs in Consent Mode. In `index.html` the `consent default` (denied) call must stay
+  before `config`. `CookieConsent.tsx` grants `analytics_storage` only after the visitor accepts.
+- Keep the storage keys `bbb_cookie_consent` and `bbb_cookie_preferences`, or everyone is asked again.
+- Vercel Analytics and Speed Insights are mounted in `main.tsx`.
+
+### Legal pages
 
 Legal pages (Privacy, Terms, Conduct, Consent, Child Policy) were ported word for word from the prod
 site and are linked only from the footer's bottom bar. Do not edit their wording without sign-off.
 
 ---
 
-## 9. Useful Commands Reference
+## 9. What NOT to Do
 
-| Command              | Purpose                                                    |
-| -------------------- | ---------------------------------------------------------- |
-| `npm run dev`        | Start Vite dev server with HMR on `http://localhost:5173`  |
-| `npm run lint`       | Run ESLint — fix all warnings/errors before committing     |
-| `npm run build`      | **Production build** — do not run during agent sessions    |
-| `npm run preview`    | Serve the production `dist/` build locally for inspection  |
-
----
-
-## 10. What NOT to Do
-
-- ❌ Do not run `npm run build` during interactive agent sessions.
-- ❌ Do not use `pnpm` or `yarn` — this project uses `npm`.
+- ❌ Do not use `npm` or `yarn` — this project uses `pnpm`.
 - ❌ Do not use Google Material Symbols or any icon library other than `lucide-react`.
 - ❌ Do not add inline `style={{}}` props when Tailwind classes will suffice.
 - ❌ Do not hardcode colours as hex values in JSX — always use Tailwind tokens.
 - ❌ Do not create API routes or server-side logic — this is a static SPA.
 - ❌ Do not rename or restructure existing files without updating all imports.
-- ❌ Do not remove `ScrollToTop`, `CookieConsent`, or `AnnouncementBar` from `App.tsx`.
-- ❌ Do not change the canonical domain from `bbbcoding.org` to any Vercel preview URL.
+- ❌ Do not remove `RouteMeta`, `ScrollToTop`, `CookieConsent`, or `AnnouncementBar` from `App.tsx`.
+- ❌ Do not put a canonical or `og:url` tag in `index.html` — every route shares that file.
+- ❌ Do not change the canonical domain from `www.bbbcoding.org` to any Vercel preview URL.
 
 ---
 
-_Last updated: July 2026. Maintained by Hongpeng Wei (President, Bit by Bit Coding)._
+_Last updated: December 2026. Maintained by Hongpeng Wei (President, Bit by Bit Coding)._

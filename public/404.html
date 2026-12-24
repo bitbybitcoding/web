@@ -3,23 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/bitbybitcoding/web/main/.github/assets/logo.png" />
+    <meta name="robots" content="noindex" />
     <title>Bit by Bit Coding</title>
     <script>
       (function () {
-        // If someone lands on a hash-based legacy URL (e.g. /#/partners),
-        // strip the hash and redirect to the clean path (/partners).
-        var hash = window.location.hash;
-        if (hash.startsWith('#/')) {
-          var cleanPath = hash.slice(1); // e.g. "/partners"
-          window.location.replace(cleanPath);
-        } else {
-          // Not a legacy hash route — redirect to home and let
-          // React Router's <Route path="*"> show the 404 page.
-          window.location.replace('/');
-        }
+        // Only GitHub Pages (a legacy host) serves this file: Vercel rewrites every path to index.html.
+        // Send visitors to the same page on the main domain. Project pages live under /web, so drop that.
+        var loc = window.location;
+        var path = loc.hash.startsWith('#/')
+          ? loc.hash.replace(/^#\/+/, '/')
+          : loc.pathname.replace(/^\/web(?=\/|$)/, '').replace(/^\/404\.html$/, '/') + loc.search + loc.hash;
+        loc.replace('https://www.bbbcoding.org' + path);
       })();
     </script>
   </head>
-  <body></body>
+  <body>
+    <p>This page has moved to <a href="https://www.bbbcoding.org/">www.bbbcoding.org</a>.</p>
+  </body>
 </html>
