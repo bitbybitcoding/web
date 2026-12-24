@@ -18,6 +18,7 @@ interface LightboxProps {
 
 export function Lightbox({ images, index, label, onIndexChange, onClose }: LightboxProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const image = images[index];
   const count = images.length;
@@ -31,6 +32,19 @@ export function Lightbox({ images, index, label, onIndexChange, onClose }: Light
       if (e.key === 'Escape') onClose();
       else if (e.key === 'ArrowLeft') prev();
       else if (e.key === 'ArrowRight') next();
+      else if (e.key === 'Tab') {
+        // Keep focus inside the dialog
+        const buttons = dialogRef.current?.querySelectorAll('button');
+        if (!buttons?.length) return;
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        const active = document.activeElement;
+        const outside = !dialogRef.current?.contains(active);
+        if (e.shiftKey ? active === first || outside : active === last || outside) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -60,6 +74,7 @@ export function Lightbox({ images, index, label, onIndexChange, onClose }: Light
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${count}${label ? ` from ${label}` : ''}`}

@@ -216,7 +216,7 @@ const blogPosts: Record<string, BlogPost> = {
           </div>
           <div className="flex items-center justify-between">
             <span className="font-label font-bold text-ink-black text-[14px] md:text-[15px]">More likely to pursue coding</span>
-            <span className="font-display text-bit-green text-[18px] md:text-[20px] font-bold bg-ink-black/5 px-3 py-1 wiggly-border-thin">100%</span>
+            <span className="font-display text-ink-black text-[18px] md:text-[20px] font-bold bg-bit-green px-3 py-1 wiggly-border-thin">100%</span>
           </div>
         </div>
         <p>

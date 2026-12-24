@@ -36,7 +36,7 @@ export function TermsPage() {
             <p className="text-lg md:text-xl text-ink-black/70 max-w-3xl mx-auto leading-relaxed">
               These Terms govern participation in all Bit by Bit Coding programmes, workshops, events, and activities.
             </p>
-            <p className="text-sm text-ink-black/50 mt-4">
+            <p className="text-sm text-on-surface-variant mt-4">
               Effective: March 2026 &nbsp;&bull;&nbsp; Applies to: Students, Parents/Guardians, and Participants
             </p>
           </div>
@@ -67,7 +67,7 @@ export function TermsPage() {
             </p>
             <p className="text-ink-black/80 text-sm leading-relaxed">
               BbB is a community ground-up recognised under the <strong>BAGUS Together</strong> initiative, supported by <strong>NVPC</strong>, <strong>Temasek Foundation</strong>, and <strong>Tote Board</strong>. These Terms should be read alongside BbB&apos;s{' '}
-              <a href="/privacy" className="text-primary hover:text-tertiary transition-colors">Privacy Policy</a> and Code of Conduct.
+              <a href="/privacy" className="underline text-primary hover:text-tertiary transition-colors">Privacy Policy</a> and Code of Conduct.
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export function TermsPage() {
             <Card id="terms-2">
               <SH num="2" icon={BookOpen} gradient="from-secondary to-cyan-400" title="Programme Conduct" />
               <SubSH title="2.1 Code of Conduct" />
-              <p className="text-ink-black/80 leading-relaxed mb-4">All participants are required to comply with BbB&apos;s <a href="/conduct" className="text-primary hover:text-tertiary transition-colors">Code of Conduct</a> at all times during Programme activities, including online sessions and any associated communications.</p>
+              <p className="text-ink-black/80 leading-relaxed mb-4">All participants are required to comply with BbB&apos;s <a href="/conduct" className="underline text-primary hover:text-tertiary transition-colors">Code of Conduct</a> at all times during Programme activities, including online sessions and any associated communications.</p>
               <SubSH title="2.2 Disciplinary Action" />
               <p className="text-ink-black/80 leading-relaxed mb-4">BbB reserves the right to take disciplinary action, including suspension or permanent removal from the Programme, in response to breaches of the Code of Conduct. BbB&apos;s decisions on disciplinary matters are final, subject to the appeals process described therein.</p>
               <SubSH title="2.3 Removal from Programme" />
@@ -135,7 +135,7 @@ export function TermsPage() {
 
             <Card id="terms-7">
               <SH num="7" icon={Database} gradient="from-primary to-tertiary" title="Personal Data Protection" />
-              <p className="text-ink-black/80 leading-relaxed">BbB collects, uses, and stores personal data in accordance with Singapore&apos;s <strong>Personal Data Protection Act 2012 (PDPA)</strong> and BbB&apos;s{' '}<a href="/privacy" className="text-primary hover:text-tertiary transition-colors">Privacy Policy</a>. We will not sell personal data. Parents and guardians may request access to, correction of, or deletion of personal data by contacting <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.</p>
+              <p className="text-ink-black/80 leading-relaxed">BbB collects, uses, and stores personal data in accordance with Singapore&apos;s <strong>Personal Data Protection Act 2012 (PDPA)</strong> and BbB&apos;s{' '}<a href="/privacy" className="underline text-primary hover:text-tertiary transition-colors">Privacy Policy</a>. We will not sell personal data. Parents and guardians may request access to, correction of, or deletion of personal data by contacting <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.</p>
             </Card>
 
             <Card id="terms-8">
@@ -153,7 +153,7 @@ export function TermsPage() {
 
             <Card id="terms-10">
               <SH num="10" icon={Heart} gradient="from-bit-green to-emerald-400" title="Child Protection" />
-              <p className="text-ink-black/80 leading-relaxed">BbB is deeply committed to the safety and wellbeing of all participants. All tutors and administrators are required to comply with BbB&apos;s{' '}<a href="/child-policy" className="text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>. Any concerns regarding the safety or wellbeing of a participant should be reported immediately to{' '}<a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.</p>
+              <p className="text-ink-black/80 leading-relaxed">BbB is deeply committed to the safety and wellbeing of all participants. All tutors and administrators are required to comply with BbB&apos;s{' '}<a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>. Any concerns regarding the safety or wellbeing of a participant should be reported immediately to{' '}<a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.</p>
             </Card>
 
             <Card id="terms-11">
@@ -170,12 +170,12 @@ export function TermsPage() {
               <SH num="13" icon={FileText} gradient="from-tertiary to-pink-400" title="Contact" />
               <p className="text-ink-black/80 leading-relaxed mb-3"><strong>Bit by Bit Coding</strong></p>
               <ul className="space-y-1 text-sm text-ink-black/70">
-                <li>Email: <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a></li>
-                <li>Instagram: <a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-tertiary transition-colors">@bbbcoding</a></li>
-                <li>Website: <a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a></li>
+                <li>Email: <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a></li>
+                <li>Instagram: <a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">@bbbcoding</a></li>
+                <li>Website: <a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a></li>
               </ul>
               <div className="mt-6 pt-5 border-t border-ink-black/10">
-                <p className="text-xs text-ink-black/50">Last updated: March 2026. These Terms and Conditions are not a substitute for legal advice.</p>
+                <p className="text-xs text-on-surface-variant">Last updated: March 2026. These Terms and Conditions are not a substitute for legal advice.</p>
               </div>
             </Card>
 
@@ -183,7 +183,7 @@ export function TermsPage() {
         </div>
       </div>
 
-      <footer className="w-full py-6 text-center text-ink-black/50 text-sm relative z-10">
+      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
         <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
       </footer>
     </div>

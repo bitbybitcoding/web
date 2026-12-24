@@ -62,6 +62,7 @@
 
   .drawn-underline {
     position: relative;
+    isolation: isolate; /* keeps the ::after line above the page background */
   }
   .drawn-underline::after {
     content: '';
@@ -147,4 +148,14 @@
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

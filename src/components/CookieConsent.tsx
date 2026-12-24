@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie } from 'lucide-react';
+import { OPEN_COOKIE_SETTINGS } from '../lib/cookieSettings';
 import { cn } from '../lib/utils';
 
 // Same keys as the previous site, so returning visitors aren't asked again.
@@ -53,6 +54,17 @@ export function CookieConsent() {
   useEffect(() => {
     const saved = hasChosen() ? readAnalyticsChoice() : null;
     if (saved !== null) applyConsent(saved);
+  }, []);
+
+  // "Cookie settings" in the footer reopens the panel, so a choice can be changed later.
+  useEffect(() => {
+    const open = () => {
+      setAnalytics(readAnalyticsChoice() ?? false);
+      setManaging(true);
+      setVisible(true);
+    };
+    window.addEventListener(OPEN_COOKIE_SETTINGS, open);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
   }, []);
 
   // The button that opened the panel is gone, so move focus into the panel.

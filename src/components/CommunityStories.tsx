@@ -107,12 +107,15 @@ export function CommunityStories() {
         {/* Club Rainbow */}
         <article className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-2 lg:order-2 lg:sticky lg:top-28">
-            <Polaroid
-              src={`${assetBase}/story_club_rainbow_session.webp`}
-              alt="Club Rainbow (Singapore) participants and Bit by Bit tutors posing together in front of the Club Rainbow sign"
-              caption="Our coding bootcamp with Club Rainbow (Singapore)"
-              tilt="md:rotate-2"
-            />
+            {/* A group photo of the session exists but is held back until photo consent is confirmed. */}
+            <div className="bg-surface p-8 md:p-12 wiggly-border hard-shadow md:rotate-2 flex items-center justify-center">
+              <img
+                src={`${assetBase}/clubrainbow.webp`}
+                alt="Club Rainbow (Singapore) logo"
+                loading="lazy"
+                className="max-h-40 w-auto object-contain"
+              />
+            </div>
           </div>
           <div className="lg:col-span-3 lg:order-1 bg-surface-container-low p-6 md:p-9 wiggly-border hard-shadow">
             <span className="inline-flex items-center gap-1.5 bg-primary-fixed text-primary font-label font-bold text-[11px] md:text-[12px] px-3 py-1 border-2 border-ink-black organic-blob-1">

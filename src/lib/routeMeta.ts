@@ -40,7 +40,9 @@ export interface RouteMetaInfo {
 export function getRouteMeta(pathname: string): RouteMetaInfo {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/') return { title: HOME_TITLE, canonical: `${SITE_URL}/` };
-  const title: string | undefined = pageTitles[path];
+  // The router ignores case in routes, but blog slugs are looked up exactly.
+  const key = path.toLowerCase().startsWith('/blog/') ? '/blog/' + path.slice(6) : path.toLowerCase();
+  const title: string | undefined = pageTitles[key];
   if (!title) return { title: `Page Not Found | ${SITE_NAME}`, canonical: null };
-  return { title: `${title} | ${SITE_NAME}`, canonical: `${SITE_URL}${path}` };
+  return { title: `${title} | ${SITE_NAME}`, canonical: `${SITE_URL}${key}` };
 }

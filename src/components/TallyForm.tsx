@@ -12,7 +12,8 @@ export function TallyForm({ formId, title, height }: TallyFormProps) {
   useTallyEmbed();
 
   return (
-    <iframe
+    <>
+      <iframe
       data-tally-src={`https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1`}
       loading="lazy"
       width="100%"
@@ -22,6 +23,18 @@ export function TallyForm({ formId, title, height }: TallyFormProps) {
       marginWidth={0}
       title={title}
       className="w-full"
-    />
+      />
+      <p className="text-on-surface-variant text-[13px] mt-3">
+        Form not showing?{' '}
+        <a
+          href={`https://tally.so/r/${formId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline"
+        >
+          Open it in a new tab
+        </a>
+      </p>
+    </>
   );
 }

@@ -55,7 +55,7 @@ export function PrivacyPage() {
             <p className="text-lg md:text-xl text-ink-black/70 max-w-3xl mx-auto leading-relaxed">
               How we collect, use, protect, and respect your personal data.
             </p>
-            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-ink-black/50">
+            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-on-surface-variant">
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Version 1.1</span>
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Effective: March 2026</span>
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Next review: January 2027</span>
@@ -85,8 +85,8 @@ export function PrivacyPage() {
               Bit by Bit Coding (&quot;BbB&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is committed to protecting the personal data of everyone who interacts with us — students, parents and guardians, tutors, volunteers, donors, and community members. This Privacy Policy explains what personal data we collect, why we collect it, how we use and protect it, how long we keep it, and your rights in relation to it.
             </p>
             <p className="text-ink-black/80 leading-relaxed mb-4">
-              By registering for or participating in any BbB programme, or by using our digital platforms, you acknowledge that you have read and understood this Privacy Policy. This policy applies to BbB&apos;s website (<a href="https://bitbybitcoding.github.io" className="text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a>), BbB online portals, BbB class management software, and all in-person and online programme activities. It should be read alongside BbB&apos;s{' '}
-              <a href="/terms" className="text-primary hover:text-tertiary transition-colors">Terms and Conditions</a> and <a href="/child-policy" className="text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>.
+              By registering for or participating in any BbB programme, or by using our digital platforms, you acknowledge that you have read and understood this Privacy Policy. This policy applies to BbB&apos;s website (<a href="https://bitbybitcoding.github.io" className="underline text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a>), BbB online portals, BbB class management software, and all in-person and online programme activities. It should be read alongside BbB&apos;s{' '}
+              <a href="/terms" className="underline text-primary hover:text-tertiary transition-colors">Terms and Conditions</a> and <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>.
             </p>
             <p className="text-ink-black/80 text-sm leading-relaxed">
               This Privacy Policy is governed by the <strong>Personal Data Protection Act 2012 (Singapore) (PDPA)</strong>. BbB is operated in Singapore and serves Singaporean youth. All data practices described herein comply with Singapore law.
@@ -104,7 +104,7 @@ export function PrivacyPage() {
               </p>
               <p className="text-ink-black/80 leading-relaxed">
                 <strong>Data Protection Contact:</strong>{' '}
-                <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>
+                <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>
                 <br />
                 For the purposes of the PDPA, BbB is the organisation responsible for the personal data we collect.
               </p>
@@ -244,7 +244,7 @@ export function PrivacyPage() {
               </ul>
               <p className="text-ink-black/80 leading-relaxed">
                 To report a suspected data security concern to BbB:{' '}
-                <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.
+                <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.
               </p>
             </Card>
 
@@ -270,7 +270,7 @@ export function PrivacyPage() {
               </div>
               <p className="text-ink-black/80 leading-relaxed">
                 To exercise any of these rights, contact us at{' '}
-                <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>. We may need to verify your identity before fulfilling a request. We will respond within <strong>30 days</strong>.
+                <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>. We may need to verify your identity before fulfilling a request. We will respond within <strong>30 days</strong>.
               </p>
             </Card>
 
@@ -313,13 +313,13 @@ export function PrivacyPage() {
                 For any questions, concerns, or requests relating to this Privacy Policy or BbB&apos;s data practices:
               </p>
               <ul className="space-y-1 text-ink-black/70 text-sm mb-4">
-                <li><strong className="text-ink-black">Email:</strong>{' '}<a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a></li>
-                <li><strong className="text-ink-black">Instagram:</strong>{' '}<a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-tertiary transition-colors">@bbbcoding</a></li>
-                <li><strong className="text-ink-black">Website:</strong>{' '}<a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a></li>
+                <li><strong className="text-ink-black">Email:</strong>{' '}<a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a></li>
+                <li><strong className="text-ink-black">Instagram:</strong>{' '}<a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">@bbbcoding</a></li>
+                <li><strong className="text-ink-black">Website:</strong>{' '}<a href="https://bitbybitcoding.github.io" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a></li>
               </ul>
               <p className="text-ink-black/80 leading-relaxed">
                 To report a concern to the <strong>Personal Data Protection Commission (Singapore)</strong>:{' '}
-                <a href="https://www.pdpc.gov.sg" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-tertiary transition-colors">www.pdpc.gov.sg</a>
+                <a href="https://www.pdpc.gov.sg" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors">www.pdpc.gov.sg</a>
               </p>
             </Card>
 
@@ -343,8 +343,8 @@ export function PrivacyPage() {
                 </div>
               </div>
               <div className="pt-5 border-t border-ink-black/10">
-                <p className="text-xs text-ink-black/50 leading-relaxed">
-                  Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="underline hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
                   This policy does not constitute legal advice. BbB recommends periodic independent legal review of this and all related documents.
                 </p>
               </div>
@@ -354,7 +354,7 @@ export function PrivacyPage() {
         </div>
       </div>
 
-      <footer className="w-full py-6 text-center text-ink-black/50 text-sm relative z-10">
+      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
         <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
       </footer>
     </div>

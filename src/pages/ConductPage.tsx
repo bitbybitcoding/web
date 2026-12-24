@@ -192,7 +192,7 @@ export function ConductPage() {
             <p className="text-lg md:text-xl text-ink-black/70 max-w-3xl mx-auto leading-relaxed">
               Standards of behaviour for tutors, administrators, and students across all BbB settings.
             </p>
-            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-ink-black/50">
+            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-on-surface-variant">
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Version 1.1</span>
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Effective: March 2026</span>
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Next review: January 2027</span>
@@ -206,7 +206,7 @@ export function ConductPage() {
             </div>
             <p className="text-sm text-ink-black/80 leading-relaxed">
               This Code of Conduct applies to <strong>all BbB tutors, administrators, co-founders, volunteers, and students</strong> in all BbB settings — in-person sessions, online classes, and any associated communications. All BbB personnel are required to read, sign, and comply with this document before their first session. It should be read together with the{' '}
-              <a href="/child-policy" className="text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
+              <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
             </p>
           </div>
 
@@ -220,7 +220,7 @@ export function ConductPage() {
             </p>
             <p className="text-ink-black/80 leading-relaxed">
               This Code of Conduct sets out the standards BbB expects. It should be read together with the{' '}
-              <a href="/child-policy" className="text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
+              <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which takes precedence in any matter involving the safety or welfare of a child.
             </p>
           </Card>
 
@@ -287,7 +287,7 @@ export function ConductPage() {
             </div>
             <div className="mt-6 grid md:grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl bg-bit-green/5 border border-bit-green/20">
-                <p className="font-bold text-bit-green text-sm mb-2">🛡️ Whistleblower Protection</p>
+                <p className="font-bold text-secondary text-sm mb-2">🛡️ Whistleblower Protection</p>
                 <p className="text-xs text-ink-black/70 leading-relaxed">Any tutor or administrator who reports a genuine concern about another person’s conduct in good faith is protected from retaliation. Retaliation is itself a <strong>severe offence</strong>.</p>
               </div>
               <div className="p-5 rounded-2xl bg-primary/5 border border-primary/20">
@@ -379,7 +379,7 @@ export function ConductPage() {
             <SH icon={AlertTriangle} gradient="from-tertiary to-rose-500" title="2.11 Mandatory Reporting" />
             <p className="text-ink-black/80 leading-relaxed">
               If student behaviour or disclosures suggest abuse, neglect, or a safety concern involving any person, tutors and administrators are required to follow the{' '}
-              <a href="/child-policy" className="text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which may include reporting to the relevant Singapore authorities.
+              <a href="/child-policy" className="underline text-primary hover:text-tertiary transition-colors">Child Protection Policy</a>, which may include reporting to the relevant Singapore authorities.
             </p>
           </Card>
 
@@ -426,8 +426,8 @@ export function ConductPage() {
               </div>
             </div>
             <div className="mt-8 pt-6 border-t border-ink-black/10">
-              <p className="text-xs text-ink-black/50 leading-relaxed">
-                Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
+              <p className="text-xs text-on-surface-variant leading-relaxed">
+                Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="underline hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
                 This document does not constitute legal advice.
               </p>
             </div>
@@ -436,7 +436,7 @@ export function ConductPage() {
         </div>
       </div>
 
-      <footer className="w-full py-6 text-center text-ink-black/50 text-sm relative z-10">
+      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
         <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
       </footer>
     </div>
@@ -464,7 +464,7 @@ function PartDivider({
         <Icon className="w-7 h-7 text-white" />
       </div>
       <div>
-        <p className="text-xs font-bold text-ink-black/40 uppercase tracking-widest">Part {number}</p>
+        <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Part {number}</p>
         <h2 className="text-2xl md:text-3xl font-display font-bold text-ink-black">{title}</h2>
       </div>
       <div className="hidden md:block flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
@@ -516,7 +516,7 @@ function PenaltyCard({
       <div className="flex items-center gap-3 mb-4">
         <span className={`px-3 py-1 rounded-full text-xs font-bold ${badge}`}>{level} Offence</span>
       </div>
-      <p className="text-xs font-bold text-ink-black/50 uppercase tracking-wider mb-2">Examples include:</p>
+      <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Examples include:</p>
       <ul className="space-y-1 mb-4">
         {examples.map((ex, i) => (
           <li key={i} className="text-sm text-ink-black/70 flex items-start gap-2">
@@ -526,7 +526,7 @@ function PenaltyCard({
         ))}
       </ul>
       <div className="pt-3 border-t border-black/5">
-        <p className="text-xs font-bold text-ink-black/50 uppercase tracking-wider mb-1">Penalty</p>
+        <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Penalty</p>
         <p className="text-sm text-ink-black/80 leading-relaxed">{penalty}</p>
       </div>
     </div>

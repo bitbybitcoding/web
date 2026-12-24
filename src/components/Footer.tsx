@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { OPEN_COOKIE_SETTINGS } from '../lib/cookieSettings';
 import { Instagram, Github, Linkedin } from 'lucide-react';
 
 const footerLinks = [
@@ -115,11 +116,18 @@ export function Footer() {
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-on-surface-variant/80 text-[11px] md:text-[12px] hover:text-primary transition-colors"
+                className="text-on-surface-variant text-[11px] md:text-[12px] hover:text-primary transition-colors"
               >
                 {link.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+              className="text-on-surface-variant text-[11px] md:text-[12px] hover:text-primary transition-colors"
+            >
+              Cookie settings
+            </button>
           </nav>
           <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-right">
             A student-led non-profit &middot; Based in Singapore

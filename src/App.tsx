@@ -1,9 +1,10 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { CookieConsent } from './components/CookieConsent';
+import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { RouteMeta } from './components/RouteMeta';
 import { ScrollToTop } from './components/ScrollToTop';
 
@@ -45,16 +46,37 @@ function HomeRoute() {
   return hash === '#about' ? <Navigate to="/about" replace /> : <HomePage />;
 }
 
+/** Remounts on navigation, so moving to another page clears an earlier error. */
+function PageBoundary({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <PageErrorBoundary key={pathname}>
+      <Suspense fallback={<PageLoader />}>{children}</Suspense>
+    </PageErrorBoundary>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <RouteMeta />
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+        <a
+          href="#main"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('main')?.focus();
+          }}
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:bg-surface focus:text-ink-black focus:px-4 focus:py-2 focus:border-2 focus:border-ink-black font-label font-bold"
+        >
+          Skip to content
+        </a>
         <AnnouncementBar />
         <Navigation />
-        <main className="flex-grow">
-          <Suspense fallback={<PageLoader />}>
+        {/* min-h-screen keeps the footer below the fold while a page loads, so nothing jumps */}
+        <main id="main" tabIndex={-1} className="flex-grow min-h-screen outline-none">
+          <PageBoundary>
             <Routes>
               <Route path="/" element={<HomeRoute />} />
               <Route path="/about" element={<AboutPage />} />
@@ -77,7 +99,7 @@ export default function App() {
               <Route path="/conduct" element={<ConductPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
-          </Suspense>
+          </PageBoundary>
         </main>
         <Footer />
         <CookieConsent />

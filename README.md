@@ -60,5 +60,3 @@ Old `/#/page` and `/#about` links still work.
 ## Deployment
 
 Vercel builds from source and serves `www.bbbcoding.org`; `vercel.json` sends every path to `index.html`.
-`.github/workflows/deploy.yml` also publishes to GitHub Pages, only so that old `bitbybitcoding.github.io` links redirect
-to the main domain.

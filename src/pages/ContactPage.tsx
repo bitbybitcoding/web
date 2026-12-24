@@ -1,5 +1,5 @@
 import { Mail, MessageSquare, Phone } from 'lucide-react';
-import { useTallyEmbed } from '../hooks/useTallyEmbed';
+import { TallyForm } from '../components/TallyForm';
 
 const contactInfo = [
   {
@@ -26,8 +26,6 @@ const contactInfo = [
 ];
 
 export function ContactPage() {
-  useTallyEmbed();
-
   return (
     <div className="flex flex-col">
       <section className="py-12 md:py-16 px-4 sm:px-6">
@@ -79,17 +77,7 @@ export function ContactPage() {
                   </p>
                 </div>
                 <div className="flex-grow">
-                  <iframe
-                    data-tally-src="https://tally.so/embed/Y5Z2r5?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1"
-                    loading="lazy"
-                    width="100%"
-                    height="842"
-                    frameBorder="0"
-                    marginHeight={0}
-                    marginWidth={0}
-                    title="Bit by Bit Coding — Contact"
-                    className="w-full"
-                  />
+                  <TallyForm formId="Y5Z2r5" title="Bit by Bit Coding — Contact" height={842} />
                 </div>
               </div>
 
@@ -110,7 +98,7 @@ export function ContactPage() {
                         <div className="w-2 h-2 rounded-full bg-white mt-2 shrink-0" />
                         <div>
                           <h4 className="font-bold text-white text-[14px] md:text-[16px] mb-1">{item.heading}</h4>
-                          <p className="text-[12px] md:text-[13px] text-white/80 leading-relaxed">{item.body}</p>
+                          <p className="text-[12px] md:text-[13px] text-white leading-relaxed">{item.body}</p>
                         </div>
                       </div>
                     ))}
@@ -118,10 +106,10 @@ export function ContactPage() {
                 </div>
                 <div className="relative z-10 mt-6 md:mt-8">
                   <div className="bg-white/10 border border-white/30 p-4 md:p-6 wiggly-border-thin">
-                    <p className="text-[12px] md:text-[13px] text-white/90 leading-relaxed italic">
+                    <p className="text-[12px] md:text-[13px] text-white leading-relaxed italic">
                       &ldquo;Bit by Bit isn&apos;t just about coding &mdash; it&apos;s about building a community of young innovators who will shape Singapore&apos;s future.&rdquo;
                     </p>
-                    <p className="text-[11px] md:text-[12px] text-white/70 mt-3 font-bold">&mdash; The Bit by Bit Team</p>
+                    <p className="text-[11px] md:text-[12px] text-white mt-3 font-bold">&mdash; The Bit by Bit Team</p>
                   </div>
                 </div>
               </div>

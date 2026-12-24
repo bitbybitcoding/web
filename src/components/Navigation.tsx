@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
@@ -17,6 +17,7 @@ const navLinks = [
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   // Remember which history entry the menu was opened on, so any navigation closes it.
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null);
   const mobileOpen = menuOpenedAt === location.key;
@@ -26,6 +27,17 @@ export function Navigation() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpenedAt(null);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   return (
     <nav
@@ -62,7 +74,7 @@ export function Navigation() {
         <div className="flex items-center gap-3 md:gap-4">
           <Link
             to="/apply"
-            className="bg-primary-container text-ink-black font-label font-bold text-[13px] md:text-[14px] px-4 md:px-6 py-2 whitespace-nowrap wiggly-border hard-shadow hover-wiggle hidden sm:block"
+            className="bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-4 md:px-6 py-2 whitespace-nowrap wiggly-border hard-shadow hover-wiggle hidden sm:block"
           >
             Apply Now
           </Link>
@@ -72,6 +84,7 @@ export function Navigation() {
             type="button"
             className="lg:hidden text-ink-black hover:text-primary transition-colors p-1"
             onClick={() => setMenuOpenedAt(mobileOpen ? null : location.key)}
+            ref={menuButtonRef}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -83,7 +96,7 @@ export function Navigation() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-menu" className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm">
+        <div id="mobile-menu" className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain">
           <div className="flex flex-col px-4 sm:px-6 py-4 gap-1">
             {navLinks.map((link) => (
               <Link

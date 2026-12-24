@@ -11,7 +11,7 @@ This is the **Bit by Bit Coding** website (https://www.bbbcoding.org) — a play
 hand-drawn style website for a non-profit coding education organisation in Singapore.
 
 **Stack:** React 19 + TypeScript + Vite + Tailwind CSS v3 + React Router v7  
-**Deployment:** Vercel builds from source (configured via `vercel.json`); GitHub Pages is a legacy host that only redirects  
+**Deployment:** Vercel builds from source (configured via `vercel.json`)  
 **Node version:** v22 or newer (pnpm 11 does not run on Node 20)  
 **Package manager:** pnpm, version pinned by `packageManager` in `package.json` (lockfile is `pnpm-lock.yaml`)
 
@@ -189,6 +189,10 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 - Reference them using the path prefix `/assets/<filename>.webp` in `src` attributes.
 - The `assetBase` constant pattern is used in page components: `const assetBase = '/assets';`
 - Use `alt` attributes on every `<img>` tag.
+- Resize photos to 1600px at most. In `GalleryPage.tsx`, give each photo its `width` and `height`; without them
+  lazy loading stops working and all photos download at once.
+- Get written photo consent before adding a photo in which a student can be identified, above all where the
+  page links them to a charity or a support scheme.
 
 ### External Forms
 
@@ -243,6 +247,7 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 - Google Analytics runs in Consent Mode. In `index.html` the `consent default` (denied) call must stay
   before `config`. `CookieConsent.tsx` grants `analytics_storage` only after the visitor accepts.
 - Keep the storage keys `bbb_cookie_consent` and `bbb_cookie_preferences`, or everyone is asked again.
+- "Cookie settings" in the footer reopens the panel. Keep it: visitors must be able to change their choice.
 - Vercel Analytics and Speed Insights are mounted in `main.tsx`.
 
 ### Legal pages

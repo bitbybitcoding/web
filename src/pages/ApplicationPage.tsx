@@ -95,9 +95,9 @@ export function ApplicationPage() {
           </div>
 
           {/* Right Column - Benefits */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-primary to-primary-container p-6 md:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden text-white">
-            <div className="absolute inset-0 bg-primary-container/30 pointer-events-none" />
-            <div className="relative z-10">
+          <div className="lg:col-span-5 bg-gradient-to-br from-primary to-primary-container p-6 md:p-10 lg:p-12 relative text-white">
+            <div className="absolute inset-0 bg-primary/40 pointer-events-none" />
+            <div className="relative z-10 lg:sticky lg:top-28">
               <h2 className="text-[20px] md:text-[24px] lg:text-[28px] font-display font-bold mb-6 md:mb-8">
                 Why Join Bit by Bit?
               </h2>
@@ -109,37 +109,37 @@ export function ApplicationPage() {
                     </div>
                     <div>
                       <h3 className="font-bold text-white text-[14px] md:text-[16px] font-display">{benefit.title}</h3>
-                      <p className="text-[12px] md:text-[13px] text-white/80 mt-1 leading-relaxed">{benefit.description}</p>
+                      <p className="text-[12px] md:text-[13px] text-white mt-1 leading-relaxed">{benefit.description}</p>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-            <div className="relative z-10 mt-6 md:mt-8">
-              <div className="bg-white/10 border border-white/30 p-4 md:p-6 wiggly-border-thin">
-                <h4 className="text-white font-bold text-[11px] md:text-[12px] mb-2 uppercase tracking-wider flex items-center gap-2">
-                  <Info className="w-4 h-4" />
-                  {openTerm ? 'Upcoming Intake' : 'Term Update'}
-                </h4>
-                {openTerm ? (
-                  <p className="text-[12px] md:text-[13px] text-white/90 leading-relaxed">
-                    Our next Python cohort starts{' '}
-                    <span className="text-white font-bold border-b border-white/50">{openTerm.startMonth}</span>.
-                    Slots are limited to ensure quality mentorship ratios.
-                  </p>
-                ) : (
-                  <p className="text-[12px] md:text-[13px] text-white/90 leading-relaxed">
-                    {currentTerm.name} started on {currentTerm.startDate}.
-                    {nextTerm ? (
-                      <>
-                        {' '}Our next intake, {nextTerm.name}, {upcomingTerm ? 'is expected in' : 'starts in'}{' '}
-                        <span className="text-white font-bold border-b border-white/50">{nextTerm.startMonth}</span>.
-                      </>
-                    ) : (
-                      ' Dates for the next intake will be announced soon.'
-                    )}
-                  </p>
-                )}
+              <div className="mt-6 md:mt-8">
+                <div className="bg-white/10 border border-white/30 p-4 md:p-6 wiggly-border-thin">
+                  <h4 className="text-white font-bold text-[11px] md:text-[12px] mb-2 uppercase tracking-wider flex items-center gap-2">
+                    <Info className="w-4 h-4" />
+                    {openTerm ? 'Upcoming Intake' : 'Term Update'}
+                  </h4>
+                  {openTerm ? (
+                    <p className="text-[12px] md:text-[13px] text-white leading-relaxed">
+                      Our next Python cohort starts{' '}
+                      <span className="text-white font-bold border-b border-white/50">{openTerm.startMonth}</span>.
+                      Slots are limited to ensure quality mentorship ratios.
+                    </p>
+                  ) : (
+                    <p className="text-[12px] md:text-[13px] text-white leading-relaxed">
+                      {currentTerm.name} started on {currentTerm.startDate}.
+                      {nextTerm ? (
+                        <>
+                          {' '}Our next intake, {nextTerm.name}, {upcomingTerm ? 'is expected in' : 'starts in'}{' '}
+                          <span className="text-white font-bold border-b border-white/50">{nextTerm.startMonth}</span>.
+                        </>
+                      ) : (
+                        ' Dates for the next intake will be announced soon.'
+                      )}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
           </div>

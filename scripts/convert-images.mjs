@@ -12,7 +12,6 @@ const OUTPUT_DIR = path.join(ROOT, 'public/assets');
 
 // maaya_profile.jpg is left out because its webp was cropped by hand.
 const JPEG_FILES = [
-  'MCCY.jpeg',
   'ashton_profile.jpeg',
   'boonhow_profile.jpeg',
   'bootcamp_photo.jpeg',
@@ -149,7 +148,7 @@ async function processFile(fileName, quality) {
   const maxWidth = MAX_WIDTHS[fileName];
   const outputBuffer = quality
     ? await (await applyCrop(sharp(originalBuffer), CROPS[fileName]))
-        .resize(maxWidth ? { width: maxWidth, withoutEnlargement: true } : undefined)
+        .resize({ width: maxWidth ?? 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
         .webp({ quality })
         .toBuffer()
     : originalBuffer;

@@ -11,7 +11,12 @@ export function ScrollToTop() {
     }
 
     // Pages are lazy-loaded, so the target may not exist yet: retry for up to ~2s.
-    const id = decodeURIComponent(hash.slice(1));
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // Malformed escape such as "/#%": use it as it is.
+    }
     let frame = 0;
     let attempts = 0;
     const tryScroll = () => {

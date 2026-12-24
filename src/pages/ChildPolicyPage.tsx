@@ -112,8 +112,8 @@ export function ChildPolicyPage() {
           {/* Header */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 border border-bit-green/30 mb-6 shadow-sm">
-              <ShieldCheck className="w-4 h-4 text-bit-green" />
-              <span className="text-xs font-bold text-bit-green uppercase tracking-wider">Legal Documents</span>
+              <ShieldCheck className="w-4 h-4 text-secondary" />
+              <span className="text-xs font-bold text-secondary uppercase tracking-wider">Legal Documents</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-ink-black tracking-tight">
               Child Protection Policy
@@ -121,11 +121,11 @@ export function ChildPolicyPage() {
             <p className="text-lg md:text-xl text-ink-black/70 max-w-3xl mx-auto leading-relaxed">
               Protecting every child in every programme, at every time.
             </p>
-            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-ink-black/50">
+            <div className="flex flex-wrap justify-center gap-3 mt-5 text-xs text-on-surface-variant">
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Version 1.1</span>
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Effective: March 2026</span>
               <span className="px-3 py-1 rounded-full bg-white/60 border border-ink-black/10">Next review: January 2027</span>
-              <span className="px-3 py-1 rounded-full bg-bit-green/10 border border-bit-green/20 text-bit-green">Compliance is mandatory</span>
+              <span className="px-3 py-1 rounded-full bg-bit-green/10 border border-bit-green/20 text-secondary">Compliance is mandatory</span>
             </div>
           </div>
 
@@ -171,7 +171,7 @@ export function ChildPolicyPage() {
                   { art: 'Article 12', desc: 'The child’s right to be heard' },
                 ].map((a, i) => (
                   <div key={i} className="p-4 rounded-2xl bg-bit-green/5 border border-bit-green/20 text-center">
-                    <p className="font-bold text-bit-green text-sm mb-1">{a.art}</p>
+                    <p className="font-bold text-secondary text-sm mb-1">{a.art}</p>
                     <p className="text-xs text-ink-black/60">{a.desc}</p>
                   </div>
                 ))}
@@ -186,11 +186,11 @@ export function ChildPolicyPage() {
               <SH icon={BookOpen} gradient="from-primary to-violet-400" title="2. Scope" />
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs font-bold text-ink-black/50 uppercase tracking-wider mb-3">Applies to all BbB activities including:</p>
+                  <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">Applies to all BbB activities including:</p>
                   <BulletList items={scopeActivities} color="bg-primary" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-ink-black/50 uppercase tracking-wider mb-3">Applies to all persons acting on behalf of BbB:</p>
+                  <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">Applies to all persons acting on behalf of BbB:</p>
                   <BulletList items={scopePersons} color="bg-bit-green" />
                 </div>
               </div>
@@ -210,7 +210,7 @@ export function ChildPolicyPage() {
               <div className="p-5 rounded-2xl bg-secondary/5 border border-secondary/20 mb-5">
                 <p className="text-sm font-bold text-ink-black mb-1">Current CPO</p>
                 <p className="text-sm text-ink-black/70 mb-2">The President of BbB, unless another ExCo member is formally designated in writing.</p>
-                <p className="text-sm text-ink-black/70">Contact: <a href="mailto:cpo@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">cpo@bbbcoding.org</a></p>
+                <p className="text-sm text-ink-black/70">Contact: <a href="mailto:cpo@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">cpo@bbbcoding.org</a></p>
               </div>
               <div className="flex flex-col gap-3">
                 <div className="p-4 rounded-xl bg-orange-50 border border-orange-200">
@@ -261,7 +261,7 @@ export function ChildPolicyPage() {
                 {requiredConduct.map((item, i) => (
                   <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-bit-green/5 border border-bit-green/10">
                     <span className="w-5 h-5 rounded-full bg-bit-green/20 flex items-center justify-center shrink-0 mt-0.5">
-                      <span className="text-bit-green text-xs font-bold">✓</span>
+                      <span className="text-secondary text-xs font-bold">✓</span>
                     </span>
                     <p className="text-sm text-ink-black/80 leading-relaxed">{item}</p>
                   </div>
@@ -279,7 +279,7 @@ export function ChildPolicyPage() {
                   </div>
                 ))}
               </div>
-              <p className="mt-5 text-xs text-ink-black/50 leading-relaxed">
+              <p className="mt-5 text-xs text-on-surface-variant leading-relaxed">
                 This list is not exhaustive. The guiding principle is that all conduct must be clearly in the best interest of the child and above reasonable reproach.
               </p>
             </Card>
@@ -293,7 +293,7 @@ export function ChildPolicyPage() {
               <SubSH title="6.1 Approved Communication Channels" />
               <div className="grid md:grid-cols-2 gap-4 mb-7">
                 <div>
-                  <p className="text-xs font-bold text-bit-green uppercase tracking-wider mb-3">✓ Approved channels</p>
+                  <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-3">✓ Approved channels</p>
                   <BulletList items={approvedChannels} color="bg-bit-green" />
                 </div>
                 <div>
@@ -336,7 +336,7 @@ export function ChildPolicyPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-ink-black/50 mb-7 leading-relaxed">
+              <p className="text-xs text-on-surface-variant mb-7 leading-relaxed">
                 The presence of one or more of these indicators does not confirm abuse. They are signals that a concern should be logged and, where appropriate, reported.
               </p>
               <SubSH title="7.2 How to Respond to a Disclosure" />
@@ -383,12 +383,12 @@ export function ChildPolicyPage() {
                   { label: 'Singapore Police Force', num: '999 (emergency) / 1800-255-0000 (non-emergency)', note: '' },
                   { label: 'National Anti-Violence and Sexual Harassment Helpline', num: '1800-777-0000', note: '' },
                 ].map((a, i) => (
-                  <div key={i} className="flex items-start gap-4 p-4 rounded-xl bg-white/50 border border-ink-black/15">
+                  <div key={i} className="flex flex-col sm:flex-row items-start gap-1 sm:gap-4 p-4 rounded-xl bg-white/50 border border-ink-black/15">
                     <div className="min-w-0 flex-1">
                       <p className="font-bold text-ink-black text-sm">{a.label}</p>
-                      {a.note && <p className="text-xs text-ink-black/50">{a.note}</p>}
+                      {a.note && <p className="text-xs text-on-surface-variant">{a.note}</p>}
                     </div>
-                    <p className="text-sm font-bold text-primary shrink-0">{a.num}</p>
+                    <p className="text-sm font-bold text-primary sm:shrink-0">{a.num}</p>
                   </div>
                 ))}
               </div>
@@ -486,7 +486,7 @@ export function ChildPolicyPage() {
                       {i === 1 ? (
                         <>
                           Parents and guardians may at any time request access to, correction of, or deletion of their child’s personal data held by BbB, and may withdraw consent for any optional processing. To exercise these rights, email{' '}
-                          <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.
+                          <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors">info@bbbcoding.org</a>.
                         </>
                       ) : item.body}
                     </p>
@@ -518,8 +518,8 @@ export function ChildPolicyPage() {
                 </div>
               </div>
               <div className="mt-8 pt-6 border-t border-ink-black/10">
-                <p className="text-xs text-ink-black/50 leading-relaxed">
-                  Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  Bit by Bit Coding &nbsp;&bull;&nbsp; <a href="mailto:info@bbbcoding.org" className="underline hover:text-primary transition-colors">info@bbbcoding.org</a> &nbsp;&bull;&nbsp; @bbbcoding &nbsp;&bull;&nbsp; bitbybitcoding.github.io<br />
                   This policy does not constitute legal advice. BbB recommends periodic independent legal review of this and all related documents.
                 </p>
               </div>
@@ -529,7 +529,7 @@ export function ChildPolicyPage() {
         </div>
       </div>
 
-      <footer className="w-full py-6 text-center text-ink-black/50 text-sm relative z-10">
+      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
         <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
       </footer>
     </div>

@@ -56,7 +56,7 @@ export function ConsentPage() {
             <div>
               <p className="font-bold text-ink-black text-sm mb-1">For Reference Only</p>
               <p className="text-sm text-ink-black/70 leading-relaxed">
-                This page is a reference copy of BbB's consent form. The digital version is embedded in BbB's registration form at <a href="https://bitbybitcoding.github.io" className="text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a>. All boxes must be checked before registration can be accepted.
+                This page is a reference copy of BbB's consent form. The digital version is embedded in BbB's registration form at <a href="https://bitbybitcoding.github.io" className="underline text-primary hover:text-tertiary transition-colors">bitbybitcoding.github.io</a>. All boxes must be checked before registration can be accepted.
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export function ConsentPage() {
                       <Icon className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-ink-black/40 uppercase tracking-widest">Section {section.id}</p>
+                      <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Section {section.id}</p>
                       <h2 className="text-xl font-display font-bold text-ink-black">{section.title}</h2>
                     </div>
                   </div>
@@ -97,7 +97,7 @@ export function ConsentPage() {
                           <p className="font-bold text-ink-black text-sm mb-1">
                             {item.label}
                             {!item.required && (
-                              <span className="ml-2 text-xs font-normal text-orange-500 bg-orange-50 px-2 py-0.5 rounded-full">
+                              <span className="ml-2 text-xs font-normal text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">
                                 Optional
                               </span>
                             )}
@@ -132,15 +132,15 @@ export function ConsentPage() {
           <div className="mt-12 text-center bg-surface-container-lowest rounded-2xl p-8 border border-ink-black/15 bg-white/40">
             <p className="text-ink-black/70 text-sm">
               Questions? Contact us at{' '}
-              <a href="mailto:info@bbbcoding.org" className="text-primary hover:text-tertiary transition-colors font-bold">info@bbbcoding.org</a>
+              <a href="mailto:info@bbbcoding.org" className="underline text-primary hover:text-tertiary transition-colors font-bold">info@bbbcoding.org</a>
               {' '}or on Instagram{' '}
-              <a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-tertiary transition-colors font-bold">@bbbcoding</a>.
+              <a href="https://instagram.com/bbbcoding" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-tertiary transition-colors font-bold">@bbbcoding</a>.
             </p>
           </div>
         </div>
       </div>
 
-      <footer className="w-full py-6 text-center text-ink-black/50 text-sm relative z-10">
+      <footer className="w-full py-6 text-center text-on-surface-variant text-sm relative z-10">
         <p>&copy; {new Date().getFullYear()} Bit by Bit Coding. Opening the doors of coding education for all youth, bit by bit.</p>
       </footer>
     </div>

@@ -146,7 +146,7 @@ export function PathwaysPage() {
                       </div>
                     </div>
                     <p className={`text-[13px] md:text-[14px] leading-relaxed mb-4 md:mb-5 ${
-                      branch.status === 'active' ? 'text-on-surface-variant' : 'text-on-surface-variant/70'
+                      branch.status === 'active' ? 'text-on-surface-variant' : 'text-on-surface-variant'
                     }`}>
                       {branch.description}
                     </p>
