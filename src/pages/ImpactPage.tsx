@@ -1,5 +1,6 @@
-import { BitCount, ButtonLink, Container, PageHeader, Section } from '../components/ui';
+import { BitCount, ButtonLink, Container, PageHeader, Section, Squares } from '../components/ui';
 import { CommunityStories } from '../components/CommunityStories';
+import { CountUp } from '../components/CountUp';
 import { countedTo } from '../data/attendance';
 import { currentTerm, nextTerm, type NextTerm } from '../data/currentTerm';
 import {
@@ -110,7 +111,7 @@ export function ImpactPage() {
               <div key={figure.label} className="flex flex-col-reverse justify-end">
                 <dt className="type-body muted mt-3 max-w-[22ch]">{figure.label}</dt>
                 <dd className="font-display font-semibold leading-none whitespace-nowrap text-[clamp(2.25rem,0.9rem+5vw,4.5rem)] text-primary">
-                  {figure.value}
+                  <CountUp value={figure.value} suffix={figure.suffix} />
                 </dd>
               </div>
             ))}
@@ -122,23 +123,19 @@ export function ImpactPage() {
       <Section title="Who came, and what they told us" tone="tint">
         <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
           <div className="flex flex-col gap-8">
-            <BitCount {...confidentCount} />
-            <BitCount {...continueCount} />
+            <BitCount {...confidentCount} animate />
+            <BitCount {...continueCount} animate />
             <p className="type-small muted max-w-[58ch]">{surveyNote}</p>
           </div>
           <div className="flex flex-col gap-8">
             {signUpCounts.map((item) => (
-              <BitCount key={item.label} {...item} />
+              <BitCount key={item.label} {...item} animate />
             ))}
           </div>
         </div>
         <figure className="mt-14 border-t border-ink-black/15 pt-10">
           <p className="type-quote max-w-[36ch]">{incomeNote}</p>
-          <div aria-hidden="true" className="mt-6 flex flex-wrap gap-1.5 max-w-[34rem]">
-            {Array.from({ length: incomeCount.of }, (_, i) => (
-              <span key={i} className={cn('cut-square w-4 h-4', i < incomeCount.count ? 'bg-primary' : 'bg-primary-fixed-dim/60')} />
-            ))}
-          </div>
+          <Squares {...incomeCount} animate className="mt-6 gap-1.5 max-w-[34rem]" squareClassName="w-4 h-4" />
           <figcaption className="type-small muted mt-4">{incomeSource}</figcaption>
         </figure>
       </Section>

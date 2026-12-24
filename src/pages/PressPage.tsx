@@ -14,7 +14,34 @@ const keyFacts = [
   { label: 'People taught in 2026', value: '90+' },
 ];
 
-const logoPng = '/assets/logo.png';
+// The downloads and previews are built by `pnpm run brand`. Width and height are the preview's;
+// `size` is the size of the file people download.
+const brandFiles = [
+  {
+    name: 'Logo',
+    size: '2000 × 2000',
+    href: '/assets/logo.png',
+    preview: '/assets/logo.webp',
+    width: 500,
+    height: 500,
+    alt: 'Bit by Bit Coding logo',
+    column: 'md:col-span-5 lg:col-span-4',
+    image: 'h-full w-auto',
+    cut: 'cut-c',
+  },
+  {
+    name: 'Wordmark',
+    size: '1834 × 459',
+    href: '/assets/wordmark.png',
+    preview: '/assets/wordmark.webp',
+    width: 900,
+    height: 225,
+    alt: 'Bit by Bit Coding wordmark: the logo beside the words Bit by Bit',
+    column: 'md:col-span-7 lg:col-span-8',
+    image: 'h-auto w-full max-w-xl',
+    cut: 'cut-a',
+  },
+];
 
 // Published brand values. Full class names, so Tailwind can see them.
 const brandColours = [
@@ -49,7 +76,7 @@ export function PressPage() {
     <>
       <PageHeader
         title="Press & Media"
-        lead="Facts, logo and colours for journalists, bloggers, and anyone writing about Bit by Bit Coding and youth coding education in Singapore."
+        lead="Facts, logo, wordmark and colours for journalists, bloggers, and anyone writing about Bit by Bit Coding and youth coding education in Singapore."
       />
 
       <section className="pb-16 md:pb-24">
@@ -121,45 +148,57 @@ export function PressPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <h2 className="type-section">Logo</h2>
-            <div className="mt-6 flex aspect-[4/3] items-center justify-center bg-white cut-c">
-              <img
-                src="/assets/logo.webp"
-                alt="Bit by Bit Coding logo"
-                width={500}
-                height={500}
-                loading="lazy"
-                className="h-3/4 w-auto"
-              />
-            </div>
-            <p className="mt-4 muted">PNG with a transparent background, 1024 × 1024 px.</p>
-            <a href={logoPng} download="bit-by-bit-coding-logo.png" className="btn btn-solid mt-4">
-              <Download className="h-5 w-5" aria-hidden="true" />
-              Download the logo
-            </a>
+        <h2 className="type-section">Logo and wordmark</h2>
+        <p className="type-body mt-4 max-w-[62ch] muted">Both are PNG files with a transparent background.</p>
+        <ul className="mt-10 grid gap-12 md:grid-cols-12 md:gap-8 lg:gap-10">
+          {brandFiles.map((file) => (
+            <li key={file.name} className={cn('flex flex-col items-start', file.column)}>
+              {/* White above, tint below: what shows through the artwork is whatever is behind it */}
+              <div
+                className={cn(
+                  'flex h-52 w-full items-center justify-center bg-gradient-to-b from-white from-50% to-tint to-50% p-5 md:h-64',
+                  file.cut,
+                )}
+              >
+                <img
+                  src={file.preview}
+                  alt={file.alt}
+                  width={file.width}
+                  height={file.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={file.image}
+                />
+              </div>
+              <h3 className="type-item mt-5">{file.name}</h3>
+              <p className="mt-1 muted">PNG, {file.size} px.</p>
+              <a href={file.href} download={`bit-by-bit-coding-${file.name.toLowerCase()}.png`} className="btn btn-solid mt-4">
+                <Download className="h-5 w-5" aria-hidden="true" />
+                Download the {file.name.toLowerCase()}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="type-section mt-16 md:mt-24">Type</h2>
+        <div className="mt-6 grid border-t-2 border-ink-black md:grid-cols-2 md:gap-x-10">
+          <div className="py-6">
+            <p className="font-display font-semibold text-5xl leading-tight">Playfair Display</p>
+            <p className="mt-2 muted">Titles and quotations.</p>
           </div>
-          <div className="lg:col-span-7">
-            <h2 className="type-section">Type</h2>
-            <div className="mt-6 border-t-2 border-ink-black py-6">
-              <p className="font-display font-semibold text-5xl sm:text-6xl leading-tight">Playfair Display</p>
-              <p className="mt-2 muted">Titles and quotations.</p>
-            </div>
-            <div className="border-t border-ink-black/15 py-6">
-              <p className="text-3xl sm:text-4xl font-bold leading-tight">Atkinson Hyperlegible</p>
-              <p className="mt-2 muted">Reading text, buttons and everything else.</p>
-            </div>
-            <div className="border-t border-ink-black/15 py-6">
-              <p className="muted">Also used in our material:</p>
-              <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-2xl">
-                {otherFonts.map((font) => (
-                  <li key={font.name} className={font.face}>
-                    {font.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="border-t border-ink-black/15 py-6 md:border-t-0">
+            <p className="text-3xl sm:text-4xl font-bold leading-tight">Atkinson Hyperlegible</p>
+            <p className="mt-2 muted">Reading text, buttons and everything else.</p>
+          </div>
+          <div className="border-t border-ink-black/15 py-6 md:col-span-2">
+            <p className="muted">Also used in our material:</p>
+            <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-2xl">
+              {otherFonts.map((font) => (
+                <li key={font.name} className={font.face}>
+                  {font.name}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>

@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "check:routes": "node scripts/check-routes.mjs",
     "images": "node scripts/convert-images.mjs",
+    "brand": "node scripts/brand-images.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "playwright test"

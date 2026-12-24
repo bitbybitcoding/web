@@ -29,6 +29,7 @@ pnpm run build           # typecheck + production build into dist/ (gitignored)
 pnpm run test            # browser tests against dist/ (build first)
 pnpm run preview         # serve dist/ locally
 pnpm run images          # convert .github/assets into public/assets/*.webp (accepts file names)
+pnpm run brand           # rebuild logo, favicons, share image and press files from .github/assets
 ```
 
 Use the dev server while iterating. Before you finish, run `pnpm run lint`, `pnpm run check:routes`,
@@ -54,8 +55,8 @@ web/
 ├── vercel.json                 # Vercel SPA rewrite rules
 ├── package.json
 ├── .github/assets/             # Original images (sources for public/assets)
-├── public/                     # Static files: images, sitemap.xml, robots.txt, og-image.png
-├── scripts/                    # convert-images.mjs, check-routes.mjs
+├── public/                     # Static files: images, favicons, sitemap.xml, robots.txt, og-image.png
+├── scripts/                    # convert-images.mjs, brand-images.mjs, check-routes.mjs
 └── src/
     ├── main.tsx                # React root mount
     ├── App.tsx                 # Router + layout shell (Navigation, Footer, etc.)
@@ -63,6 +64,7 @@ web/
     ├── vite-env.d.ts
     ├── components/             # Shared layout components
     │   ├── Navigation.tsx      # Top nav with mobile hamburger menu
+    │   ├── ApplyMenu.tsx       # Apply button in the nav: student or tutor
     │   ├── Footer.tsx          # Site-wide footer
     │   ├── AnnouncementBar.tsx # Dismissible top banner for course sign-ups
     │   ├── CookieConsent.tsx   # Cookie consent banner
@@ -70,6 +72,7 @@ web/
     │   ├── TallyForm.tsx       # Embedded Tally form
     │   ├── LegalPage.tsx       # Layout shared by the legal pages
     │   ├── ClassField.tsx      # Home page picture: one square per visit to class
+    │   ├── CountUp.tsx         # Number that counts up when first seen
     │   ├── ui.tsx              # Shared building blocks (see DESIGN.md)
     │   ├── Lightbox.tsx        # Full-screen photo viewer
     │   └── ScrollToTop.tsx     # Scroll-to-top (or to #hash) on route change
@@ -79,7 +82,7 @@ web/
     │   ├── PathwaysPage.tsx    # /pathways — learning tracks
     │   ├── ApplicationPage.tsx # /apply — embeds Tally form
     │   ├── TeamPage.tsx        # /team
-    │   ├── ImpactPage.tsx      # /impact — stats bento grid
+    │   ├── ImpactPage.tsx      # /impact — figures, survey counts, timeline
     │   ├── BlogPage.tsx        # /blog
     │   ├── GalleryPage.tsx     # /gallery
     │   ├── FAQPage.tsx         # /faq — accordion

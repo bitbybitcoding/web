@@ -45,6 +45,6 @@ any dark area so links, focus rings and muted text adapt (`Section` and `PageHea
   dots, no single coloured word in a title, no decorative icons beside every heading. An icon must do a job.
 - Numbers from small groups are counts ("45 of 47"), with who was asked. Percentages mislead at this size.
 - Numbered steps only for real sequences.
-- Motion: the squares landing on the home page is the only animation that plays by itself. Everything else
-  answers a click, tap or hover.
+- Motion: only our numbers move by themselves. Squares land on the home and Impact pages, and the large Impact
+  figures count up, each once, when first seen. Everything else answers a click, tap or hover.
 - Copy is plain, specific and in sentence case. A button says what happens: "Apply for Term 4".

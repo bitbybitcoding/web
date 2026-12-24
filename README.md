@@ -22,9 +22,14 @@ Before opening a pull request:
 pnpm run lint
 pnpm run check:routes
 pnpm run build      # includes the typecheck
+pnpm run test       # browser tests, against the build
 ```
 
-CI runs the same checks. Design tokens, conventions and guidance for AI coding agents are in [AGENTS.md](AGENTS.md).
+The first time you run the tests, install their browser with `pnpm exec playwright install chromium`. CI runs the same
+checks on every pull request.
+
+Read [DESIGN.md](DESIGN.md) before changing how something looks. Code conventions, and guidance for AI coding agents, are
+in [AGENTS.md](AGENTS.md).
 
 ## Common updates
 
@@ -36,6 +41,15 @@ page follow. The comment at the top of the file walks through each stage of a te
 **Team members:** edit `src/data/team.ts`. For a new photo, add the original to `.github/assets` and run
 `pnpm run images "name_profile.jpeg"`, which writes `public/assets/name_profile.webp`.
 
+**After each class:** add a line to `src/data/attendance.ts` and update `countedTo`. The squares on the home page are
+drawn from it. Record head counts only, never names.
+
+**Impact numbers:** edit `src/data/impactStats.ts`. The large figures on the Impact page count up to these values, and the
+squares below them are drawn from the counts.
+
+**Logo and wordmark:** replace `logo.png` or `wordmark.png` in `.github/assets` with a square, transparent PNG and run
+`pnpm run brand`. It rebuilds the page logo, the favicons, the share image and the Press page downloads.
+
 **A new blog post:** add it to `src/pages/BlogPostPage.tsx` and `src/pages/BlogPage.tsx`, its title to
 `src/lib/routeMeta.ts` and its URL to `public/sitemap.xml`. `pnpm run check:routes` reports a missing title or sitemap entry.
 
@@ -46,8 +60,9 @@ page follow. The comment at the top of the file walks through each stage of a te
 | Terms, registration status, form IDs | `src/data/currentTerm.ts` |
 | Team, partners, stories, impact numbers | `src/data/` |
 | Pages, one file per route | `src/pages/` |
-| Navigation, footer, announcement bar, cookie banner | `src/components/` |
+| Navigation, Apply menu, footer, announcement bar, cookie banner | `src/components/` |
 | Page titles | `src/lib/routeMeta.ts` |
+| Browser tests | `tests/` |
 | Original images / the versions served | `.github/assets/` / `public/assets/` |
 
 ## Routes
@@ -59,4 +74,6 @@ Old `/#/page` and `/#about` links still work.
 
 ## Deployment
 
-Vercel builds from source and serves `www.bbbcoding.org`; `vercel.json` sends every path to `index.html`.
+Merging to `main` releases the site: Vercel builds from source and serves `www.bbbcoding.org`. Every pull request gets its
+own preview. `vercel.json` sends every path to `index.html`. To undo a bad release, promote the previous production
+deployment in Vercel.

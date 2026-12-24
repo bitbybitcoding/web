@@ -5,6 +5,8 @@ import sharp from 'sharp';
 // Converts source images in .github/assets to the webp files served from public/assets.
 //   pnpm run images                                  convert everything listed below
 //   pnpm run images "HWAH.png" jace_profile.jpeg     convert only these (any file in .github/assets)
+//
+// logo.png and wordmark.png are the brand sources: `pnpm run brand` builds from them.
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SOURCE_DIR = path.join(ROOT, '.github/assets');
@@ -74,7 +76,6 @@ const PNG_FILES = [
   'bagus_together.png',
   'csm_academy.png',
   'dibs.png',
-  'logo.png',
   'msf.png',
   'nvpc.png',
   'scape.png',
@@ -105,7 +106,6 @@ const OUTPUT_NAMES = {
 // Source files that are far larger than they are ever displayed get downscaled (max width in px).
 const MAX_WIDTHS = {
   'HWAH.png': 800,
-  'logo.png': 500,
 };
 
 // Crops as fractions of the source image (left, top, width, height), applied before resizing.
@@ -172,6 +172,8 @@ async function main() {
     : [...JPEG_FILES, ...PNG_FILES, ...OTHER_FILES, ...WEBP_FILES];
 
   for (const fileName of files) {
+    if (['logo.png', 'wordmark.png'].includes(fileName)) throw new Error(`${fileName} is built by "pnpm run brand"`);
+
     await processFile(fileName, qualityFor(fileName));
   }
 
