@@ -43,6 +43,16 @@ function MemberCard({ member, index, featured = false }: { member: TeamMember; i
           {member.role}
         </p>
         <p className="text-on-surface-variant font-label text-[11px] md:text-[12px]">{member.background}</p>
+        {member.quote && (
+          <blockquote
+            className={cn(
+              'w-full grow flex items-center justify-center mt-2 py-3 border-t-2 border-dashed border-ink-black/10 text-on-surface-variant italic leading-snug [overflow-wrap:anywhere]',
+              featured ? 'text-[13px] md:text-[14px]' : 'text-[12px] md:text-[13px]',
+            )}
+          >
+            <p>&ldquo;{member.quote}&rdquo;</p>
+          </blockquote>
+        )}
         <div className="flex flex-wrap gap-1 mt-auto pt-2 justify-center">
           {member.skills.map((skill) => (
             <span

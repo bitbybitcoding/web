@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Users, Heart, Star, Code2, Clock, Award } from 'lucide-react';
+import { leadership, tutors } from '../data/team';
 
 const benefits = [
   {
@@ -7,28 +8,28 @@ const benefits = [
     title: 'Make a Real Impact',
     description:
       'Help underprivileged youth gain coding skills that open doors to future opportunities. Every lesson you teach changes a life.',
-    color: 'bg-tertiary',
+    color: 'bg-tertiary text-on-primary',
   },
   {
     icon: Users,
     title: 'Join a Community',
     description:
       'Be part of a tight-knit team of passionate tutors, educators, and computing professionals who share your drive.',
-    color: 'bg-secondary',
+    color: 'bg-secondary text-on-primary',
   },
   {
     icon: Code2,
     title: 'Sharpen Your Skills',
     description:
       'Teaching is the best way to learn. Reinforce your own knowledge while developing leadership and communication skills.',
-    color: 'bg-primary',
+    color: 'bg-primary text-on-primary',
   },
   {
     icon: Award,
     title: 'Build Your Portfolio',
     description:
       'Gain meaningful volunteer experience and references. Great for university applications and future careers.',
-    color: 'bg-primary-container',
+    color: 'bg-primary-container text-on-primary',
   },
   {
     icon: Clock,
@@ -42,27 +43,15 @@ const benefits = [
     title: 'Recognition',
     description:
       'Receive certificates of appreciation and public recognition for your contributions to the community.',
-    color: 'bg-surface-container-high',
+    color: 'bg-surface-container-high text-ink-black',
   },
 ];
 
-const testimonials = [
-  {
-    quote: "Tutoring at BbB has been one of the most rewarding experiences. Seeing students go from 'I can't code' to building their own projects is incredible.",
-    name: 'Brian Lim',
-    role: 'VP & Co-Founder',
-  },
-  {
-    quote: "The energy in our sessions is amazing. Students are genuinely excited to learn, and that makes every Saturday worth it.",
-    name: 'Pratik Ghosh',
-    role: 'Head of Curriculum',
-  },
-  {
-    quote: "I started as a tutor and now I lead our Python curriculum. BbB gave me leadership experience I couldn't have gotten anywhere else.",
-    name: 'Yixiang Fan',
-    role: 'Head of Python',
-  },
-];
+// Quotes come from src/data/team.ts, so they always match the Team page.
+const featuredTutors = ['Brian Lim', 'Pratik Ghosh', 'Yixiang Fan'];
+const testimonials = [...leadership, ...tutors].filter(
+  (member) => member.quote && featuredTutors.includes(member.name),
+);
 
 export function TutorPage() {
   return (
@@ -109,7 +98,7 @@ export function TutorPage() {
                 <div
                   className={`w-10 h-10 md:w-12 md:h-12 ${benefit.color} wiggly-border-thin flex items-center justify-center`}
                 >
-                  <benefit.icon className="w-5 h-5 md:w-6 md:h-6 text-on-primary" />
+                  <benefit.icon className="w-5 h-5 md:w-6 md:h-6" />
                 </div>
                 <h3 className="font-display text-[16px] md:text-[18px] font-bold text-ink-black">
                   {benefit.title}
@@ -128,9 +117,13 @@ export function TutorPage() {
         <div className="max-w-container mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
             <div>
-              <h2 className="font-display text-[24px] md:text-[28px] text-ink-black mb-6">
+              <h2 className="font-display text-[24px] md:text-[28px] text-ink-black mb-3">
                 What We&apos;re Looking For
               </h2>
+              <p className="text-on-surface-variant text-[14px] md:text-[15px] leading-relaxed mb-6">
+                We welcome industry professionals, students with coding experience, and passionate senior learners
+                who want to make a difference.
+              </p>
               <ul className="space-y-4">
                 {[
                   'Passion for coding and teaching',

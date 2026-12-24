@@ -1,6 +1,6 @@
 import { HeartHandshake, Route, Users, Info } from 'lucide-react';
-import { useTallyEmbed } from '../hooks/useTallyEmbed';
-import { currentTerm, nextTerm, newsletterFormId, isRegistrationOpen } from '../data/currentTerm';
+import { TallyForm } from '../components/TallyForm';
+import { currentTerm, nextTerm, newsletterFormId } from '../data/currentTerm';
 
 const benefits = [
   {
@@ -20,8 +20,24 @@ const benefits = [
   },
 ];
 
+/** Status chip and opening sentence for when nobody can sign up. */
+function closedNotice(): { chip: string; status: string } {
+  // Once sign-ups for the next term have ended, that is the news; until then, talk about the running term.
+  const nextHasEnded = nextTerm?.registration === 'full' || nextTerm?.registration === 'closed';
+  const term = nextTerm && nextHasEnded ? nextTerm : currentTerm;
+  if (term.registration === 'full') {
+    return {
+      chip: `${term.name} is full`,
+      status: term === currentTerm ? `${term.name} is full and already underway.` : `${term.name} is full.`,
+    };
+  }
+  return { chip: `${term.name} registration closed`, status: `Registration for ${term.name} has closed.` };
+}
+
 export function ApplicationPage() {
-  useTallyEmbed();
+  const openTerm = nextTerm?.registration === 'open' ? nextTerm : null;
+  const upcomingTerm = nextTerm?.registration === 'upcoming' ? nextTerm : null;
+  const notice = closedNotice();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -29,9 +45,12 @@ export function ApplicationPage() {
         <div className="w-full max-w-6xl min-h-[500px] md:min-h-[650px] bg-surface wiggly-border hard-shadow-lg grid grid-cols-1 lg:grid-cols-12 overflow-hidden relative">
           {/* Left Column - Tally Form */}
           <div className="lg:col-span-7 p-4 sm:p-6 md:p-10 lg:p-12 flex flex-col relative bg-surface">
-            {isRegistrationOpen ? (
+            {openTerm ? (
               <>
                 <div className="mb-4 md:mb-6">
+                  <span className="inline-block bg-bit-green text-ink-black font-label font-bold text-[11px] md:text-[12px] uppercase tracking-wider px-3 py-1 border-2 border-ink-black organic-blob-1 mb-3">
+                    {openTerm.name} sign-ups open
+                  </span>
                   <h1 className="text-[24px] sm:text-[28px] md:text-[36px] lg:text-[48px] font-display font-bold mb-2 md:mb-3 text-ink-black tracking-tight leading-tight">
                     Start Your Journey
                   </h1>
@@ -40,16 +59,10 @@ export function ApplicationPage() {
                   </p>
                 </div>
                 <div className="flex-grow bg-surface-container-low rounded wiggly-border-thin p-3 md:p-4">
-                  <iframe
-                    data-tally-src={`https://tally.so/embed/${currentTerm.registrationFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
-                    loading="lazy"
-                    width="100%"
-                    height="1950"
-                    frameBorder="0"
-                    marginHeight={0}
-                    marginWidth={0}
-                    title={`Bit by Bit Coding ${currentTerm.name} — Register`}
-                    className="w-full h-[1400px] md:h-[1950px]"
+                  <TallyForm
+                    formId={openTerm.registrationFormId}
+                    title={`Bit by Bit Coding ${openTerm.name} — Register`}
+                    height={1950}
                   />
                 </div>
               </>
@@ -57,17 +70,14 @@ export function ApplicationPage() {
               <>
                 <div className="mb-4 md:mb-6">
                   <span className="inline-block bg-bit-green text-ink-black font-label font-bold text-[11px] md:text-[12px] uppercase tracking-wider px-3 py-1 border-2 border-ink-black organic-blob-1 mb-3">
-                    {currentTerm.registration === 'full' ? `${currentTerm.name} is full` : `${currentTerm.name} registration closed`}
+                    {notice.chip}
                   </span>
                   <h1 className="text-[24px] sm:text-[28px] md:text-[36px] lg:text-[48px] font-display font-bold mb-2 md:mb-3 text-ink-black tracking-tight leading-tight">
                     Thanks for your interest!
                   </h1>
                   <p className="text-on-surface-variant text-[14px] md:text-[16px] leading-relaxed">
-                    {currentTerm.registration === 'full'
-                      ? `${currentTerm.name} is full and already underway. `
-                      : `Registration for ${currentTerm.name} has closed. `}
-                    To keep our teaching quality high and make sure tutors can help every student, class sizes are limited.
-                    {nextTerm && ` ${nextTerm.name} is expected in ${nextTerm.expected}.`}
+                    {notice.status} To keep our teaching quality high and make sure tutors can help every student, class sizes are limited.
+                    {upcomingTerm && ` ${upcomingTerm.name} is expected in ${upcomingTerm.startMonth}.`}
                   </p>
                 </div>
                 <div className="bg-surface-container-low rounded wiggly-border-thin p-4 md:p-6">
@@ -77,17 +87,7 @@ export function ApplicationPage() {
                   <p className="text-on-surface-variant text-[13px] md:text-[14px] mb-3">
                     Join our mailing list and we&apos;ll let you know as soon as sign-ups for the next term open.
                   </p>
-                  <iframe
-                    data-tally-src={`https://tally.so/embed/${newsletterFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
-                    loading="lazy"
-                    width="100%"
-                    height="638"
-                    frameBorder="0"
-                    marginHeight={0}
-                    marginWidth={0}
-                    title="Bit by Bit Coding — Newsletter"
-                    className="w-full"
-                  />
+                  <TallyForm formId={newsletterFormId} title="Bit by Bit Coding — Newsletter" height={638} />
                 </div>
               </>
             )}
@@ -119,12 +119,12 @@ export function ApplicationPage() {
               <div className="bg-white/10 border border-white/30 p-4 md:p-6 wiggly-border-thin">
                 <h4 className="text-white font-bold text-[11px] md:text-[12px] mb-2 uppercase tracking-wider flex items-center gap-2">
                   <Info className="w-4 h-4" />
-                  {isRegistrationOpen ? 'Upcoming Intake' : 'Term Update'}
+                  {openTerm ? 'Upcoming Intake' : 'Term Update'}
                 </h4>
-                {isRegistrationOpen ? (
+                {openTerm ? (
                   <p className="text-[12px] md:text-[13px] text-white/90 leading-relaxed">
-                    {currentTerm.name} starts on{' '}
-                    <span className="text-white font-bold border-b border-white/50">{currentTerm.startDate}</span>.
+                    Our next Python cohort starts{' '}
+                    <span className="text-white font-bold border-b border-white/50">{openTerm.startMonth}</span>.
                     Slots are limited to ensure quality mentorship ratios.
                   </p>
                 ) : (
@@ -132,8 +132,8 @@ export function ApplicationPage() {
                     {currentTerm.name} started on {currentTerm.startDate}.
                     {nextTerm ? (
                       <>
-                        {' '}Our next intake, {nextTerm.name}, is expected in{' '}
-                        <span className="text-white font-bold border-b border-white/50">{nextTerm.expected}</span>.
+                        {' '}Our next intake, {nextTerm.name}, {upcomingTerm ? 'is expected in' : 'starts in'}{' '}
+                        <span className="text-white font-bold border-b border-white/50">{nextTerm.startMonth}</span>.
                       </>
                     ) : (
                       ' Dates for the next intake will be announced soon.'

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Users, Heart, GraduationCap, Target, TrendingUp, BookOpen, Rocket, Tent, Code2, Presentation, Sparkles, CalendarClock, ArrowRight, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { currentTerm, nextTerm } from '../data/currentTerm';
+import { currentTerm, nextTerm, type NextTerm } from '../data/currentTerm';
 import { impactStats, impactCohort, impactSampleSize } from '../data/impactStats';
 import { CountUp } from '../components/CountUp';
 import { CommunityStories } from '../components/CommunityStories';
@@ -18,7 +18,7 @@ type Milestone = {
 const milestones: Milestone[] = [
   { date: 'January 2026', event: 'Bit by Bit Coding founded', description: 'A group of passionate computing students came together with a mission.', icon: Rocket },
   { date: 'March 2026', event: 'First Bootcamp', description: 'Held our inaugural bootcamp at CSM Academy International, introducing coding to prospective students.', icon: Tent },
-  { date: 'March 2026', event: 'Term 1: First Python Cohort', description: 'Launched our first structured Python pathway with 20 students.', icon: Code2 },
+  { date: 'April 2026', event: 'Term 1: First Python Cohort', description: 'Launched our first structured Python pathway with 20 students.', icon: Code2 },
   { date: 'July 2026', event: 'Term 2 Begins', description: 'Our second 12-week Python course kicked off, with weekly classes and mentor chats running through October.', icon: BookOpen },
   { date: 'October 2026', event: 'Term 2 Student Showcase', description: 'Students presented their final Python projects to judges, parents and peers to close out the term.', icon: Presentation },
   // The current term comes from src/data/currentTerm.ts. When a new term starts, move this entry
@@ -41,7 +41,33 @@ const bentoItems = [
   { title: 'Real Projects', description: 'Build real applications, not just toy programs.', icon: BookOpen, size: 'medium', color: 'bg-surface-container-low' },
 ];
 
+/** Wording of the next-term card at the end of the timeline, for each registration stage. */
+function nextTermTeaser(term: NextTerm): { date: string; text: string; cta: string } {
+  const starts = `Starts ${term.startMonth}`;
+  const joinList = 'Join our mailing list to hear when sign-ups open for the term after.';
+  switch (term.registration) {
+    case 'open':
+      return {
+        date: starts,
+        text: `Sign-ups are open for our next ${term.weeks}-week ${term.course} course.`,
+        cta: 'Register now',
+      };
+    case 'full':
+      return { date: starts, text: `${term.name} is full. ${joinList}`, cta: 'Get notified' };
+    case 'closed':
+      return { date: starts, text: `Registration has closed. ${joinList}`, cta: 'Get notified' };
+    case 'upcoming':
+      return {
+        date: `Coming ${term.startMonth}`,
+        text: 'The next chapter starts soon. Join our mailing list to hear the moment sign-ups open.',
+        cta: 'Get notified',
+      };
+  }
+}
+
 export function ImpactPage() {
+  const teaser = nextTerm && nextTermTeaser(nextTerm);
+
   return (
     <div className="flex flex-col">
       {/* Hero */}
@@ -169,7 +195,7 @@ export function ImpactPage() {
           </ol>
 
           {/* Next term teaser (from src/data/currentTerm.ts) */}
-          {nextTerm && (
+          {nextTerm && teaser && (
             <div className="relative max-w-4xl mx-auto pt-10 md:pt-12">
               {/* Dashed continuation of the spine */}
               <span
@@ -201,19 +227,19 @@ export function ImpactPage() {
                     )}
                   />
                   <span className="text-primary text-[11px] md:text-[12px] font-label font-bold uppercase tracking-wider">
-                    Coming {nextTerm.expected}
+                    {teaser.date}
                   </span>
                   <h3 className="font-display text-[17px] md:text-[20px] font-bold text-ink-black mt-1 mb-2">
                     {nextTerm.name}
                   </h3>
                   <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed mb-4">
-                    The next chapter starts soon. Join our mailing list to hear the moment sign-ups open.
+                    {teaser.text}
                   </p>
                   <Link
                     to="/apply"
                     className="inline-flex items-center gap-1.5 bg-bit-green text-ink-black font-label font-bold text-[12px] md:text-[13px] px-4 py-2 border-2 border-ink-black wiggly-border hard-shadow-sm hover-wiggle"
                   >
-                    Get notified
+                    {teaser.cta}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

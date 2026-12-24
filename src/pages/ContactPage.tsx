@@ -88,7 +88,7 @@ export function ContactPage() {
                     marginHeight={0}
                     marginWidth={0}
                     title="Bit by Bit Coding — Contact"
-                    className="w-full h-[700px] md:h-[842px]"
+                    className="w-full"
                   />
                 </div>
               </div>

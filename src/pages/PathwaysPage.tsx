@@ -1,25 +1,25 @@
 import { Link } from 'react-router-dom';
 import { Route, CheckCircle2, GraduationCap, Bot, ArrowRight } from 'lucide-react';
+import { currentTerm, nextTerm, isRegistrationOpen } from '../data/currentTerm';
 
 const pythonSubBranches = [
   {
     title: 'Python Taster',
-    description: 'New to Python? Start here! Our beginner-friendly 4-week Python basics taster module is a fun way for prospective students to learn Python fundamentals and build simple projects.',
+    description: 'New to Python? Start here! Our beginner-friendly 4-week Python basics taster module is a fun way for prospective students to learn Python fundamentals and build simple projects while deciding if they want to commit to the core.',
     duration: '4 weeks',
     status: 'active',
     skills: ['Variables', 'Operators', 'Input & Output', 'Loops', 'Control Flow', 'Simple Data Structures'],
   },
   {
     title: 'Python: Beginner \u2192 Intermediate',
-    description: "Students who clear the 4-week taster are invited to master the core concepts of Python in the next 12 weeks. Build your first command-line applications, learn modularity, and understand algorithmic thinking.",
+    description: "Students who clear the 4-week taster are invited to master the core concepts of Python in the next 12 weeks. Build your first command-line applications, learn how modularity is Python's superpower, and understand algorithmic thinking. At the end of the module, participate in a mini-hackathon to see how far you can take your learning.",
     duration: '12 weeks',
     status: 'active',
-    skills: ['Functions', 'File I/O', 'CSV Module', 'Binary & Hexadecimal', 'Algorithms'],
+    skills: ['Functions', 'File I/O', 'CSV Module', 'Binary & Hexadecimal Encoding', 'Algorithms'],
   },
   {
     title: 'Python: Intermediate \u2192 Advanced',
-    description: "Take your Python skills to the web. Learn how to build back-end services with Flask and connect them to HTML/CSS front-ends. Learn to design and manage relational databases.",
-    duration: 'Coming Soon',
+    description: "Take your Python skills to the web. Learn how to build back-end services with Flask and connect them to HTML/CSS front-ends. Learn to design, query, and manage relational databases to power your applications. After this module, you'll be ready to build your big, powerful apps.",
     status: 'coming-soon',
     skills: ['Flask', 'HTML', 'CSS', 'SQLAlchemy', 'SQL', 'Database Design', 'ORM'],
   },
@@ -54,7 +54,7 @@ const otherPathways = [
 
 const placementSteps = [
   { number: 1, title: 'Apply', description: 'Fill out the quick application form to join the programme.' },
-  { number: 2, title: 'Interview', description: 'Complete a quick, informal interview. No coding experience required.' },
+  { number: 2, title: 'Interview', description: 'Complete a quick, informal interview to help us get to know you better. No coding experience required.' },
   { number: 3, title: 'Place', description: 'Get matched to the perfect module based on your current skill level.' },
 ];
 
@@ -65,7 +65,7 @@ export function PathwaysPage() {
       <section className="flex flex-col items-center text-center gap-4 md:gap-6 py-12 md:py-16 px-4 sm:px-6 max-w-container mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 wiggly-border-thin font-label font-bold text-[12px] text-primary tracking-wide uppercase">
           <span className="w-2 h-2 rounded-full bg-bit-green animate-pulse" />
-          2026 Intake Open
+          {isRegistrationOpen && nextTerm ? `${nextTerm.name} sign-ups open` : `${currentTerm.name} in progress`}
         </div>
         <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black leading-tight max-w-4xl">
           Structured Pathways for{' '}
@@ -130,7 +130,9 @@ export function PathwaysPage() {
                         {branch.title}
                       </h3>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] md:text-[12px] text-on-surface-variant font-label">{branch.duration}</span>
+                        {branch.duration && (
+                          <span className="text-[11px] md:text-[12px] text-on-surface-variant font-label">{branch.duration}</span>
+                        )}
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 wiggly-border-thin text-[11px] md:text-[12px] font-label font-bold ${
                           branch.status === 'active'
                             ? 'bg-bit-green/10 text-ink-black border-bit-green'
@@ -186,9 +188,10 @@ export function PathwaysPage() {
                       <p.icon className="w-4 h-4 md:w-5 md:h-5 text-on-primary" />
                     </div>
                     <h4 className="font-display font-bold text-ink-black mb-1 text-[15px] md:text-[16px]">{p.title}</h4>
-                    <span className="inline-block text-[10px] md:text-[11px] font-label font-bold px-2 py-0.5 bg-surface-container-high wiggly-border-thin mb-2">
-                      {p.level}
-                    </span>
+                    <div className="flex flex-wrap gap-1.5 mb-2 text-[10px] md:text-[11px] font-label font-bold">
+                      <span className="px-2 py-0.5 bg-surface-container-high wiggly-border-thin">{p.level}</span>
+                      <span className="px-2 py-0.5 bg-primary-fixed text-primary wiggly-border-thin">{p.status}</span>
+                    </div>
                     <p className="text-on-surface-variant text-[12px] md:text-[13px] leading-relaxed">{p.description}</p>
                   </div>
                 ))}
@@ -234,7 +237,8 @@ export function PathwaysPage() {
                 <div>
                   <h4 className="text-[20px] md:text-[24px] font-display font-bold text-ink-black">Free</h4>
                   <p className="text-[12px] md:text-[13px] text-on-surface-variant mt-1 leading-snug">
-                    Our curriculum is completely free for all youths aged 13–22 who are passionate about learning to code.
+                    Our curriculum is completely free for all youths aged 13–22 who are passionate about learning to code,
+                    and eager to use their coding skills to make a difference.
                   </p>
                 </div>
               </div>

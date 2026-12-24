@@ -69,7 +69,7 @@ export function PartnersPage() {
       <section className="px-4 sm:px-6 pb-12 md:pb-16 max-w-container mx-auto">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-[22px] md:text-[28px] text-ink-black">
-            Key Partner
+            Main Partner
           </h2>
         </div>
         <PartnerCard partner={mainPartner} featured />
@@ -98,7 +98,7 @@ export function PartnersPage() {
       <section className="px-4 sm:px-6 pb-12 md:pb-16 max-w-container mx-auto">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-[20px] md:text-[24px] text-ink-black">
-            Supporting Partners
+            Supporting through BAGUS
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">

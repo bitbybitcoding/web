@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { impactStats, impactCohort, impactSampleSize } from '../data/impactStats';
 import { CountUp } from '../components/CountUp';
+import { TallyForm } from '../components/TallyForm';
+import { currentTerm, nextTerm, newsletterFormId, isRegistrationOpen } from '../data/currentTerm';
+import { partnerLogoWall } from '../data/partners';
 import {
   ArrowRight,
   Quote,
@@ -8,6 +11,7 @@ import {
   BookOpen,
   Cpu,
   Hash,
+  Mail,
 } from 'lucide-react';
 
 
@@ -43,7 +47,7 @@ const pathways = [
     title: 'Python Core',
     description: 'From first line of code to building real apps. A structured, multi-phase pathway.',
     icon: BookOpen,
-    status: 'Accepting',
+    status: isRegistrationOpen && nextTerm ? `${nextTerm.name} sign-ups open` : `${currentTerm.name} in progress`,
     statusColor: 'bg-bit-green text-ink-black',
     color: 'bg-primary',
   },
@@ -63,12 +67,6 @@ const pathways = [
     statusColor: 'bg-surface-container-high text-on-surface-variant',
     color: 'bg-tertiary',
   },
-];
-
-const partnerLogos = [
-  'BAGUS Together', '*SCAPE', 'SGPO', 'Educado SDC', 'VJC',
-  'Stick\'Em', 'CSM Academy', 'Soristic', 'WeWork', 'Dibs',
-  'Club Rainbow', 'NVPC', 'Temasek Foundation', 'Tote Board',
 ];
 
 const assetBase = '/assets';
@@ -116,6 +114,12 @@ export function HomePage() {
               Explore Pathways
             </Link>
           </div>
+          <p className="text-on-surface-variant text-[14px] md:text-[15px]">
+            Already know how to code?{' '}
+            <Link to="/tutor" className="text-primary font-label font-bold underline hover:text-tertiary transition-colors">
+              Become a Tutor
+            </Link>
+          </p>
         </div>
 
         <div className="lg:col-span-5 relative">
@@ -285,16 +289,26 @@ export function HomePage() {
               Organizations that share our mission of accessible coding education.
             </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-3 md:gap-4">
-            {partnerLogos.map((name, i) => (
-              <div
-                key={i}
-                className="bg-surface px-4 md:px-6 py-2.5 md:py-3 wiggly-border-thin hard-shadow-sm text-ink-black font-label font-bold text-[12px] md:text-[13px] hover-wiggle"
-              >
-                {name}
-              </div>
+          <ul className="flex flex-wrap justify-center gap-3 md:gap-4">
+            {partnerLogoWall.map((partner) => (
+              <li key={partner.name}>
+                <a
+                  href={partner.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={partner.name}
+                  className="flex items-center justify-center w-[92px] h-[72px] md:w-32 md:h-24 p-2.5 md:p-3 bg-surface-container-lowest wiggly-border-thin hard-shadow-sm hover-wiggle"
+                >
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    loading="lazy"
+                    className="max-w-full max-h-full object-contain"
+                  />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="text-center mt-6 md:mt-8">
             <Link
               to="/partners"
@@ -302,6 +316,22 @@ export function HomePage() {
             >
               View all partners <ArrowRight className="w-4 h-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section id="newsletter" className="pt-14 md:pt-20 px-4 sm:px-6 scroll-mt-24">
+        <div className="max-w-3xl mx-auto bg-surface p-6 md:p-10 wiggly-border hard-shadow-lg">
+          <div className="text-center mb-6 md:mb-8">
+            <Mail className="w-8 h-8 md:w-10 md:h-10 text-primary mx-auto mb-3" aria-hidden="true" />
+            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">Stay Updated</h2>
+            <p className="text-on-surface-variant text-[14px] md:text-[16px] mt-3 max-w-lg mx-auto leading-relaxed">
+              Join our mailing list to get notified when new cohorts open and receive updates about our mission.
+            </p>
+          </div>
+          <div className="bg-surface-container-low wiggly-border-thin p-4 md:p-6">
+            <TallyForm formId={newsletterFormId} title="Bit by Bit — Newsletter" height={638} />
           </div>
         </div>
       </section>

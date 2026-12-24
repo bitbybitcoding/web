@@ -13,6 +13,8 @@ interface BlogPost {
   readTime: string;
   category: string;
   image: string;
+  /** Where the post was first published, if not here */
+  original?: { url: string; label: string };
   content: ReactNode;
 }
 
@@ -26,6 +28,10 @@ const blogPosts: Record<string, BlogPost> = {
     readTime: '8 min read',
     category: 'Opinion',
     image: `${assetBase}/bootcamp_photo.webp`,
+    original: {
+      url: 'https://resonanceblog.net/post/why-we-founded-bit-by-bit-coding',
+      label: 'Read the post on Resonance Blog',
+    },
     content: (
       <>
         <p>
@@ -370,7 +376,7 @@ const blogPosts: Record<string, BlogPost> = {
 
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
-  const post = slug ? blogPosts[slug] : null;
+  const post = slug && Object.prototype.hasOwnProperty.call(blogPosts, slug) ? blogPosts[slug] : null;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -378,15 +384,19 @@ export function BlogPostPage() {
 
   if (!post) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] py-20 px-4">
+      <div className="flex flex-col items-center justify-center min-h-[60vh] py-20 px-4 text-center">
         <h1 className="font-display text-[28px] sm:text-[36px] md:text-[48px] text-ink-black mb-4">
           Post Not Found
         </h1>
+        <p className="text-on-surface-variant text-[16px] md:text-[18px] max-w-md leading-relaxed mb-8">
+          We couldn&apos;t find that blog post. It may have moved, or the link might be broken.
+        </p>
         <Link
           to="/blog"
-          className="text-primary hover:text-tertiary underline font-label font-bold"
+          className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle"
         >
-          Return to Blog
+          <ArrowLeft className="w-4 h-4" />
+          Back to Blog
         </Link>
       </div>
     );
@@ -394,7 +404,7 @@ export function BlogPostPage() {
 
   return (
     <div className="flex flex-col">
-      <main className="py-12 md:py-16 px-4 sm:px-6 max-w-3xl mx-auto w-full">
+      <div className="py-12 md:py-16 px-4 sm:px-6 max-w-3xl mx-auto w-full">
         {/* Back Button */}
         <Link
           to="/blog"
@@ -471,6 +481,17 @@ export function BlogPostPage() {
                   www.bbbcoding.org
                   <ExternalLink className="w-3 h-3" />
                 </a>
+                {post.original && (
+                  <a
+                    href={post.original.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-primary hover:text-tertiary transition-colors font-label font-bold"
+                  >
+                    {post.original.label}
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -486,7 +507,7 @@ export function BlogPostPage() {
             All Blog Posts
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,34 +1,32 @@
-import { Newspaper, Download, ExternalLink, FileText, Image, Megaphone } from 'lucide-react';
+import { Newspaper, Download, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { leadership, tutors } from '../data/team';
 
 const keyFacts = [
   { label: 'Founded', value: 'January 2026' },
   { label: 'Location', value: 'Singapore' },
-  { label: 'Students Reached', value: '1,240+' },
-  { label: 'Volunteer Tutors', value: '15+' },
+  { label: 'Volunteer Tutors', value: String(leadership.length + tutors.length) },
   { label: 'Cost to Students', value: 'Free, forever' },
   { label: 'Age Range', value: '13–22 years old' },
 ];
 
-const assets = [
-  {
-    icon: FileText,
-    title: 'Brand Fact Sheet',
-    description: 'Key facts, figures, and mission overview for media use.',
-    format: 'PDF',
-  },
-  {
-    icon: Image,
-    title: 'Logo Pack',
-    description: 'Official Bit by Bit Coding logos in various formats.',
-    format: 'ZIP',
-  },
-  {
-    icon: Megaphone,
-    title: 'Press Release Template',
-    description: 'Template for writing about BbB events and milestones.',
-    format: 'DOCX',
-  },
+const logoPng = '/assets/logo.png';
+
+const brandColours = [
+  { name: 'Bit Lavender', hex: '#8C52FF' },
+  { name: 'Bit Red', hex: '#FF526E' },
+  { name: 'Bit Green', hex: '#C5FF52' },
+  { name: 'Bit Turquoise', hex: '#52FFE2' },
+  { name: 'Bit Marble', hex: '#F6F4F0' },
+];
+
+const fonts = [
+  'Playfair Display',
+  'Georgia',
+  'Tahoma',
+  'Times New Roman',
+  'Helvetica Now',
+  'Atkinson Hyperlegible',
 ];
 
 export function PressPage() {
@@ -85,11 +83,11 @@ export function PressPage() {
           <h2 className="font-display text-[24px] md:text-[28px] text-ink-black mb-6 md:mb-8 text-center">
             Key Facts
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-3xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-3 md:gap-4 max-w-3xl mx-auto">
             {keyFacts.map((fact, i) => (
               <div
                 key={i}
-                className={`bg-surface p-4 md:p-5 wiggly-border hard-shadow text-center hover-wiggle transform ${
+                className={`w-[calc(50%-6px)] md:w-[calc(33.333%-11px)] bg-surface p-4 md:p-5 wiggly-border hard-shadow text-center hover-wiggle transform ${
                   i % 3 === 0 ? '-rotate-1' : i % 3 === 2 ? 'rotate-1' : ''
                 }`}
               >
@@ -105,40 +103,63 @@ export function PressPage() {
         </div>
       </section>
 
-      {/* Downloadable Assets */}
+      {/* Media kit */}
       <section className="py-12 md:py-16 px-4 sm:px-6 bg-surface-container-low border-y-2 border-ink-black/10">
-        <div className="max-w-container mx-auto">
-          <h2 className="font-display text-[24px] md:text-[28px] text-ink-black mb-6 md:mb-8 text-center">
+        <div className="max-w-4xl mx-auto flex flex-col gap-6 md:gap-8">
+          <h2 className="font-display text-[24px] md:text-[28px] text-ink-black text-center">
             Media Kit & Assets
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 max-w-4xl mx-auto">
-            {assets.map((asset, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-5 md:p-6 wiggly-border hard-shadow hover-wiggle flex flex-col items-center text-center gap-4 transform ${
-                  i % 3 === 0 ? '-rotate-1' : i % 3 === 2 ? 'rotate-1' : ''
-                }`}
+
+          <div className="bg-surface p-6 md:p-8 wiggly-border hard-shadow flex flex-col sm:flex-row items-center gap-6 md:gap-8">
+            <div className="w-32 h-32 md:w-36 md:h-36 shrink-0 bg-surface-container-lowest wiggly-border-thin p-2">
+              <img src="/assets/logo.webp" alt="Bit by Bit Coding logo" className="w-full h-full object-contain" />
+            </div>
+            <div className="text-center sm:text-left">
+              <h3 className="font-display text-[18px] md:text-[20px] font-bold text-ink-black mb-1">Logo</h3>
+              <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed mb-4">
+                PNG with a transparent background, 1024 × 1024 px.
+              </p>
+              <a
+                href={logoPng}
+                download="bit-by-bit-coding-logo.png"
+                className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-5 md:px-6 py-2.5 md:py-3 wiggly-border hard-shadow-sm hover-wiggle"
               >
-                <div className="w-12 h-12 md:w-14 md:h-14 bg-primary-fixed wiggly-border-thin flex items-center justify-center">
-                  <asset.icon className="w-6 h-6 md:w-7 md:h-7 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[15px] md:text-[16px] font-bold text-ink-black mb-1">
-                    {asset.title}
-                  </h3>
-                  <p className="text-on-surface-variant text-[12px] md:text-[13px] leading-relaxed mb-3">
-                    {asset.description}
-                  </p>
-                  <span className="inline-block bg-surface-container-high px-3 py-1 text-[11px] font-label font-bold text-on-surface-variant wiggly-border-thin">
-                    {asset.format}
-                  </span>
-                </div>
-                <span className="mt-auto flex items-center gap-2 text-on-surface-variant font-label font-bold text-[12px] md:text-[13px] opacity-60 cursor-not-allowed">
-                  <Download className="w-4 h-4" />
-                  Coming Soon
-                </span>
-              </div>
-            ))}
+                <Download className="w-4 h-4" />
+                Download PNG
+              </a>
+            </div>
+          </div>
+
+          <div className="bg-surface p-6 md:p-8 wiggly-border hard-shadow">
+            <h3 className="font-display text-[18px] md:text-[20px] font-bold text-ink-black mb-4 text-center sm:text-left">
+              Brand Colours
+            </h3>
+            <ul className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {brandColours.map((colour) => (
+                <li key={colour.hex} className="text-center last:col-span-2 md:last:col-span-1">
+                  {/* Published brand values, so set from the data rather than from theme tokens */}
+                  <div className="h-16 md:h-20 wiggly-border" style={{ backgroundColor: colour.hex }} />
+                  <p className="font-label font-bold text-[13px] md:text-[14px] text-ink-black mt-2">{colour.name}</p>
+                  <p className="font-label text-[12px] md:text-[13px] text-on-surface-variant select-all">{colour.hex}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-surface p-6 md:p-8 wiggly-border hard-shadow">
+            <h3 className="font-display text-[18px] md:text-[20px] font-bold text-ink-black mb-4 text-center sm:text-left">
+              Typography
+            </h3>
+            <ul className="flex flex-wrap justify-center sm:justify-start gap-2 md:gap-3">
+              {fonts.map((font) => (
+                <li
+                  key={font}
+                  className="bg-surface-container-high text-ink-black font-label font-bold text-[13px] md:text-[14px] px-4 py-1.5 wiggly-border-thin"
+                >
+                  {font}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

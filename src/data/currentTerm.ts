@@ -1,49 +1,101 @@
 /**
- * Single source of truth for the current term.
+ * Which term is running, and which term people can sign up for next.
  *
- * Update this file when a term opens, fills up or a new one is announced.
- * It drives the announcement bar, the Apply page and the "Our Journey"
- * timeline on the Impact page.
+ * This is the only file to edit when a term changes. The announcement bar, the
+ * Apply page, the home page, the Pathways page and the "Our Journey" timeline
+ * on the Impact page all read from here.
  *
- *   registration: 'open'   → banner invites sign-ups, Apply page shows the registration form
- *   registration: 'full'   → banner says the term is full, Apply page shows the newsletter form
- *   registration: 'closed' → same as 'full', worded as "registration has closed"
+ *   currentTerm = the term being taught right now
+ *   nextTerm    = the term after that, which people sign up for
+ *
+ * WHAT TO EDIT, STAGE BY STAGE
+ *
+ * 1. You know roughly when the next term is, but sign-ups aren't open yet
+ *    Fill in nextTerm and set   registration: 'upcoming'
+ *    The site says when the term is expected and offers the mailing list.
+ *
+ * 2. Sign-ups open
+ *    In nextTerm set            registration: 'open'
+ *    and                        registrationFormId: '<id>'
+ *    The id is the last part of the Tally link: https://tally.so/r/YjOE8B → 'YjOE8B'.
+ *    The Apply page now shows that form.
+ *
+ * 3. Sign-ups end
+ *    In nextTerm set            registration: 'full'    (no places left)
+ *    or                         registration: 'closed'  (deadline passed)
+ *    The Apply page goes back to the mailing list.
+ *
+ * 4. The next term's first lesson happens
+ *    Copy its details from nextTerm into currentTerm, and add startDate
+ *    (the day and month of the first lesson, e.g. '21 November').
+ *    Then fill nextTerm in for the term after, or, if nothing is planned yet, write
+ *                               export const nextTerm: NextTerm | null = null;
+ *    Finally, open src/pages/ImpactPage.tsx and add the term that just ended to
+ *    the `milestones` list so that it stays on the timeline.
+ *
+ * Keep the quote marks and commas as they are. If something is misspelt or
+ * missing, the build stops with an error that points to this file.
  */
 
-export type RegistrationStatus = 'open' | 'full' | 'closed';
+export type RegistrationStatus = 'upcoming' | 'open' | 'full' | 'closed';
 
-export interface TermInfo {
-  /** e.g. "Term 3" */
+export interface CurrentTerm {
+  /** e.g. 'Term 3' */
   name: string;
   /** Course taught this term */
   course: string;
   weeks: number;
-  /** Shown in sentences, e.g. "started on 21 November" */
+  /** Day and month of the first lesson, e.g. '21 November' */
   startDate: string;
-  /** Month + year for the timeline, e.g. "November 2026" */
+  /** Month and year of the first lesson, e.g. 'November 2026' */
   startMonth: string;
-  registration: RegistrationStatus;
-  /** Tally form ID for student registration (https://tally.so/r/<id>) */
-  registrationFormId: string;
+  /** Why nobody can join the running term any more */
+  registration: 'full' | 'closed';
 }
 
-export const currentTerm: TermInfo = {
+interface NextTermDetails {
+  /** e.g. 'Term 4' */
+  name: string;
+  /** Course taught that term */
+  course: string;
+  weeks: number;
+  /** Month and year it starts, e.g. 'April 2027' */
+  startMonth: string;
+}
+
+/** An open term must have a sign-up form; at any other stage the form is optional. */
+export type NextTerm = NextTermDetails &
+  (
+    | { registration: 'open'; registrationFormId: string }
+    | { registration: Exclude<RegistrationStatus, 'open'>; registrationFormId?: string }
+  );
+
+export const currentTerm: CurrentTerm = {
   name: 'Term 3',
   course: 'Python Beginner to Intermediate',
   weeks: 12,
   startDate: '21 November',
   startMonth: 'November 2026',
   registration: 'full',
-  registrationFormId: 'pbQgXP',
 };
 
-/** The next term, if one has been announced. Set to null to hide it. */
-export const nextTerm: { name: string; expected: string } | null = {
+export const nextTerm: NextTerm | null = {
   name: 'Term 4',
-  expected: 'April 2027',
+  course: 'Python Beginner to Intermediate',
+  weeks: 12,
+  startMonth: 'April 2027',
+  registration: 'open',
+  registrationFormId: 'YjOE8B',
 };
 
-/** Tally newsletter form (from the prod site), used when registration isn't open. */
+/** Tally form for the mailing list (https://tally.so/r/EkPpQr) */
 export const newsletterFormId = 'EkPpQr';
 
-export const isRegistrationOpen = currentTerm.registration === 'open';
+/* ---------- Nothing below this line needs editing. ---------- */
+
+function acceptsSignUps(term: NextTerm | null): boolean {
+  return term?.registration === 'open';
+}
+
+/** True while people can sign up for the next term. */
+export const isRegistrationOpen = acceptsSignUps(nextTerm);
