@@ -1,7 +1,10 @@
+import { Link } from 'react-router-dom';
 import { BitCount, ButtonLink, Container, PageHeader, Section, Squares } from '../components/ui';
 import { CommunityStories } from '../components/CommunityStories';
+import { ReportTile } from '../components/report/ReportTile';
 import { CountUp } from '../components/CountUp';
 import { countedTo } from '../data/attendance';
+import { reports } from '../data/reports';
 import { currentTerm, nextTerm, type NextTerm } from '../data/currentTerm';
 import {
   confidentCount,
@@ -118,6 +121,21 @@ export function ImpactPage() {
           </dl>
         </Container>
       </section>
+
+      <Section title="Impact reports" lead="Each term and year in full: what happened, what went wrong and how we counted." tone="white">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          {reports.map((report) => (
+            <li key={report.slug}>
+              <ReportTile report={report} compact />
+            </li>
+          ))}
+        </ul>
+        <p className="type-body mt-8">
+          <Link to="/reports" className="link inline-block py-2">
+            See all reports
+          </Link>
+        </p>
+      </Section>
 
       {/* Counts, one square per person or reply */}
       <Section title="Who came, and what they told us" tone="tint">

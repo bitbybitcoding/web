@@ -50,6 +50,10 @@ squares below them are drawn from the counts.
 **Logo and wordmark:** replace `logo.png` or `wordmark.png` in `.github/assets` with a square, transparent PNG and run
 `pnpm run brand`. It rebuilds the page logo, the favicons, the share image and the Press page downloads.
 
+**A new impact report:** add its figures to `src/data/reports/`, an entry to `src/data/reports/index.ts`, a page to
+`src/pages/reports/`, a line to `src/pages/ReportPage.tsx`, its title to `src/lib/routeMeta.ts` and its URL to
+`public/sitemap.xml`. The steps and the building blocks are described in [AGENTS.md](AGENTS.md).
+
 **A new blog post:** add it to `src/pages/BlogPostPage.tsx` and `src/pages/BlogPage.tsx`, its title to
 `src/lib/routeMeta.ts` and its URL to `public/sitemap.xml`. `pnpm run check:routes` reports a missing title or sitemap entry.
 
@@ -59,6 +63,7 @@ squares below them are drawn from the counts.
 | --- | --- |
 | Terms, registration status, form IDs | `src/data/currentTerm.ts` |
 | Team, partners, stories, impact numbers | `src/data/` |
+| Impact reports: figures / pages / building blocks | `src/data/reports/` / `src/pages/reports/` / `src/components/report/` |
 | Pages, one file per route | `src/pages/` |
 | Navigation, Apply menu, footer, announcement bar, cookie banner | `src/components/` |
 | Page titles | `src/lib/routeMeta.ts` |
@@ -67,7 +72,8 @@ squares below them are drawn from the counts.
 
 ## Routes
 
-`/`, `/about`, `/pathways`, `/apply`, `/tutor`, `/team`, `/impact`, `/partners`, `/gallery`, `/press`, `/blog`,
+`/`, `/about`, `/pathways`, `/apply`, `/tutor`, `/team`, `/impact`, `/reports`, `/reports/:slug`,
+`/partners`, `/gallery`, `/press`, `/blog`,
 `/blog/:slug`, `/faq`, `/contact`, `/privacy`, `/terms`, `/consent`, `/child-policy`, `/conduct`
 
 Old `/#/page` and `/#about` links still work.

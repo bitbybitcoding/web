@@ -70,6 +70,7 @@ web/
     │   ├── CookieConsent.tsx   # Cookie consent banner
     │   ├── RouteMeta.tsx       # Per-route title, canonical URL and noindex
     │   ├── TallyForm.tsx       # Embedded Tally form
+    │   ├── report/             # The impact report kit (see section 6)
     │   ├── LegalPage.tsx       # Layout shared by the legal pages
     │   ├── ClassField.tsx      # Home page picture: one square per visit to class
     │   ├── CountUp.tsx         # Number that counts up when first seen
@@ -83,6 +84,9 @@ web/
     │   ├── ApplicationPage.tsx # /apply — embeds Tally form
     │   ├── TeamPage.tsx        # /team
     │   ├── ImpactPage.tsx      # /impact — figures, survey counts, timeline
+    │   ├── ReportsPage.tsx     # /reports — every impact report
+    │   ├── ReportPage.tsx      # /reports/:slug — picks the report's page
+    │   ├── reports/            # One bespoke page per report
     │   ├── BlogPage.tsx        # /blog
     │   ├── GalleryPage.tsx     # /gallery
     │   ├── FAQPage.tsx         # /faq — accordion
@@ -96,6 +100,7 @@ web/
     │   ├── team.ts             # Leadership, tutors and advisors
     │   ├── attendance.ts       # Students in each class, for the home page picture
     │   ├── impactStats.ts      # Impact numbers
+    │   ├── reports/            # Report registry (index.ts) and the figures of each report
     │   ├── stories.ts          # Student and community stories
     │   └── partners.ts         # Partner logos and metadata
     ├── hooks/                  # Custom React hooks
@@ -178,6 +183,29 @@ Read [DESIGN.md](DESIGN.md) before changing anything visual.
   `open`, `upcoming`, `full` or `closed`. Update it, not the individual pages, when a term opens,
   fills up or is announced.
 - **Team:** `src/data/team.ts`.
+
+### Impact reports
+
+`src/data/reports/index.ts` is the registry, newest first. The index page, the Impact page, the route check and the tests
+read it, so it holds plain data only. To add a report:
+
+1. A data file in `src/data/reports/` with its figures. Take attendance from `src/data/attendance.ts`; don't copy it.
+2. An entry in the registry, with `slug` on its own line and a `cover` drawn from the real squares.
+3. A page in `src/pages/reports/`, built from `src/components/report/`. Start with `ReportCover` and `ReportBar`, end with
+   `HowWeCounted` and `ReportPager`. `Year2026Report.tsx` is the reference; vary the layouts.
+4. A line in `src/pages/ReportPage.tsx`.
+5. A title in `src/lib/routeMeta.ts` and a URL in `public/sitemap.xml` (`pnpm run check:routes` checks both).
+
+The kit: `ReportCover`, `ReportBar`, `Chapter`, `ScrollFigure` with `MovingSquares` (squares that re-sort as you scroll),
+`SquareGrid`, `Chart` and `Legend`, `UnitRows`, `UnitColumns`, `BarRows`, `Figures`, `ReportTable`, `Quotes`, `Letter`,
+`HowWeCounted`, `ReportPager`. Each file has a comment showing how to use it.
+
+Content rules for reports:
+
+- Counts, with who was asked, not percentages. Keep the weaknesses. No funding pitch and no claims the figures can't carry.
+- No student names, schools of individuals, health details, or anything that points to one person. No square or
+  number may stand for a single student in a partner programme; join small groups.
+- Every chart needs a caption, its numbers in text, and categories that don't rely on colour alone.
 
 ---
 

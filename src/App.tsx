@@ -14,6 +14,8 @@ const PathwaysPage = lazy(() => import('./pages/PathwaysPage').then(m => ({ defa
 const ApplicationPage = lazy(() => import('./pages/ApplicationPage').then(m => ({ default: m.ApplicationPage })));
 const TeamPage = lazy(() => import('./pages/TeamPage').then(m => ({ default: m.TeamPage })));
 const ImpactPage = lazy(() => import('./pages/ImpactPage').then(m => ({ default: m.ImpactPage })));
+const ReportsPage = lazy(() => import('./pages/ReportsPage').then(m => ({ default: m.ReportsPage })));
+const ReportPage = lazy(() => import('./pages/ReportPage').then(m => ({ default: m.ReportPage })));
 const BlogPage = lazy(() => import('./pages/BlogPage').then(m => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const GalleryPage = lazy(() => import('./pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
@@ -86,6 +88,8 @@ export default function App() {
               <Route path="/apply" element={<ApplicationPage />} />
               <Route path="/team" element={<TeamPage />} />
               <Route path="/impact" element={<ImpactPage />} />
+              <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/reports/:slug" element={<ReportPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/gallery" element={<GalleryPage />} />

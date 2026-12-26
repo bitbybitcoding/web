@@ -53,6 +53,9 @@ export function Navigation() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
+  // Impact also looks current on the reports, which belong to it
+  const inSection = (path: string) => path === '/impact' && /^\/reports(\/|$)/i.test(location.pathname);
+
   return (
     <nav
       className={cn(
@@ -79,7 +82,7 @@ export function Navigation() {
                 <span
                   className={cn(
                     'px-0.5 underline-offset-[0.3em] decoration-2 decoration-primary',
-                    current ? 'here font-bold' : 'group-hover:underline',
+                    current || inSection(link.path) ? 'here font-bold' : 'group-hover:underline',
                   )}
                 >
                   {link.label}
@@ -123,7 +126,7 @@ export function Navigation() {
                   aria-current={current ? 'page' : undefined}
                   className="flex min-h-12 shrink-0 items-center border-b border-ink-black/10 last-of-type:border-b-0 font-display font-semibold text-[1.25rem]"
                 >
-                  <span className={cn('px-0.5', current && 'here')}>{link.label}</span>
+                  <span className={cn('px-0.5', (current || inSection(link.path)) && 'here')}>{link.label}</span>
                 </Link>
               );
             })}

@@ -10,6 +10,7 @@ export default {
       colors: {
         "ink-black": "#1A1A1A",
         "bit-green": "#C5FF52",
+        "bit-teal": "#009688",
         "primary": "#6f2de1",
         "primary-container": "#884efb",
         "primary-fixed": "#eaddff",

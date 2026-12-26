@@ -19,6 +19,7 @@ pixels off true. Nothing is tilted, wiggly, blobby or given a drop shadow.
 | `primary` #6f2de1 | Home hero, one feature band per page at most, main buttons, filled squares |
 | `bit-green` #C5FF52 | Highlighter: buttons on purple, current page in the menu, link hover. Never as text on a light background |
 | `ink-black` #1A1A1A | Text, footer |
+| `bit-teal` #009688 | Term 2 marks in reports. Never as text |
 | `surface` #fbf9f5, `white`, `tint` #f3ecff | Page and section backgrounds |
 | `primary-fixed-dim` #d1bcff, `tertiary-fixed-dim` #ffb2b8 | Squares only |
 | `on-surface-variant` #4a4455 (`.muted`) | Secondary text |
@@ -45,6 +46,12 @@ any dark area so links, focus rings and muted text adapt (`Section` and `PageHea
   dots, no single coloured word in a title, no decorative icons beside every heading. An icon must do a job.
 - Numbers from small groups are counts ("45 of 47"), with who was asked. Percentages mislead at this size.
 - Numbered steps only for real sequences.
-- Motion: only our numbers move by themselves. Squares land on the home and Impact pages, and the large Impact
-  figures count up, each once, when first seen. Everything else answers a click, tap or hover.
+- Motion: only data moves. Squares land on the home and Impact pages, the large figures count up and bars grow, each
+  once, when first seen. No fading or sliding in of text or sections. Everything else answers a click, tap, hover or
+  scroll.
+- In reports, the same squares are re-sorted as the reader scrolls (`ScrollFigure`), by transform and opacity only,
+  within 1.2 seconds. With reduced motion, without IntersectionObserver and in print, show the finished, complete
+  state.
+- Programme colours: bootcamp `tertiary-container`, Term 1 `primary`, partner sessions `ink-black`, Term 2
+  `bit-teal`, Term 3 white with an ink outline. "No" and "never came" are outlines.
 - Copy is plain, specific and in sentence case. A button says what happens: "Apply for Term 4".

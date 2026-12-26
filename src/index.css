@@ -206,6 +206,30 @@
   outline-color: #c5ff52;
 }
 
+/* Squares re-sorting inside a ScrollFigure (MovingSquares). Delays stagger them, at most 1.2s in all. */
+.moving-square {
+  transform-origin: 0 0;
+  transition:
+    transform 0.7s cubic-bezier(0.65, 0, 0.25, 1),
+    opacity 0.35s ease;
+}
+@media print {
+  .moving-square {
+    transition: none;
+  }
+  .bit-drop {
+    animation: none;
+  }
+  /* Squares, bars and dark grounds are information: keep them with "background graphics" off */
+  .cut-square,
+  [data-bar],
+  [data-units],
+  .on-dark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 /* Squares landing: the home page picture, and the counts on the impact page as they scroll into view. */
 @keyframes bit-drop {
   from {
@@ -233,6 +257,7 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

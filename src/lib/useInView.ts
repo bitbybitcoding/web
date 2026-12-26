@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const canAnimate = () =>
+/** False for reduced motion and for browsers without IntersectionObserver. */
+export const canAnimate = () =>
   typeof IntersectionObserver !== 'undefined' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /**

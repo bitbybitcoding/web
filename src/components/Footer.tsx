@@ -27,6 +27,7 @@ const footerLinks = [
       { label: 'Press', path: '/press' },
       { label: 'Contact', path: '/contact' },
       { label: 'Impact', path: '/impact' },
+      { label: 'Impact reports', path: '/reports' },
     ],
   },
 ];
