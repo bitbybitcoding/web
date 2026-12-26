@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { cn } from '../lib/utils';
+import { squarePath } from '../lib/wobble';
 import { countedTo, groupNames, sessions, totalVisits, type ClassGroup } from '../data/attendance';
 
 const fills: Record<ClassGroup, string> = {
@@ -24,18 +25,8 @@ const rows = Math.max(...sessions.map((s) => s.students));
 const width = sessions.length * PITCH;
 const height = rows * PITCH;
 
-/** Small, repeatable wobble, so every square looks cut by hand and never moves between renders. */
-function wobble(seed: number) {
-  const x = Math.sin(seed * 127.1) * 43758.5453;
-  return (x - Math.floor(x) - 0.5) * 1.5;
-}
-
 function square(col: number, row: number) {
-  const x = col * PITCH + 1;
-  const y = height - (row + 1) * PITCH + 1;
-  const w = (n: number) => wobble(col * 131 + row * 17 + n);
-  const p = (px: number, py: number) => `${px.toFixed(2)} ${py.toFixed(2)}`;
-  return `M${p(x + w(1), y + w(2))}L${p(x + SIZE + w(3), y + w(4))}L${p(x + SIZE + w(5), y + SIZE + w(6))}L${p(x + w(7), y + SIZE + w(8))}Z`;
+  return squarePath(col * PITCH + 1, height - (row + 1) * PITCH + 1, SIZE, col * 131 + row * 17);
 }
 
 /**

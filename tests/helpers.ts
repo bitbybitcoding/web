@@ -31,4 +31,14 @@ export async function dismissCookies(page: Page) {
   });
 }
 
+/** Scrolls so that the text of a ScrollFigure step is at the reading line: beside the stage, or just under it. */
+export async function readStep(page: Page, i: number) {
+  await page.locator(`[data-step-text="${i}"]`).evaluate((el) => {
+    const stage = document.querySelector('[data-stage]')!.getBoundingClientRect();
+    const line = innerWidth >= 1024 ? innerHeight * 0.45 : 128 + stage.height + 24;
+    scrollTo(0, el.getBoundingClientRect().top + scrollY - line);
+  });
+  await expect(page.locator('[data-stage]')).toHaveAttribute('data-step', String(i));
+}
+
 export { expect };
